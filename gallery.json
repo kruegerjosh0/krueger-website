@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T15:26:32.674Z",
+  "updatedAt": "2026-12-06T15:27:47.120Z",
   "categories": [
     "Interior",
     "Cabinets",
@@ -75,7 +75,7 @@
       "stage": "",
       "homepageSlider": false,
       "caption": "",
-      "featured": true,
+      "featured": false,
       "createdAt": "2026-12-06T14:36:44.467Z"
     }
   ]
