@@ -1659,16 +1659,16 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                 </div>
                 <div class="stage3-stage-wrap">
                     <div class="stage3-stage" id="drywall-stage3-stage">
-                        <img src="images/drywall-start.jpg" alt="Drywall repair stage 1 — Start: patch installed" class="ba-img-layer stage3-img-portrait" id="drywall-start-img">
+                        <img src="images/drywall-start.jpg" alt="Drywall repair stage 1 — Start: drywall square patch installed with screws visible" class="ba-img-layer stage3-img-portrait" id="drywall-start-img">
                         <div class="stage3-clip stage3-middle-clip" id="drywall-middle-clip">
-                            <img src="images/drywall-middle.jpg" alt="Drywall repair stage 2 — Middle: mudded and primed" class="ba-img-layer stage3-img-portrait" id="drywall-middle-img">
+                            <img src="images/drywall-middle.jpg" alt="Drywall repair stage 2 — Middle: skimmed and mudded drywall compound before final paint" class="ba-img-layer stage3-img-portrait" id="drywall-middle-img">
                         </div>
                         <div class="stage3-clip stage3-end-clip" id="drywall-end-clip">
-                            <img src="images/drywall-end.jpg" alt="Drywall repair stage 3 — End: seamless painted finish" class="ba-img-layer stage3-img-portrait" id="drywall-end-img">
+                            <img src="images/drywall-end.jpg" alt="Drywall repair stage 3 — End: finished, painted, texture-matched seamless wall" class="ba-img-layer stage3-img-portrait" id="drywall-end-img">
                         </div>
                         <span class="ba-label stage3-corner-left" id="drywall-corner-left" hidden></span>
                         <span class="ba-label stage3-corner-right" id="drywall-corner-right" hidden></span>
-                        <span class="stage3-active-pill" id="drywall-stage-badge" data-label-start="1. Start • Patch Installed" data-label-middle="2. Middle • Mudded &amp; Primed" data-label-end="3. End • Seamless Finish">1. Start • Patch Installed</span>
+                        <span class="stage3-active-pill" id="drywall-stage-badge" data-label-start="1. Start • Patch Installed" data-label-middle="2. Middle • Mudded &amp; Smooth" data-label-end="3. End • Finished &amp; Painted">1. Start • Patch Installed</span>
                         <div class="ba-divider stage3-divider" id="drywall-stage3-divider" aria-hidden="true" hidden></div>
                         <div class="ba-handle stage3-handle" id="drywall-stage3-handle" aria-hidden="true" hidden>↔</div>
                     </div>
@@ -1698,7 +1698,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                 </div>
                 <div class="ba-footer">
                     <span class="ba-cat-pill">Drywall &amp; Repairs</span>
-                    <span class="ba-caption-text">Drywall Patch — Patch Installed → Mudded &amp; Primed → Seamless Finish</span>
+                    <span class="ba-caption-text">Bathroom Drywall Repair — Patch Installed → Mudded &amp; Smooth → Finished &amp; Painted</span>
                 </div>
             </article>
 
@@ -1845,7 +1845,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                         });
                     });
 
-                    // Allow horizontal drag/touch scrubbing directly across the photo stage too
+                    // Allow horizontal drag/touch scrubbing directly across the photo stage (desktop & mobile)
                     var dragging = false;
                     var startX = 0;
                     var startY = 0;
@@ -1883,6 +1883,27 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                         dragging = false;
                         horizLocked = false;
                     }, { passive: true });
+
+                    var mouseDragging = false;
+                    stage.addEventListener("mousedown", function (e) {
+                        if (e.button !== 0) return;
+                        mouseDragging = true;
+                        startX = e.clientX;
+                        startVal = Number(range.value) || 0;
+                        e.preventDefault();
+                    });
+                    window.addEventListener("mousemove", function (e) {
+                        if (!mouseDragging) return;
+                        var rect = stage.getBoundingClientRect();
+                        if (!rect.width) return;
+                        var deltaPct = ((e.clientX - startX) / rect.width) * 100;
+                        var nextVal = Math.max(0, Math.min(100, Math.round((startVal + deltaPct) * 10) / 10));
+                        range.value = String(nextVal);
+                        applyThreeStage(nextVal);
+                    });
+                    window.addEventListener("mouseup", function () {
+                        mouseDragging = false;
+                    });
                 }
 
                 window.initInteractiveSliders = function (root) {
