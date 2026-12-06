@@ -291,137 +291,6 @@ header {
 .service-card h4 { color: var(--primary); margin: 0 0 10px 0; font-size: 1.1rem; text-transform: uppercase; font-weight: 800;}
 .service-card p { margin: 0; color: #aaaaaa; font-size: 0.9rem; }
 
-/* INTERACTIVE BEFORE & AFTER COMPARISON SLIDER */
-.ba-showcase {
-    margin: 0 0 24px 0;
-}
-.ba-card {
-    background: var(--card-bg);
-    border: 1px solid rgba(255, 204, 0, 0.35);
-    border-radius: 10px;
-    overflow: hidden;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-}
-.ba-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 12px 16px;
-    background: #14171c;
-    border-bottom: 1px solid #262c34;
-    flex-wrap: wrap;
-}
-.ba-header-title {
-    font-size: 0.86rem;
-    font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    color: var(--primary);
-}
-.ba-header-hint {
-    font-size: 0.74rem;
-    font-weight: 600;
-    color: #9ca3af;
-}
-.ba-stage {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    max-height: 480px;
-    overflow: hidden;
-    background: #0d0f12;
-    user-select: none;
-    -webkit-user-select: none;
-    touch-action: pan-y;
-    cursor: ew-resize;
-}
-.ba-img-layer {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    pointer-events: none;
-}
-.ba-before-clip {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    clip-path: inset(0 50% 0 0);
-    pointer-events: none;
-}
-.ba-divider {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 50%;
-    width: 3px;
-    margin-left: -1.5px;
-    background: var(--primary);
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.85);
-    pointer-events: none;
-    z-index: 4;
-}
-.ba-handle {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: var(--primary);
-    color: #000000;
-    border: 3px solid #111111;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.7);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1rem;
-    font-weight: 900;
-    pointer-events: none;
-    z-index: 5;
-}
-.ba-label {
-    position: absolute;
-    top: 12px;
-    padding: 5px 11px;
-    border-radius: 4px;
-    font-size: 0.72rem;
-    font-weight: 900;
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
-    pointer-events: none;
-    z-index: 4;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
-}
-.ba-label-before {
-    left: 12px;
-    background: rgba(17, 17, 17, 0.88);
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-}
-.ba-label-after {
-    right: 12px;
-    background: var(--primary);
-    color: #000000;
-    border: 1px solid #111111;
-}
-.ba-range-input {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    opacity: 0;
-    cursor: ew-resize;
-    z-index: 6;
-    -webkit-appearance: none;
-    appearance: none;
-}
-
 /* GALLERY GRID */
 .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
 .photo-tile { position: relative; margin: 0; cursor: zoom-in; border: 1px solid var(--border-color); background: #222; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 4px; transition: border-color 0.2s; }
@@ -1155,11 +1024,6 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
     color: #86efac;
     border-color: #22c55e;
 }
-.admin-mini-btn.slider-on {
-    background: rgba(56, 189, 248, 0.2);
-    color: #7dd3fc;
-    border-color: rgba(56, 189, 248, 0.55);
-}
 .admin-caption-input {
     width: 100%;
     box-sizing: border-box;
@@ -1174,95 +1038,6 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
 }
 .admin-caption-input:focus {
     border-color: var(--primary);
-}
-/* MULTI-SLIDER FOOTER & NAVIGATION */
-.ba-count-pill {
-    font-size: 0.7rem;
-    font-weight: 900;
-    color: #111;
-    background: var(--primary);
-    padding: 2px 8px;
-    border-radius: 999px;
-    margin-left: 8px;
-    vertical-align: middle;
-}
-.ba-footer {
-    background: #14171c;
-    border-top: 1px solid #262c34;
-    padding: 12px 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-.ba-meta-row {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    flex-wrap: wrap;
-    text-align: center;
-}
-.ba-cat-pill {
-    background: rgba(255, 204, 0, 0.14);
-    border: 1px solid rgba(255, 204, 0, 0.45);
-    color: var(--primary);
-    font-size: 0.68rem;
-    font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    padding: 3px 9px;
-    border-radius: 999px;
-}
-.ba-caption-text {
-    color: #f1f5f9;
-    font-size: 0.88rem;
-    font-weight: 700;
-}
-.ba-nav-controls {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding-top: 8px;
-    border-top: 1px solid #232933;
-}
-.ba-nav-btn {
-    background: #1e242d;
-    color: #f8fafc;
-    border: 1px solid #353f4e;
-    border-radius: 6px;
-    padding: 7px 13px;
-    font-size: 0.76rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    cursor: pointer;
-    transition: border-color 0.15s, color 0.15s, background 0.15s;
-}
-.ba-nav-btn:hover {
-    border-color: var(--primary);
-    color: var(--primary);
-}
-.ba-dots {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    flex-wrap: wrap;
-}
-.ba-dot {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    border: none;
-    padding: 0;
-    background: #3f4857;
-    cursor: pointer;
-    transition: transform 0.15s, background 0.15s;
-}
-.ba-dot.active {
-    background: var(--primary);
-    transform: scale(1.3);
 }
     </style>
 </head>
@@ -1362,9 +1137,6 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             <div class="underline"></div>
         </div>
         <p style="text-align: center; color: #aaa;" id="gallery-intro">Highlights from our recent interior, cabinet, exterior, and finish work.</p>
-
-        <!-- Interactive Before & After Comparison Slider (Auto-populated when matching Before/Completed deck photos exist) -->
-        <div id="before-after-container" class="ba-showcase" hidden></div>
 
         <div id="photo-grid" class="photo-grid">
             <div style="grid-column: 1 / -1; text-align: center; padding: 30px; color: #777; border: 1px dashed #444;">
@@ -1682,7 +1454,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                         </div>
 
                         <div class="form-group" style="margin-bottom: 12px;">
-                            <label for="gallery-upload-caption">Caption / Project Name (optional — matching names auto-pair Before &amp; After sliders)</label>
+                            <label for="gallery-upload-caption">Caption / Project Name (optional)</label>
                             <input type="text" id="gallery-upload-caption" class="form-control" placeholder="e.g. Kitchen Cabinets — West Bend, WI">
                         </div>
 
@@ -1690,10 +1462,6 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                             <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 0.82rem; color: #e2e8f0; font-weight: 700;">
                                 <input type="checkbox" id="gallery-upload-featured" checked style="width: 17px; height: 17px; accent-color: var(--primary);">
                                 <span>Feature on Homepage</span>
-                            </label>
-                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 0.82rem; color: #7dd3fc; font-weight: 700;">
-                                <input type="checkbox" id="gallery-upload-slider" style="width: 17px; height: 17px; accent-color: #38bdf8;">
-                                <span>Include in Homepage Before/After Slider</span>
                             </label>
                         </div>
 
@@ -1719,7 +1487,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                     <div class="gallery-manage-toolbar">
                         <div>
                             <h3 style="color: var(--primary); font-size: 0.95rem; margin: 0; text-transform: uppercase;">Published Gallery Photos (<span id="admin-photo-count">0</span>)</h3>
-                            <span style="font-size: 0.74rem; color: #94a3b8;">Tag photos <strong>Before</strong> / <strong>In Progress</strong> / <strong>After</strong>, toggle <strong>Homepage Slider</strong>, or match Project Names to pair Before/After sliders.</span>
+                            <span style="font-size: 0.74rem; color: #94a3b8;">Tag photos <strong>Before</strong> / <strong>In Progress</strong> / <strong>After</strong>, feature highlights on the homepage, or reorder &amp; delete photos.</span>
                         </div>
                         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
                             <button type="button" id="btn-toggle-reorder-mode" class="btn-toggle-manage" onclick="window.toggleGalleryReorderMode()">⇅ Reorder / Delete</button>
@@ -1793,7 +1561,6 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
         window.galleryReorderMode = false;
         window.galleryOrderDirty = false;
         window.galleryDirtySources = { github: false, cloud: false };
-        window.activeBaSliderIdx = 0;
 
         const JOB_STAGES = ["Before", "In Progress", "After"];
 
@@ -1844,7 +1611,6 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                 displaySrc: window.localPhotoPreviewMap[src] || src,
                 category,
                 stage,
-                homepageSlider: Boolean(raw.homepageSlider),
                 caption,
                 tag: raw.tag || stage || category,
                 featured: raw.featured !== undefined ? Boolean(raw.featured) : true,
@@ -1996,7 +1762,6 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                     src: p.src,
                     category: normalizeCategory(p.category, p.tag, p.caption),
                     stage: normalizeStage(p.stage, p.tag),
-                    homepageSlider: Boolean(p.homepageSlider),
                     caption: (p.caption || "").trim(),
                     featured: Boolean(p.featured),
                     createdAt: p.createdAt || new Date().toISOString()
@@ -2114,291 +1879,9 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             document.getElementById('edit-banner-active').checked = !!window.siteData.bannerActive;
             document.getElementById('edit-banner-text').value = window.siteData.bannerText || "";
 
-            function resolveBeforeAfterPairs(photos) {
-                if (!Array.isArray(photos) || photos.length < 2) return [];
-
-                const pairs = [];
-                const usedIndices = new Set();
-
-                const pushPair = (bIdx, aIdx, fallbackTitle) => {
-                    if (bIdx < 0 || aIdx < 0 || bIdx === aIdx) return;
-                    if (usedIndices.has(bIdx) || usedIndices.has(aIdx)) return;
-                    const bp = photos[bIdx];
-                    const ap = photos[aIdx];
-                    if (!bp || !ap) return;
-                    usedIndices.add(bIdx);
-                    usedIndices.add(aIdx);
-                    const caption = (ap.caption || bp.caption || fallbackTitle || '').trim();
-                    const category = ap.category || bp.category || 'Interior';
-                    pairs.push({
-                        beforeIdx: bIdx,
-                        afterIdx: aIdx,
-                        beforePhoto: bp,
-                        afterPhoto: ap,
-                        caption,
-                        category
-                    });
-                };
-
-                // 1) Explicit "Homepage Slider" toggled photos
-                const sliderEntries = photos
-                    .map((p, idx) => ({ p, idx }))
-                    .filter(({ p }) => Boolean(p.homepageSlider));
-
-                if (sliderEntries.length >= 2) {
-                    const sliderBefores = sliderEntries.filter(({ p }) => p.stage === "Before");
-                    const sliderAfters = sliderEntries.filter(({ p }) => p.stage === "After");
-
-                    // 1a) Match slider Before + After sharing the same Caption / Project Name
-                    sliderBefores.forEach((b) => {
-                        const bKey = (b.p.caption || "").trim().toLowerCase();
-                        if (!bKey || usedIndices.has(b.idx)) return;
-                        const match = sliderAfters.find(
-                            (a) => !usedIndices.has(a.idx) && (a.p.caption || "").trim().toLowerCase() === bKey
-                        );
-                        if (match) pushPair(b.idx, match.idx, b.p.caption);
-                    });
-
-                    // 1b) Match remaining slider Befores with remaining slider Afters in order
-                    const remBefores = sliderBefores.filter((b) => !usedIndices.has(b.idx));
-                    const remAfters = sliderAfters.filter((a) => !usedIndices.has(a.idx));
-                    const count = Math.min(remBefores.length, remAfters.length);
-                    for (let i = 0; i < count; i++) {
-                        pushPair(remBefores[i].idx, remAfters[i].idx, remAfters[i].p.caption || remBefores[i].p.caption);
-                    }
-
-                    // 1c) If any slider-toggled photos remain untagged, pair Before with next non-Before slider photo
-                    const remAll = sliderEntries.filter((e) => !usedIndices.has(e.idx));
-                    for (let i = 0; i + 1 < remAll.length; i += 2) {
-                        const first = remAll[i];
-                        const second = remAll[i + 1];
-                        if (first.p.stage === "After" && second.p.stage !== "After") {
-                            pushPair(second.idx, first.idx);
-                        } else {
-                            pushPair(first.idx, second.idx);
-                        }
-                    }
-                }
-
-                // 2) Auto-pair any remaining photos sharing the same Caption / Project Name with stage Before + After
-                const byCaption = new Map();
-                photos.forEach((p, idx) => {
-                    if (usedIndices.has(idx)) return;
-                    const key = (p.caption || "").trim().toLowerCase();
-                    if (!key) return;
-                    if (!byCaption.has(key)) byCaption.set(key, { befores: [], afters: [] });
-                    if (p.stage === "Before") byCaption.get(key).befores.push(idx);
-                    else if (p.stage === "After") byCaption.get(key).afters.push(idx);
-                });
-                byCaption.forEach((group) => {
-                    const count = Math.min(group.befores.length, group.afters.length);
-                    for (let i = 0; i < count; i++) {
-                        pushPair(group.befores[i], group.afters[i]);
-                    }
-                });
-
-                // 3) Fallback default pair if no slider pairs are toggled on or caption-paired yet
-                if (pairs.length === 0) {
-                    const savedPair = window.siteData.beforeAfterPair;
-                    if (
-                        savedPair &&
-                        Number.isInteger(savedPair.beforeIdx) &&
-                        Number.isInteger(savedPair.afterIdx) &&
-                        savedPair.beforeIdx !== savedPair.afterIdx &&
-                        photos[savedPair.beforeIdx] &&
-                        photos[savedPair.afterIdx]
-                    ) {
-                        pushPair(savedPair.beforeIdx, savedPair.afterIdx);
-                    }
-                }
-
-                if (pairs.length === 0) {
-                    const isBeforePhoto = (p) => p.stage === "Before" || /\bbefore\b/i.test(p.tag || '');
-                    const isAfterPhoto = (p) => p.stage === "After" || /\bafter\b/i.test(p.tag || '');
-                    const isCompletedTag = (t) => /\bcompleted?\b/i.test(t || '');
-                    const isDeckTag = (t) => /\bdeck\b/i.test(t || '');
-
-                    let beforeIdx = photos.findIndex((p) => isBeforePhoto(p) && isDeckTag(`${p.tag} ${p.caption}`));
-                    if (beforeIdx === -1) beforeIdx = photos.findIndex((p) => isBeforePhoto(p));
-                    if (beforeIdx !== -1) {
-                        let afterIdx = photos.findIndex((p, i) => i !== beforeIdx && isAfterPhoto(p) && isDeckTag(`${p.tag} ${p.caption}`));
-                        if (afterIdx === -1) afterIdx = photos.findIndex((p, i) => i !== beforeIdx && isAfterPhoto(p));
-                        if (afterIdx === -1) afterIdx = photos.findIndex((p, i) => i !== beforeIdx && isCompletedTag(p.tag) && isDeckTag(`${p.tag} ${p.caption}`));
-                        if (afterIdx === -1 && photos[beforeIdx + 1] && !isBeforePhoto(photos[beforeIdx + 1])) afterIdx = beforeIdx + 1;
-                        if (afterIdx === -1 && photos[beforeIdx - 1] && !isBeforePhoto(photos[beforeIdx - 1])) afterIdx = beforeIdx - 1;
-                        if (afterIdx === -1) afterIdx = photos.findIndex((p, i) => i !== beforeIdx && isCompletedTag(p.tag));
-                        if (afterIdx === -1) afterIdx = photos.findIndex((p, i) => i !== beforeIdx && !isBeforePhoto(p));
-                        if (afterIdx !== -1) pushPair(beforeIdx, afterIdx);
-                    }
-                }
-
-                return pairs;
-            }
-
-            function renderBeforeAfterSliders(pairs) {
-                const container = document.getElementById('before-after-container');
-                if (!container) return;
-
-                if (!Array.isArray(pairs) || pairs.length === 0) {
-                    container.innerHTML = '';
-                    container.hidden = true;
-                    return;
-                }
-
-                if (window.activeBaSliderIdx >= pairs.length || window.activeBaSliderIdx < 0) {
-                    window.activeBaSliderIdx = 0;
-                }
-
-                const activePair = pairs[window.activeBaSliderIdx];
-                const { beforePhoto, afterPhoto, caption, category } = activePair;
-
-                container.innerHTML = '';
-                container.hidden = false;
-
-                const card = document.createElement('div');
-                card.className = 'ba-card';
-                card.dataset.baSliderCount = String(pairs.length);
-                card.dataset.baActiveIdx = String(window.activeBaSliderIdx);
-
-                const header = document.createElement('div');
-                header.className = 'ba-header';
-                const headingTitle = caption ? `${escapeHtml(caption)} • Before &amp; After` : 'Before &amp; After Transformation';
-                const countPill = pairs.length > 1
-                    ? `<span class="ba-count-pill" data-ba-counter="true">${window.activeBaSliderIdx + 1} / ${pairs.length}</span>`
-                    : '';
-                header.innerHTML = `
-                    <span class="ba-header-title">${headingTitle}${countPill}</span>
-                    <span class="ba-header-hint">◀ Drag slider to compare ▶</span>
-                `;
-                card.appendChild(header);
-
-                const stage = document.createElement('div');
-                stage.className = 'ba-stage';
-
-                const afterImg = document.createElement('img');
-                afterImg.className = 'ba-img-layer';
-                afterImg.src = afterPhoto.displaySrc || afterPhoto.url;
-                afterImg.alt = afterPhoto.caption || afterPhoto.tag || 'Completed After Photo';
-                stage.appendChild(afterImg);
-
-                const beforeClip = document.createElement('div');
-                beforeClip.className = 'ba-before-clip';
-                const beforeImg = document.createElement('img');
-                beforeImg.className = 'ba-img-layer';
-                beforeImg.src = beforePhoto.displaySrc || beforePhoto.url;
-                beforeImg.alt = beforePhoto.caption || beforePhoto.tag || 'Before Photo';
-                beforeClip.appendChild(beforeImg);
-                stage.appendChild(beforeClip);
-
-                const beforeBadge = document.createElement('span');
-                beforeBadge.className = 'ba-label ba-label-before';
-                beforeBadge.textContent = 'BEFORE';
-                stage.appendChild(beforeBadge);
-
-                const afterBadge = document.createElement('span');
-                afterBadge.className = 'ba-label ba-label-after';
-                afterBadge.textContent = 'AFTER';
-                stage.appendChild(afterBadge);
-
-                const divider = document.createElement('div');
-                divider.className = 'ba-divider';
-                stage.appendChild(divider);
-
-                const handle = document.createElement('div');
-                handle.className = 'ba-handle';
-                handle.setAttribute('aria-hidden', 'true');
-                handle.textContent = '↔';
-                stage.appendChild(handle);
-
-                const range = document.createElement('input');
-                range.type = 'range';
-                range.min = '0';
-                range.max = '100';
-                range.value = '50';
-                range.className = 'ba-range-input';
-                range.setAttribute('aria-label', 'Drag to compare before and after photos');
-                stage.appendChild(range);
-
-                const applySliderPosition = (pctVal) => {
-                    const pct = Math.max(0, Math.min(100, Number(pctVal)));
-                    beforeClip.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
-                    divider.style.left = `${pct}%`;
-                    handle.style.left = `${pct}%`;
-                };
-
-                applySliderPosition(50);
-                range.addEventListener('input', (e) => applySliderPosition(e.target.value));
-                range.addEventListener('change', (e) => applySliderPosition(e.target.value));
-
-                card.appendChild(stage);
-
-                // Footer: Category + Project Caption + Multi-Slider Prev/Next & Dots
-                const footer = document.createElement('div');
-                footer.className = 'ba-footer';
-
-                const metaRow = document.createElement('div');
-                metaRow.className = 'ba-meta-row';
-                metaRow.innerHTML = `
-                    <span class="ba-cat-pill" data-ba-category="true">${escapeHtml(category)}</span>
-                    <span class="ba-caption-text" data-ba-caption="true">${escapeHtml(caption || `${category} Transformation`)}</span>
-                `;
-                footer.appendChild(metaRow);
-
-                if (pairs.length > 1) {
-                    const navRow = document.createElement('div');
-                    navRow.className = 'ba-nav-controls';
-
-                    const prevBtn = document.createElement('button');
-                    prevBtn.type = 'button';
-                    prevBtn.className = 'ba-nav-btn';
-                    prevBtn.dataset.baPrev = 'true';
-                    prevBtn.textContent = '‹ Previous';
-                    prevBtn.onclick = () => {
-                        window.activeBaSliderIdx = (window.activeBaSliderIdx - 1 + pairs.length) % pairs.length;
-                        renderBeforeAfterSliders(pairs);
-                    };
-
-                    const dotsWrap = document.createElement('div');
-                    dotsWrap.className = 'ba-dots';
-                    dotsWrap.setAttribute('role', 'tablist');
-                    dotsWrap.setAttribute('aria-label', 'Select Before and After project');
-                    pairs.forEach((pairItem, pIdx) => {
-                        const dot = document.createElement('button');
-                        dot.type = 'button';
-                        dot.className = 'ba-dot' + (pIdx === window.activeBaSliderIdx ? ' active' : '');
-                        dot.dataset.baDot = String(pIdx);
-                        dot.setAttribute('aria-label', `View transformation ${pIdx + 1}: ${pairItem.caption || pairItem.category}`);
-                        dot.onclick = () => {
-                            window.activeBaSliderIdx = pIdx;
-                            renderBeforeAfterSliders(pairs);
-                        };
-                        dotsWrap.appendChild(dot);
-                    });
-
-                    const nextBtn = document.createElement('button');
-                    nextBtn.type = 'button';
-                    nextBtn.className = 'ba-nav-btn';
-                    nextBtn.dataset.baNext = 'true';
-                    nextBtn.textContent = 'Next ›';
-                    nextBtn.onclick = () => {
-                        window.activeBaSliderIdx = (window.activeBaSliderIdx + 1) % pairs.length;
-                        renderBeforeAfterSliders(pairs);
-                    };
-
-                    navRow.appendChild(prevBtn);
-                    navRow.appendChild(dotsWrap);
-                    navRow.appendChild(nextBtn);
-                    footer.appendChild(navRow);
-                }
-
-                card.appendChild(footer);
-                container.appendChild(card);
-            }
-
             // Render Homepage Featured Highlights (strictly capped at 6 uncluttered photos)
             const grid = document.getElementById('photo-grid');
             const allPhotos = getMergedGalleryPhotos();
-            const baPairs = resolveBeforeAfterPairs(allPhotos);
 
             const fullGalleryBtn = document.querySelector('[data-view-full-gallery="true"]');
             if (fullGalleryBtn) {
@@ -2407,18 +1890,9 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                     : "View Full Project Gallery →";
             }
 
-            renderBeforeAfterSliders(baPairs);
-
             if (allPhotos.length > 0) {
-                const sliderIdxSet = new Set();
-                baPairs.forEach((pair) => {
-                    sliderIdxSet.add(pair.beforeIdx);
-                    sliderIdxSet.add(pair.afterIdx);
-                });
-                const nonSliderPhotos = allPhotos.filter((_, idx) => !sliderIdxSet.has(idx));
-                const pool = nonSliderPhotos.length > 0 ? nonSliderPhotos : allPhotos;
-                const featuredOnly = pool.filter((p) => p.featured);
-                const nonFeatured = pool.filter((p) => !p.featured);
+                const featuredOnly = allPhotos.filter((p) => p.featured);
+                const nonFeatured = allPhotos.filter((p) => !p.featured);
                 const homepageHighlights = [...featuredOnly, ...nonFeatured].slice(0, HOMEPAGE_HIGHLIGHT_LIMIT);
 
                 grid.innerHTML = "";
@@ -2466,7 +1940,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                 grid.innerHTML = '<div style="grid-column: 1 / -1; text-align: center; padding: 30px; color: #777; border: 1px dashed #444;">Project photos coming soon.</div>';
             }
 
-            // Render Admin Manage Photo Gallery Grid (with Before / In Progress / After toggle pills + Homepage Slider toggle)
+            // Render Admin Manage Photo Gallery Grid (with Before / In Progress / After toggle pills + Featured toggle)
             const adminCountEl = document.getElementById('admin-photo-count');
             if (adminCountEl) adminCountEl.textContent = String(allPhotos.length);
 
@@ -2513,7 +1987,6 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                               `
                             : `
                                 <button type="button" class="admin-mini-btn${p.featured ? ' gold' : ''}" onclick="window.toggleGalleryFeatured('${p.source}', ${p.sourceIdx})">${p.featured ? '★ Featured' : '☆ Feature'}</button>
-                                <button type="button" data-slider-toggle="true" aria-pressed="${p.homepageSlider ? 'true' : 'false'}" class="admin-mini-btn${p.homepageSlider ? ' slider-on' : ''}" onclick="window.toggleGalleryHomepageSlider('${p.source}', ${p.sourceIdx})" title="Toggle for Homepage Before/After Slider">${p.homepageSlider ? '⇄ Slider ON' : '⇄ Homepage Slider'}</button>
                               `;
 
                         const catOptionsHtml = GALLERY_CATEGORIES.map((c) =>
@@ -2739,7 +2212,6 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             const stage = normalizeStage(document.getElementById('gallery-upload-stage')?.value || "", "");
             const caption = (document.getElementById('gallery-upload-caption')?.value || "").trim();
             const featured = Boolean(document.getElementById('gallery-upload-featured')?.checked);
-            const homepageSlider = Boolean(document.getElementById('gallery-upload-slider')?.checked);
             const btn = document.getElementById('btn-publish-gallery-batch');
             const statusEl = document.getElementById('gallery-upload-status');
             const cfg = getGithubConfig();
@@ -2778,7 +2250,6 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                             src: repoPath,
                             category,
                             stage,
-                            homepageSlider,
                             caption,
                             featured,
                             createdAt: new Date().toISOString()
@@ -2801,9 +2272,6 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                     if (document.getElementById('gallery-upload-stage')) {
                         document.getElementById('gallery-upload-stage').value = "";
                     }
-                    if (document.getElementById('gallery-upload-slider')) {
-                        document.getElementById('gallery-upload-slider').checked = false;
-                    }
                     renderPendingGalleryBatch();
                     renderSite();
                     alert(`Published ${newEntries.length} photo${newEntries.length === 1 ? '' : 's'} to /images/gallery/ and gallery.json! GitHub Pages will refresh live in ~30–60 seconds.`);
@@ -2822,7 +2290,6 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                             src: item.dataUrl,
                             category,
                             stage,
-                            homepageSlider,
                             caption,
                             tag: stage || category,
                             featured,
@@ -2844,9 +2311,6 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                     }
                     if (document.getElementById('gallery-upload-stage')) {
                         document.getElementById('gallery-upload-stage').value = "";
-                    }
-                    if (document.getElementById('gallery-upload-slider')) {
-                        document.getElementById('gallery-upload-slider').checked = false;
                     }
                     renderPendingGalleryBatch();
                     alert(`Published ${newCloudEntries.length} photo${newCloudEntries.length === 1 ? '' : 's'} to Cloud Gallery!`);
@@ -2958,21 +2422,6 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                 );
             } catch (e) {
                 alert("Stage update error: " + (e.message || e));
-            }
-        };
-
-        window.toggleGalleryHomepageSlider = async function(source, sourceIdx) {
-            try {
-                await persistGalleryPhotoMutation(
-                    source,
-                    sourceIdx,
-                    (target) => {
-                        target.homepageSlider = !Boolean(target.homepageSlider);
-                    },
-                    "Toggle homepage Before/After slider photo in gallery.json"
-                );
-            } catch (e) {
-                alert("Slider toggle error: " + (e.message || e));
             }
         };
 
