@@ -475,6 +475,40 @@
             backdrop-filter: blur(6px);
         }
 
+        .gallery-stage-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 0.68rem;
+            font-weight: 900;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 999px;
+            backdrop-filter: blur(6px);
+        }
+
+        .gallery-stage-badge.stage-before,
+        .lightbox-stage-badge.stage-before {
+            background: rgba(234, 88, 12, 0.9);
+            color: #ffffff;
+            border: 1px solid rgba(251, 146, 60, 0.85);
+        }
+
+        .gallery-stage-badge.stage-in-progress,
+        .lightbox-stage-badge.stage-in-progress {
+            background: rgba(2, 132, 199, 0.9);
+            color: #ffffff;
+            border: 1px solid rgba(56, 189, 248, 0.85);
+        }
+
+        .gallery-stage-badge.stage-after,
+        .lightbox-stage-badge.stage-after {
+            background: rgba(22, 163, 74, 0.9);
+            color: #ffffff;
+            border: 1px solid rgba(74, 222, 128, 0.85);
+        }
+
         .gallery-card-caption {
             padding: 11px 13px;
             font-size: 0.85rem;
@@ -679,6 +713,14 @@
             gap: 6px;
         }
 
+        .lightbox-badges-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
         .lightbox-badge {
             display: inline-block;
             background: var(--primary);
@@ -689,6 +731,20 @@
             letter-spacing: 0.08em;
             padding: 4px 11px;
             border-radius: 999px;
+        }
+
+        .lightbox-stage-badge {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 4px 11px;
+            border-radius: 999px;
+        }
+
+        .lightbox-stage-badge[hidden] {
+            display: none;
         }
 
         .lightbox-caption {
@@ -825,7 +881,10 @@
         <button type="button" class="lightbox-nav next" id="lightbox-next" aria-label="Next photo">&#8250;</button>
 
         <div class="lightbox-meta">
-            <span class="lightbox-badge" id="lightbox-badge">Interior</span>
+            <div class="lightbox-badges-row">
+                <span class="lightbox-badge" id="lightbox-badge">Interior</span>
+                <span class="lightbox-stage-badge" id="lightbox-stage-badge" hidden></span>
+            </div>
             <p class="lightbox-caption" id="lightbox-caption"></p>
         </div>
     </div>
@@ -867,6 +926,28 @@
         let activeCategory = "All";
         let activeLightboxIdx = 0;
 
+        function normalizeStage(rawStage, rawTag) {
+            if (rawStage === "") return "";
+            const direct = String(rawStage || "").trim();
+            if (direct) {
+                if (/^before$/i.test(direct)) return "Before";
+                if (/^in[\s_-]*progress$/i.test(direct)) return "In Progress";
+                if (/^after$/i.test(direct)) return "After";
+            }
+            const tagStr = String(rawTag || "").trim();
+            if (/\bin\s*progress\b/i.test(tagStr)) return "In Progress";
+            if (/\bbefore\b/i.test(tagStr)) return "Before";
+            if (/\bafter\b/i.test(tagStr)) return "After";
+            return "";
+        }
+
+        function stageCssSlug(stage) {
+            if (stage === "Before") return "before";
+            if (stage === "In Progress") return "in-progress";
+            if (stage === "After") return "after";
+            return "";
+        }
+
         function normalizeCategory(rawCategory, rawTag, rawCaption) {
             const direct = String(rawCategory || "").trim();
             if (GALLERY_CATEGORIES.includes(direct) && direct !== "All") {
@@ -884,12 +965,15 @@
             if (!raw || typeof raw !== "object") return null;
             const src = raw.src || raw.url || raw.image || "";
             if (!src) return null;
-            const caption = (raw.caption || raw.title || (raw.tag && !/^(completed|before|after)$/i.test(raw.tag) ? raw.tag : "") || "").trim();
+            const caption = (raw.caption || raw.title || (raw.tag && !/^(completed|before|after|in progress)$/i.test(raw.tag) ? raw.tag : "") || "").trim();
             const category = normalizeCategory(raw.category, raw.tag, caption);
+            const stage = normalizeStage(raw.stage, raw.tag);
             return {
                 id: String(raw.id || `photo-${idx}`),
                 src,
                 category,
+                stage,
+                homepageSlider: Boolean(raw.homepageSlider),
                 caption,
                 featured: Boolean(raw.featured),
                 order: typeof raw.order === "number" ? raw.order : idx
@@ -1018,6 +1102,14 @@
                 badge.textContent = photo.category;
                 media.appendChild(badge);
 
+                if (photo.stage) {
+                    const sBadge = document.createElement("span");
+                    sBadge.className = `gallery-stage-badge stage-${stageCssSlug(photo.stage)}`;
+                    sBadge.dataset.galleryStageBadge = photo.stage;
+                    sBadge.textContent = photo.stage;
+                    media.appendChild(sBadge);
+                }
+
                 card.appendChild(media);
 
                 if (photo.caption) {
@@ -1059,6 +1151,20 @@
             document.getElementById("lightbox-img").src = photo.src;
             document.getElementById("lightbox-img").alt = photo.caption || photo.category;
             document.getElementById("lightbox-badge").textContent = photo.category;
+
+            const stageEl = document.getElementById("lightbox-stage-badge");
+            if (stageEl) {
+                if (photo.stage) {
+                    stageEl.textContent = photo.stage;
+                    stageEl.className = `lightbox-stage-badge stage-${stageCssSlug(photo.stage)}`;
+                    stageEl.hidden = false;
+                } else {
+                    stageEl.textContent = "";
+                    stageEl.className = "lightbox-stage-badge";
+                    stageEl.hidden = true;
+                }
+            }
+
             document.getElementById("lightbox-caption").textContent = photo.caption || "";
             document.getElementById("lightbox-counter").textContent = `${activeLightboxIdx + 1} / ${filteredPhotos.length}`;
 
