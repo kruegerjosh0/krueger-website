@@ -862,6 +862,204 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
     font-weight: 800;
     cursor: pointer;
 }
+/* UPGRADED PHOTO GALLERY MANAGER STYLES */
+.gh-sync-box {
+    background: #13171d;
+    border: 1px solid #2d3540;
+    border-left: 4px solid var(--primary);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+}
+.gh-sync-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+    list-style: none;
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: #fff;
+}
+.gh-sync-summary::-webkit-details-marker { display: none; }
+.gh-status-pill {
+    font-size: 0.7rem;
+    font-weight: 900;
+    padding: 3px 9px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+.gh-status-pill.connected {
+    background: rgba(34, 197, 94, 0.18);
+    color: #4ade80;
+    border: 1px solid rgba(34, 197, 94, 0.45);
+}
+.gh-status-pill.fallback {
+    background: rgba(255, 204, 0, 0.14);
+    color: var(--primary);
+    border: 1px solid rgba(255, 204, 0, 0.4);
+}
+.gallery-upload-card {
+    background: #14181e;
+    border: 1px solid #2b3340;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 18px;
+}
+.gallery-upload-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+@media (max-width: 600px) {
+    .gallery-upload-fields {
+        grid-template-columns: 1fr;
+    }
+}
+.pending-batch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+    gap: 10px;
+    margin: 12px 0;
+}
+.pending-batch-item {
+    background: #0f1216;
+    border: 1px solid #2f3846;
+    border-radius: 6px;
+    padding: 6px;
+    text-align: center;
+    position: relative;
+}
+.pending-batch-item img {
+    width: 100%;
+    height: 78px;
+    object-fit: cover;
+    border-radius: 4px;
+    display: block;
+    margin-bottom: 5px;
+}
+.pending-batch-remove {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(17, 17, 17, 0.85);
+    color: #ff6b6b;
+    font-weight: 900;
+    cursor: pointer;
+    line-height: 1;
+}
+.gallery-manage-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 20px 0 12px 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #2a313a;
+}
+.btn-toggle-manage {
+    background: #232a34;
+    color: #e2e8f0;
+    border: 1px solid #3c4656;
+    border-radius: 6px;
+    padding: 7px 12px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+.btn-toggle-manage.active {
+    background: var(--primary);
+    color: #111;
+    border-color: var(--primary);
+}
+.admin-photo-card {
+    background: #111419;
+    border: 1px solid #2e3642;
+    border-radius: 8px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.admin-photo-card.is-featured {
+    border-color: rgba(255, 204, 0, 0.65);
+}
+.admin-photo-card.reorder-active {
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
+}
+.admin-photo-thumb {
+    width: 100%;
+    height: 92px;
+    object-fit: cover;
+    border-radius: 5px;
+    display: block;
+    background: #0a0c0f;
+}
+.admin-photo-cat {
+    font-size: 0.66rem;
+    font-weight: 900;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+.admin-photo-caption {
+    font-size: 0.74rem;
+    color: #cbd5e1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.admin-photo-actions {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    margin-top: auto;
+}
+.admin-mini-btn {
+    flex: 1 1 auto;
+    background: #242b35;
+    color: #e5e7eb;
+    border: 1px solid #353f4d;
+    border-radius: 4px;
+    padding: 4px 6px;
+    font-size: 0.66rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+.admin-mini-btn.gold {
+    background: rgba(255, 204, 0, 0.16);
+    color: var(--primary);
+    border-color: rgba(255, 204, 0, 0.45);
+}
+.admin-mini-btn.danger {
+    background: rgba(239, 68, 68, 0.18);
+    color: #fca5a5;
+    border-color: rgba(239, 68, 68, 0.45);
+}
+.photo-tile-caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 8px 10px;
+    background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.85));
+    color: #f8fafc;
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-align: left;
+    pointer-events: none;
+}
     </style>
 </head>
 <body>
@@ -896,7 +1094,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
         <div class="header-nav-row">
             <nav class="nav-links">
                 <a href="#services">Services</a>
-                <a href="#gallery">Gallery</a>
+                <a href="gallery.html">Gallery</a>
                 <a href="#service-area">Service Area</a>
                 <a href="#estimate">Free Estimate</a>
             </nav>
@@ -909,7 +1107,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
         <p id="hero-desc">Professional interior and exterior painting, drywall repair, and pressure washing with quality craftsmanship and durable finishes.</p>
         <div class="hero-btns">
             <a href="#estimate" class="btn-primary">Tap for Free Estimate</a>
-            <a href="#gallery" class="btn-secondary">View Gallery</a>
+            <a href="gallery.html" class="btn-secondary">View Gallery</a>
         </div>
     </section>
 
@@ -953,25 +1151,26 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
         </div>
     </section>
 
-    <!-- PHOTO GALLERY SECTION -->
+    <!-- PHOTO GALLERY HIGHLIGHTS SECTION -->
     <section id="gallery" class="container">
         <div class="section-title">
-            <h3>Photo Gallery</h3>
+            <h3>Featured Projects</h3>
             <div class="underline"></div>
         </div>
-        <p style="text-align: center; color: #aaa;" id="gallery-intro">Browse our recent contracting and finish work.</p>
+        <p style="text-align: center; color: #aaa;" id="gallery-intro">Highlights from our recent interior, cabinet, exterior, and finish work.</p>
 
         <!-- Interactive Before & After Comparison Slider (Auto-populated when matching Before/Completed deck photos exist) -->
         <div id="before-after-container" class="ba-showcase" hidden></div>
 
         <div id="photo-grid" class="photo-grid">
             <div style="grid-column: 1 / -1; text-align: center; padding: 30px; color: #777; border: 1px dashed #444;">
-                Loading live photos from cloud database...
+                Loading featured project photos...
             </div>
         </div>
 
-        <div style="text-align: center; margin-top: 36px;">
-            <a href="#estimate" class="btn-primary" style="margin: 0 auto;">Tap for Free Estimate</a>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin-top: 32px;">
+            <a href="gallery.html" data-view-full-gallery="true" class="btn-primary" style="margin: 0;">View Full Project Gallery →</a>
+            <a href="#estimate" class="btn-secondary" style="margin: 0;">Tap for Free Estimate</a>
         </div>
     </section>
 
@@ -1116,7 +1315,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
     <div id="admin-modal" class="admin-modal-backdrop">
         <nav class="admin-header-bar">
             <div class="admin-title-wrap">
-                <span>Krieger Command Portal</span>
+                <span>Krueger Command Portal</span>
             </div>
             <div class="admin-controls-right">
                 <button type="button" class="btn-admin-close" onclick="closeAdminModal()">Close ✕</button>
@@ -1147,7 +1346,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
         <div id="admin-dashboard-view" style="display: none; flex-direction: column; flex: 1;">
             <div class="admin-tabs-nav">
                 <button type="button" class="admin-tab-btn active" onclick="switchAdminTab('tab-content', event)">Website Editor</button>
-                <button type="button" class="admin-tab-btn" onclick="switchAdminTab('tab-photos', event)">Photo Gallery Manager</button>
+                <button type="button" class="admin-tab-btn" onclick="switchAdminTab('tab-photos', event)">Manage Photo Gallery</button>
                 <button type="button" class="admin-tab-btn" onclick="switchAdminTab('tab-export', event)">Cloud Status</button>
                 <button type="button" class="admin-tab-btn" onclick="handleFirebaseLogout()" style="margin-left: auto; color: #ff6b6b;">Log Out</button>
             </div>
@@ -1215,35 +1414,106 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                     <button type="button" class="btn-primary" onclick="window.saveContentEdits()" style="max-width: 100%; border: none; cursor: pointer; margin-top: 10px;">Save Live to Cloud Database</button>
                 </section>
 
-                <!-- TAB 2: PHOTO GALLERY MANAGER -->
+                <!-- TAB 2: MANAGE PHOTO GALLERY -->
                 <section id="tab-photos" class="admin-card-box">
-                    <h2 class="admin-card-title">Photo Gallery Manager</h2>
-                    <p class="admin-card-desc">Add or delete project photos. Changes sync instantly via Cloud Firestore.</p>
-                    
-                    <div class="upload-dropzone-box" onclick="document.getElementById('gallery-img-file').click()">
-                        <div style="font-size: 1.8rem; margin-bottom: 4px;">📸</div>
-                        <div style="font-weight: 800;" id="upload-label-text">Tap to Select Photo from Phone</div>
-                        <input type="file" id="gallery-img-file" accept="image/*" style="display: none;" onchange="window.previewGalleryPhoto(this)">
+                    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px;">
+                        <h2 class="admin-card-title" style="margin: 0;">Manage Photo Gallery</h2>
+                        <a href="gallery.html" target="_blank" rel="noopener" style="color: var(--primary); font-size: 0.82rem; font-weight: 800; text-decoration: none;">Open gallery.html ↗</a>
                     </div>
+                    <p class="admin-card-desc">Upload multiple photos directly from your phone. Images are automatically resized (max 1600px, ~82% JPEG) and published to <code>gallery.json</code> &amp; <code>/images/gallery/</code> when GitHub Sync is connected (or Cloud Firestore otherwise).</p>
 
-                    <div id="pending-photo-preview-wrap" style="display: none; background: #111; border: 1px solid var(--primary); padding: 12px; border-radius: 6px; margin-bottom: 16px; text-align: center;">
-                        <img id="pending-preview-img" src="" style="max-height: 120px; border-radius: 4px; margin-bottom: 8px; display: block; margin-left: auto; margin-right: auto;">
-                        <div class="form-group" style="text-align: left; margin-bottom: 10px;">
-                            <label>Photo Tag</label>
-                            <input type="text" id="pending-photo-tag" class="form-control" value="COMPLETED">
+                    <!-- GITHUB REPO SYNC SETTINGS (STORED ONLY IN THIS BROWSER) -->
+                    <details class="gh-sync-box" id="gh-sync-details">
+                        <summary class="gh-sync-summary">
+                            <span>⚙️ GitHub Repo Sync (<code>gallery.json</code> + <code>/images/gallery/</code>)</span>
+                            <span id="gh-sync-status-pill" class="gh-status-pill fallback">Cloud Fallback</span>
+                        </summary>
+                        <div style="margin-top: 12px; border-top: 1px solid #262e39; padding-top: 12px;">
+                            <p style="margin: 0 0 10px; font-size: 0.78rem; color: #9ca3af; line-height: 1.45;">
+                                Paste a GitHub Fine-Grained Personal Access Token with <strong>Contents: Read &amp; Write</strong> permission for <code>kruegerjosh0/krueger-website</code>. Saved only on this device (<code>localStorage</code>).
+                            </p>
+                            <div class="gallery-upload-fields">
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label>GitHub Repository (owner/repo)</label>
+                                    <input type="text" id="gh-repo-input" class="form-control" value="kruegerjosh0/krueger-website" placeholder="kruegerjosh0/krueger-website">
+                                </div>
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label>Branch</label>
+                                    <input type="text" id="gh-branch-input" class="form-control" value="main" placeholder="main">
+                                </div>
+                            </div>
+                            <div class="form-group" style="margin-top: 10px; margin-bottom: 10px;">
+                                <label>GitHub Personal Access Token</label>
+                                <input type="password" id="gh-token-input" class="form-control" placeholder="github_pat_..." autocomplete="off">
+                            </div>
+                            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                                <button type="button" class="btn-primary" onclick="window.saveGithubConfig()" style="padding: 9px 16px; font-size: 0.82rem; border: none; cursor: pointer;">Save GitHub Connection</button>
+                                <button type="button" class="btn-toggle-manage" onclick="window.clearGithubConfig()">Disconnect</button>
+                            </div>
                         </div>
-                        <button type="button" class="btn-primary" onclick="window.confirmAndSaveGalleryPhoto()" style="max-width: 100%; border: none; cursor: pointer; background: #22c55e; color: #fff;">💾 Save Photo to Cloud Database</button>
+                    </details>
+
+                    <!-- BATCH UPLOAD FORM -->
+                    <div class="gallery-upload-card">
+                        <div class="gallery-upload-fields">
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label for="gallery-upload-category">Category</label>
+                                <select id="gallery-upload-category" class="form-control">
+                                    <option value="Interior">Interior</option>
+                                    <option value="Cabinets">Cabinets</option>
+                                    <option value="Exterior">Exterior</option>
+                                    <option value="Wood &amp; Handrails">Wood &amp; Handrails</option>
+                                    <option value="Drywall &amp; Repairs">Drywall &amp; Repairs</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label for="gallery-upload-caption">Caption / Town (optional)</label>
+                                <input type="text" id="gallery-upload-caption" class="form-control" placeholder="e.g. Kitchen Cabinets — West Bend, WI">
+                            </div>
+                        </div>
+
+                        <label style="display: flex; align-items: center; gap: 9px; cursor: pointer; margin-bottom: 14px; font-size: 0.84rem; color: #e2e8f0; font-weight: 700;">
+                            <input type="checkbox" id="gallery-upload-featured" checked style="width: 17px; height: 17px; accent-color: var(--primary);">
+                            <span>Feature on Homepage Highlights (top 4–6 featured photos appear on homepage)</span>
+                        </label>
+
+                        <div class="upload-dropzone-box" onclick="document.getElementById('gallery-img-file').click()" style="margin-bottom: 0;">
+                            <div style="font-size: 1.8rem; margin-bottom: 4px;">📸</div>
+                            <div style="font-weight: 800; color: #fff;" id="upload-label-text">Tap to Select Photos from Phone (Multi-Select)</div>
+                            <div style="font-size: 0.76rem; color: #94a3b8; margin-top: 4px;">Auto-resized to max 1600px wide • JPEG ~82% quality</div>
+                            <input type="file" id="gallery-img-file" accept="image/*" multiple style="display: none;" onchange="window.handleGalleryBatchSelect(this)">
+                        </div>
+
+                        <div id="pending-photo-preview-wrap" style="display: none; margin-top: 14px; background: #101318; border: 1px solid var(--primary); padding: 12px; border-radius: 8px;">
+                            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px;">
+                                <strong id="pending-batch-summary" style="color: var(--primary); font-size: 0.86rem;">Ready to Upload</strong>
+                                <button type="button" class="btn-toggle-manage" onclick="window.clearPendingGalleryBatch()" style="padding: 4px 9px; font-size: 0.72rem;">Clear</button>
+                            </div>
+                            <div id="pending-batch-grid" class="pending-batch-grid"></div>
+                            <div id="gallery-upload-status" style="display: none; font-size: 0.82rem; color: #93c5fd; margin-bottom: 10px; font-weight: 700;"></div>
+                            <button type="button" id="btn-publish-gallery-batch" class="btn-primary" onclick="window.confirmAndSaveGalleryBatch()" style="width: 100%; max-width: 100%; border: none; cursor: pointer; background: #22c55e; color: #fff;">🚀 Upload &amp; Publish Photos</button>
+                        </div>
                     </div>
 
-                    <h3 style="color: var(--primary); font-size: 1rem; margin: 20px 0 10px 0; text-transform: uppercase;">Current Cloud Gallery Photos</h3>
-                    <div id="admin-gallery-manager-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px;"></div>
+                    <!-- CURRENT GALLERY PHOTOS + REORDER / DELETE TOGGLE -->
+                    <div class="gallery-manage-toolbar">
+                        <div>
+                            <h3 style="color: var(--primary); font-size: 0.95rem; margin: 0; text-transform: uppercase;">Published Gallery Photos (<span id="admin-photo-count">0</span>)</h3>
+                            <span style="font-size: 0.74rem; color: #94a3b8;">Homepage shows up to 6 featured highlights. Tap ★ to feature/unfeature.</span>
+                        </div>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                            <button type="button" id="btn-toggle-reorder-mode" class="btn-toggle-manage" onclick="window.toggleGalleryReorderMode()">⇅ Reorder / Delete</button>
+                            <button type="button" id="btn-save-gallery-order" class="btn-primary" onclick="window.saveGalleryOrderChanges()" style="display: none; padding: 7px 14px; font-size: 0.78rem; border: none; cursor: pointer; background: #22c55e; color: #fff;">💾 Save Order</button>
+                        </div>
+                    </div>
+                    <div id="admin-gallery-manager-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px;"></div>
                 </section>
 
                 <!-- TAB 3: GITHUB EXPORT -->
                 <section id="tab-export" class="admin-card-box">
                     <h2 class="admin-card-title">Cloud Status</h2>
                     <p class="admin-card-desc">
-                        Connected to Cloud Firestore database. All updates sync in real-time.
+                        Connected to Cloud Firestore database and <code>gallery.json</code> manifest. All updates sync in real-time.
                     </p>
                     <button type="button" class="btn-export-html" onclick="exportSiteCode()">
                         ⬇ Download Backup index.html
@@ -1273,6 +1543,16 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
         const auth = getAuth(app);
         const db = getFirestore(app);
 
+        const GALLERY_CATEGORIES = [
+            "Interior",
+            "Cabinets",
+            "Exterior",
+            "Wood & Handrails",
+            "Drywall & Repairs"
+        ];
+        const HOMEPAGE_HIGHLIGHT_LIMIT = 6;
+        const GH_CONFIG_KEY = "kp_gh_gallery_config";
+
         window.siteData = {
             bizName: "Krueger Painting",
             phone: "262-443-1199",
@@ -1287,29 +1567,251 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             photos: []
         };
 
-        window.pendingBase64Image = "";
+        window.manifestPhotos = [];
+        window.pendingGalleryBatch = [];
+        window.localPhotoPreviewMap = {};
+        window.galleryReorderMode = false;
+        window.galleryOrderDirty = false;
+        window.galleryDirtySources = { github: false, cloud: false };
+
+        function normalizeCategory(rawCategory, rawTag, rawCaption) {
+            const direct = String(rawCategory || "").trim();
+            if (GALLERY_CATEGORIES.includes(direct)) return direct;
+            const combined = `${direct} ${rawTag || ""} ${rawCaption || ""}`.toLowerCase();
+            if (/cabinet|vanit|cupboard/.test(combined)) return "Cabinets";
+            if (/handrail|rail|stair|wood|stain|banister|mantel/.test(combined)) return "Wood & Handrails";
+            if (/drywall|patch|repair|plaster|mud|tape|ceiling crack/.test(combined)) return "Drywall & Repairs";
+            if (/exterior|deck|siding|porch|fascia|soffit|garage|barn|house|wash|outside/.test(combined)) return "Exterior";
+            return "Interior";
+        }
+
+        function normalizePhotoItem(raw, idx, source) {
+            if (!raw || typeof raw !== "object") return null;
+            const src = raw.src || raw.url || raw.image || "";
+            if (!src) return null;
+            const caption = (raw.caption || raw.title || (raw.tag && !/^(completed|before|after)$/i.test(raw.tag) && !GALLERY_CATEGORIES.includes(raw.tag) ? raw.tag : "") || "").trim();
+            const category = normalizeCategory(raw.category, raw.tag, caption);
+            return {
+                id: String(raw.id || `${source}-${idx}`),
+                src,
+                url: src,
+                displaySrc: window.localPhotoPreviewMap[src] || src,
+                category,
+                caption,
+                tag: raw.tag || category,
+                featured: raw.featured !== undefined ? Boolean(raw.featured) : true,
+                source,
+                sourceIdx: idx
+            };
+        }
+
+        function getMergedGalleryPhotos() {
+            const manifestList = (Array.isArray(window.manifestPhotos) ? window.manifestPhotos : [])
+                .map((p, i) => normalizePhotoItem(p, i, "github"))
+                .filter(Boolean);
+            const cloudList = (Array.isArray(window.siteData.photos) ? window.siteData.photos : [])
+                .map((p, i) => normalizePhotoItem(p, i, "cloud"))
+                .filter(Boolean);
+
+            const seen = new Set();
+            const merged = [];
+            [...manifestList, ...cloudList].forEach((item) => {
+                if (!seen.has(item.src)) {
+                    seen.add(item.src);
+                    merged.push(item);
+                }
+            });
+            return merged;
+        }
+
+        function getGithubConfig() {
+            try {
+                const raw = localStorage.getItem(GH_CONFIG_KEY);
+                const parsed = raw ? JSON.parse(raw) : {};
+                return {
+                    repo: (parsed.repo || "kruegerjosh0/krueger-website").trim(),
+                    branch: (parsed.branch || "main").trim(),
+                    token: (parsed.token || "").trim()
+                };
+            } catch {
+                return { repo: "kruegerjosh0/krueger-website", branch: "main", token: "" };
+            }
+        }
+
+        function updateGithubConfigUI() {
+            const cfg = getGithubConfig();
+            const repoEl = document.getElementById("gh-repo-input");
+            const branchEl = document.getElementById("gh-branch-input");
+            const tokenEl = document.getElementById("gh-token-input");
+            const pillEl = document.getElementById("gh-sync-status-pill");
+            if (repoEl) repoEl.value = cfg.repo;
+            if (branchEl) branchEl.value = cfg.branch;
+            if (tokenEl) tokenEl.value = cfg.token;
+            if (pillEl) {
+                if (cfg.token) {
+                    pillEl.textContent = "GitHub Connected";
+                    pillEl.className = "gh-status-pill connected";
+                } else {
+                    pillEl.textContent = "Cloud Fallback";
+                    pillEl.className = "gh-status-pill fallback";
+                }
+            }
+        }
+
+        window.saveGithubConfig = function() {
+            const repo = (document.getElementById("gh-repo-input")?.value || "kruegerjosh0/krueger-website").trim();
+            const branch = (document.getElementById("gh-branch-input")?.value || "main").trim();
+            const token = (document.getElementById("gh-token-input")?.value || "").trim();
+            if (!token) {
+                alert("Please paste a GitHub Personal Access Token first.");
+                return;
+            }
+            localStorage.setItem(GH_CONFIG_KEY, JSON.stringify({ repo, branch, token }));
+            updateGithubConfigUI();
+            const details = document.getElementById("gh-sync-details");
+            if (details) details.open = false;
+            alert("GitHub Repo Sync connected on this device! New uploads will commit to /images/gallery/ and update gallery.json.");
+        };
+
+        window.clearGithubConfig = function() {
+            localStorage.removeItem(GH_CONFIG_KEY);
+            updateGithubConfigUI();
+            alert("Disconnected GitHub Repo Sync. Uploads will use Cloud Firestore fallback.");
+        };
+
+        function utf8ToBase64(str) {
+            const bytes = new TextEncoder().encode(str);
+            let binary = "";
+            bytes.forEach((b) => { binary += String.fromCharCode(b); });
+            return btoa(binary);
+        }
+
+        function base64ToUtf8(b64) {
+            const binary = atob(String(b64 || "").replace(/\s/g, ""));
+            const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+            return new TextDecoder().decode(bytes);
+        }
+
+        async function ghApiFetch(path, options = {}) {
+            const cfg = getGithubConfig();
+            if (!cfg.token) throw new Error("GitHub token is not configured.");
+            const url = `https://api.github.com/repos/${cfg.repo}/contents/${path}`;
+            const res = await fetch(url, {
+                ...options,
+                headers: {
+                    "Authorization": `Bearer ${cfg.token}`,
+                    "Accept": "application/vnd.github+json",
+                    "Content-Type": "application/json",
+                    ...(options.headers || {})
+                }
+            });
+            if (!res.ok) {
+                let errMsg = `GitHub API error (${res.status})`;
+                try {
+                    const data = await res.json();
+                    if (data && data.message) errMsg = data.message;
+                } catch {}
+                throw new Error(errMsg);
+            }
+            return res.json();
+        }
+
+        async function fetchGithubManifestFile() {
+            const cfg = getGithubConfig();
+            try {
+                const file = await ghApiFetch(`gallery.json?ref=${encodeURIComponent(cfg.branch)}`, { method: "GET" });
+                const parsed = JSON.parse(base64ToUtf8(file.content));
+                return {
+                    sha: file.sha,
+                    photos: Array.isArray(parsed.photos) ? parsed.photos : []
+                };
+            } catch (e) {
+                if (String(e.message || "").toLowerCase().includes("not found")) {
+                    return { sha: null, photos: [] };
+                }
+                throw e;
+            }
+        }
+
+        async function commitGithubManifest(photos, message, existingSha = null) {
+            const cfg = getGithubConfig();
+            let sha = existingSha;
+            if (!sha) {
+                const latest = await fetchGithubManifestFile();
+                sha = latest.sha;
+            }
+            const payloadObj = {
+                updatedAt: new Date().toISOString(),
+                categories: GALLERY_CATEGORIES,
+                photos: photos.map((p) => ({
+                    id: p.id,
+                    src: p.src,
+                    category: normalizeCategory(p.category, p.tag, p.caption),
+                    caption: (p.caption || "").trim(),
+                    featured: Boolean(p.featured),
+                    createdAt: p.createdAt || new Date().toISOString()
+                }))
+            };
+            const body = {
+                message,
+                content: utf8ToBase64(JSON.stringify(payloadObj, null, 2) + "\n"),
+                branch: cfg.branch
+            };
+            if (sha) body.sha = sha;
+            await ghApiFetch("gallery.json", {
+                method: "PUT",
+                body: JSON.stringify(body)
+            });
+        }
+
+        async function loadStaticGalleryManifest() {
+            try {
+                const res = await fetch(`gallery.json?t=${Date.now()}`, { cache: "no-store" });
+                if (!res.ok) return [];
+                const data = await res.json();
+                return Array.isArray(data) ? data : Array.isArray(data.photos) ? data.photos : [];
+            } catch {
+                return [];
+            }
+        }
 
         async function fetchSiteData() {
-            try {
-                const docRef = doc(db, "content", "mainSite");
-                const docSnap = await getDoc(docRef);
-                if (docSnap.exists()) {
-                    window.siteData = Object.assign({}, window.siteData, docSnap.data());
-                }
-            } catch (e) {
-                console.error("Cloud fetch error:", e);
-            }
+            const [manifestList] = await Promise.all([
+                loadStaticGalleryManifest(),
+                (async () => {
+                    try {
+                        const docRef = doc(db, "content", "mainSite");
+                        const docSnap = await getDoc(docRef);
+                        if (docSnap.exists()) {
+                            window.siteData = Object.assign({}, window.siteData, docSnap.data());
+                        }
+                    } catch (e) {
+                        console.error("Cloud fetch error:", e);
+                    }
+                })()
+            ]);
+            window.manifestPhotos = Array.isArray(manifestList) ? manifestList : [];
+            updateGithubConfigUI();
             renderSite();
         }
 
-        window.saveSiteDataToCloud = async function() {
+        window.saveSiteDataToCloud = async function(silent = false) {
             try {
                 await setDoc(doc(db, "content", "mainSite"), window.siteData, { merge: true });
                 renderSite();
-                alert("Changes saved live to Cloud Firestore database!");
+                if (!silent) alert("Changes saved live to Cloud Firestore database!");
             } catch (e) {
                 alert("Cloud save error: " + e.message);
+                throw e;
             }
+        }
+
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
         }
 
         window.renderSite = function() {
@@ -1362,7 +1864,6 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             function resolveBeforeAfterPair(photos) {
                 if (!Array.isArray(photos) || photos.length < 2) return null;
 
-                // Honor explicit admin selection if still valid
                 const savedPair = window.siteData.beforeAfterPair;
                 if (
                     savedPair &&
@@ -1375,43 +1876,22 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                     return { beforeIdx: savedPair.beforeIdx, afterIdx: savedPair.afterIdx };
                 }
 
-                // Auto-detect matching Before and After / Completed deck photos
                 const isBeforeTag = (t) => /\bbefore\b/i.test(t || '');
                 const isAfterTag = (t) => /\bafter\b/i.test(t || '');
                 const isCompletedTag = (t) => /\bcompleted?\b/i.test(t || '');
                 const isDeckTag = (t) => /\bdeck\b/i.test(t || '');
 
-                // Prefer a "Before" photo mentioning deck if multiple exist, otherwise first "Before" photo
                 let beforeIdx = photos.findIndex((p) => isBeforeTag(p.tag) && isDeckTag(p.tag));
-                if (beforeIdx === -1) {
-                    beforeIdx = photos.findIndex((p) => isBeforeTag(p.tag));
-                }
+                if (beforeIdx === -1) beforeIdx = photos.findIndex((p) => isBeforeTag(p.tag));
                 if (beforeIdx === -1) return null;
 
-                // Match priority:
-                // 1. Explicit "After" photo (preferring deck match or closest index)
                 let afterIdx = photos.findIndex((p, i) => i !== beforeIdx && isAfterTag(p.tag) && isDeckTag(p.tag));
-                if (afterIdx === -1) {
-                    afterIdx = photos.findIndex((p, i) => i !== beforeIdx && isAfterTag(p.tag));
-                }
-                // 2. Deck-tagged "Completed" photo
-                if (afterIdx === -1) {
-                    afterIdx = photos.findIndex((p, i) => i !== beforeIdx && isCompletedTag(p.tag) && isDeckTag(p.tag));
-                }
-                // 3. Adjacent photo (beforeIdx + 1, then beforeIdx - 1) if it is Completed / non-Before
-                if (afterIdx === -1 && photos[beforeIdx + 1] && !isBeforeTag(photos[beforeIdx + 1].tag)) {
-                    afterIdx = beforeIdx + 1;
-                }
-                if (afterIdx === -1 && photos[beforeIdx - 1] && !isBeforeTag(photos[beforeIdx - 1].tag)) {
-                    afterIdx = beforeIdx - 1;
-                }
-                // 4. First Completed or non-Before photo
-                if (afterIdx === -1) {
-                    afterIdx = photos.findIndex((p, i) => i !== beforeIdx && isCompletedTag(p.tag));
-                }
-                if (afterIdx === -1) {
-                    afterIdx = photos.findIndex((p, i) => i !== beforeIdx && !isBeforeTag(p.tag));
-                }
+                if (afterIdx === -1) afterIdx = photos.findIndex((p, i) => i !== beforeIdx && isAfterTag(p.tag));
+                if (afterIdx === -1) afterIdx = photos.findIndex((p, i) => i !== beforeIdx && isCompletedTag(p.tag) && isDeckTag(p.tag));
+                if (afterIdx === -1 && photos[beforeIdx + 1] && !isBeforeTag(photos[beforeIdx + 1].tag)) afterIdx = beforeIdx + 1;
+                if (afterIdx === -1 && photos[beforeIdx - 1] && !isBeforeTag(photos[beforeIdx - 1].tag)) afterIdx = beforeIdx - 1;
+                if (afterIdx === -1) afterIdx = photos.findIndex((p, i) => i !== beforeIdx && isCompletedTag(p.tag));
+                if (afterIdx === -1) afterIdx = photos.findIndex((p, i) => i !== beforeIdx && !isBeforeTag(p.tag));
 
                 return afterIdx !== -1 ? { beforeIdx, afterIdx } : null;
             }
@@ -1439,16 +1919,16 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
 
                 const afterImg = document.createElement('img');
                 afterImg.className = 'ba-img-layer';
-                afterImg.src = afterPhoto.url;
-                afterImg.alt = afterPhoto.tag || 'Completed After Photo';
+                afterImg.src = afterPhoto.displaySrc || afterPhoto.url;
+                afterImg.alt = afterPhoto.caption || afterPhoto.tag || 'Completed After Photo';
                 stage.appendChild(afterImg);
 
                 const beforeClip = document.createElement('div');
                 beforeClip.className = 'ba-before-clip';
                 const beforeImg = document.createElement('img');
                 beforeImg.className = 'ba-img-layer';
-                beforeImg.src = beforePhoto.url;
-                beforeImg.alt = beforePhoto.tag || 'Before Photo';
+                beforeImg.src = beforePhoto.displaySrc || beforePhoto.url;
+                beforeImg.alt = beforePhoto.caption || beforePhoto.tag || 'Before Photo';
                 beforeClip.appendChild(beforeImg);
                 stage.appendChild(beforeClip);
 
@@ -1496,68 +1976,127 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                 container.appendChild(card);
             }
 
-            // Render Public Gallery (Interactive Before/After Slider + Remaining Completed Photos Grid)
+            // Render Homepage Featured Highlights (strictly capped at 6 uncluttered photos)
             const grid = document.getElementById('photo-grid');
             const baContainer = document.getElementById('before-after-container');
-            const photos = Array.isArray(window.siteData.photos) ? window.siteData.photos : [];
-            const baPair = resolveBeforeAfterPair(photos);
+            const allPhotos = getMergedGalleryPhotos();
+            const baPair = resolveBeforeAfterPair(allPhotos);
+
+            const fullGalleryBtn = document.querySelector('[data-view-full-gallery="true"]');
+            if (fullGalleryBtn) {
+                fullGalleryBtn.textContent = allPhotos.length > 0
+                    ? `View Full Project Gallery (${allPhotos.length}) →`
+                    : "View Full Project Gallery →";
+            }
 
             if (baPair) {
-                renderBeforeAfterSlider(photos[baPair.beforeIdx], photos[baPair.afterIdx]);
+                renderBeforeAfterSlider(allPhotos[baPair.beforeIdx], allPhotos[baPair.afterIdx]);
             } else if (baContainer) {
                 baContainer.innerHTML = '';
                 baContainer.hidden = true;
             }
 
-            if (photos.length > 0) {
-                const remainingPhotos = photos.filter((_, idx) =>
+            if (allPhotos.length > 0) {
+                const nonSliderPhotos = allPhotos.filter((_, idx) =>
                     !baPair || (idx !== baPair.beforeIdx && idx !== baPair.afterIdx)
                 );
+                const featuredOnly = nonSliderPhotos.filter((p) => p.featured);
+                const nonFeatured = nonSliderPhotos.filter((p) => !p.featured);
+                const homepageHighlights = [...featuredOnly, ...nonFeatured].slice(0, HOMEPAGE_HIGHLIGHT_LIMIT);
+
                 grid.innerHTML = "";
-                remainingPhotos.forEach((p) => {
+                homepageHighlights.forEach((p) => {
                     const fig = document.createElement('figure');
                     fig.className = 'photo-tile';
                     fig.onclick = () => {
-                        document.getElementById('lightbox-img').src = p.url;
-                        document.getElementById('lightbox-caption').textContent = p.tag || '';
+                        document.getElementById('lightbox-img').src = p.displaySrc;
+                        document.getElementById('lightbox-caption').textContent = p.caption
+                            ? `${p.category} — ${p.caption}`
+                            : p.category;
                         document.getElementById('lightbox').hidden = false;
                     };
-                    if (p.tag) {
-                        const badge = document.createElement('span');
-                        badge.className = 'tag-badge';
-                        badge.textContent = p.tag;
-                        fig.appendChild(badge);
-                    }
+
+                    const badge = document.createElement('span');
+                    badge.className = 'tag-badge';
+                    badge.textContent = p.category;
+                    fig.appendChild(badge);
+
                     const img = document.createElement('img');
-                    img.src = p.url;
-                    img.alt = p.tag || 'Completed Painting Project';
+                    img.src = p.displaySrc;
+                    img.alt = p.caption ? `${p.caption} (${p.category})` : `${p.category} Painting Project`;
+                    img.loading = "lazy";
+                    img.decoding = "async";
                     fig.appendChild(img);
+
+                    if (p.caption) {
+                        const cap = document.createElement('figcaption');
+                        cap.className = 'photo-tile-caption';
+                        cap.textContent = p.caption;
+                        fig.appendChild(cap);
+                    }
+
                     grid.appendChild(fig);
                 });
             } else {
                 grid.innerHTML = '<div style="grid-column: 1 / -1; text-align: center; padding: 30px; color: #777; border: 1px dashed #444;">Project photos coming soon.</div>';
             }
 
-            // Render Admin Manager Grid
+            // Render Admin Manage Photo Gallery Grid
+            const adminCountEl = document.getElementById('admin-photo-count');
+            if (adminCountEl) adminCountEl.textContent = String(allPhotos.length);
+
+            const toggleBtn = document.getElementById('btn-toggle-reorder-mode');
+            if (toggleBtn) {
+                toggleBtn.classList.toggle('active', window.galleryReorderMode);
+                toggleBtn.textContent = window.galleryReorderMode ? "✓ Done Reordering" : "⇅ Reorder / Delete";
+            }
+
+            const saveOrderBtn = document.getElementById('btn-save-gallery-order');
+            if (saveOrderBtn) {
+                saveOrderBtn.style.display = window.galleryOrderDirty ? "inline-flex" : "none";
+            }
+
             const adminGrid = document.getElementById('admin-gallery-manager-grid');
             if (adminGrid) {
                 adminGrid.innerHTML = "";
-                if (photos.length === 0) {
-                    adminGrid.innerHTML = '<p style="color:#777; font-size:0.85rem; grid-column: 1/-1;">No photos uploaded yet.</p>';
+                if (allPhotos.length === 0) {
+                    adminGrid.innerHTML = '<p style="color:#8893a2; font-size:0.86rem; grid-column: 1/-1; margin: 8px 0;">No photos published yet. Tap above to upload photos from your phone.</p>';
                 } else {
-                    photos.forEach((p, idx) => {
-                        const isBefore = baPair && baPair.beforeIdx === idx;
-                        const isAfter = baPair && baPair.afterIdx === idx;
-                        const box = document.createElement('div');
-                        box.style.cssText = `background:#111; border:1px solid ${isBefore || isAfter ? 'var(--primary)' : '#333'}; border-radius:4px; padding:6px; text-align:center;`;
-                        box.innerHTML = `<img src="${p.url}" style="width:100%; height:75px; object-fit:cover; border-radius:3px; margin-bottom:4px;">
-                                         <div style="font-size:0.65rem; color:var(--primary); font-weight:800;">${p.tag || 'PHOTO'}${isBefore ? ' (SLIDER BEFORE)' : isAfter ? ' (SLIDER AFTER)' : ''}</div>
-                                         <div style="display:flex; gap:4px; justify-content:center; margin-top:4px; flex-wrap:wrap;">
-                                             <button type="button" onclick="window.setBeforeAfterPhoto('before', ${idx})" style="background:#2a313a; color:#fff; border:none; padding:2px 5px; font-size:0.6rem; border-radius:3px; cursor:pointer;">Before</button>
-                                             <button type="button" onclick="window.setBeforeAfterPhoto('after', ${idx})" style="background:#2a313a; color:var(--primary); border:none; padding:2px 5px; font-size:0.6rem; border-radius:3px; cursor:pointer;">After</button>
-                                             <button type="button" onclick="window.deletePhoto(${idx})" style="background:#ff5252; color:#fff; border:none; padding:2px 6px; font-size:0.6rem; border-radius:3px; cursor:pointer;">Delete</button>
-                                         </div>`;
-                        adminGrid.appendChild(box);
+                    allPhotos.forEach((p, mergedIdx) => {
+                        const sourceArr = p.source === "github" ? window.manifestPhotos : window.siteData.photos;
+                        const canMoveLeft = p.sourceIdx > 0;
+                        const canMoveRight = p.sourceIdx < sourceArr.length - 1;
+                        const card = document.createElement('div');
+                        card.className = `admin-photo-card${p.featured ? ' is-featured' : ''}${window.galleryReorderMode ? ' reorder-active' : ''}`;
+
+                        const actionHtml = window.galleryReorderMode
+                            ? `
+                                <button type="button" class="admin-mini-btn" onclick="window.moveGalleryPhoto('${p.source}', ${p.sourceIdx}, -1)" ${canMoveLeft ? '' : 'disabled style="opacity:0.35;cursor:not-allowed;"'}>◀ Move</button>
+                                <button type="button" class="admin-mini-btn" onclick="window.moveGalleryPhoto('${p.source}', ${p.sourceIdx}, 1)" ${canMoveRight ? '' : 'disabled style="opacity:0.35;cursor:not-allowed;"'}>Move ▶</button>
+                                <button type="button" class="admin-mini-btn danger" onclick="window.deleteGalleryPhoto('${p.source}', ${p.sourceIdx})">Delete</button>
+                              `
+                            : `
+                                <button type="button" class="admin-mini-btn${p.featured ? ' gold' : ''}" onclick="window.toggleGalleryFeatured('${p.source}', ${p.sourceIdx})">${p.featured ? '★ Featured' : '☆ Feature'}</button>
+                                <button type="button" class="admin-mini-btn" onclick="window.setBeforeAfterPhoto('before', ${mergedIdx})" title="Set as Before Slider">B</button>
+                                <button type="button" class="admin-mini-btn" onclick="window.setBeforeAfterPhoto('after', ${mergedIdx})" title="Set as After Slider">A</button>
+                              `;
+
+                        const catOptionsHtml = GALLERY_CATEGORIES.map((c) =>
+                            `<option value="${escapeHtml(c)}"${c === p.category ? ' selected' : ''}>${escapeHtml(c)}</option>`
+                        ).join('');
+
+                        card.innerHTML = `
+                            <img src="${escapeHtml(p.displaySrc)}" alt="${escapeHtml(p.caption || p.category)}" class="admin-photo-thumb" loading="lazy">
+                            <div style="display:flex; align-items:center; justify-content:space-between; gap:4px;">
+                                <select aria-label="Photo category" onchange="window.updateGalleryPhotoCategory('${p.source}', ${p.sourceIdx}, this.value)" style="flex:1; min-width:0; background:#181e26; color:var(--primary); border:1px solid #303946; border-radius:4px; padding:2px 4px; font-size:0.66rem; font-weight:800; text-transform:uppercase;">
+                                    ${catOptionsHtml}
+                                </select>
+                                <span style="font-size:0.58rem; color:#94a3b8; font-weight:700; flex-shrink:0;">${p.source === 'github' ? 'REPO' : 'CLOUD'}</span>
+                            </div>
+                            <div class="admin-photo-caption" title="${escapeHtml(p.caption || '')}">${escapeHtml(p.caption || 'No caption')}</div>
+                            <div class="admin-photo-actions">${actionHtml}</div>
+                        `;
+                        adminGrid.appendChild(card);
                     });
                 }
             }
@@ -1573,7 +2112,10 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             await window.saveSiteDataToCloud();
         }
 
-        window.openAdminModal = function() { document.getElementById('admin-modal').style.display = 'flex'; }
+        window.openAdminModal = function() {
+            updateGithubConfigUI();
+            document.getElementById('admin-modal').style.display = 'flex';
+        }
         window.closeAdminModal = function() { document.getElementById('admin-modal').style.display = 'none'; }
         window.switchAdminTab = function(tabId, event) {
             document.querySelectorAll('.admin-card-box').forEach(box => box.classList.remove('active-tab'));
@@ -1639,61 +2181,381 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             }
         }
 
-        window.previewGalleryPhoto = function(input) {
-            if (input.files && input.files[0]) {
+        // Browser-side photo resize & compression (max width 1600px, JPEG ~82% quality)
+        window.resizeAndCompressPhoto = function(file, maxWidth = 1600, quality = 0.82) {
+            return new Promise((resolve, reject) => {
                 const reader = new FileReader();
-                reader.onload = function(e) {
+                reader.onerror = () => reject(new Error(`Could not read ${file.name}`));
+                reader.onload = (e) => {
                     const img = new Image();
-                    img.onload = function() {
-                        const canvas = document.createElement('canvas');
-                        const MAX_WIDTH = 800;
-                        const MAX_HEIGHT = 800;
-                        let width = img.width;
-                        let height = img.height;
-
-                        if (width > height) {
-                            if (width > MAX_WIDTH) { height *= MAX_WIDTH / width; width = MAX_WIDTH; }
-                        } else {
-                            if (height > MAX_HEIGHT) { width *= MAX_HEIGHT / height; height = MAX_HEIGHT; }
+                    img.onerror = () => reject(new Error(`Invalid image file: ${file.name}`));
+                    img.onload = () => {
+                        let width = img.naturalWidth || img.width;
+                        let height = img.naturalHeight || img.height;
+                        if (width > maxWidth) {
+                            height = Math.round(height * (maxWidth / width));
+                            width = maxWidth;
                         }
-
+                        const canvas = document.createElement('canvas');
                         canvas.width = width;
                         canvas.height = height;
                         const ctx = canvas.getContext('2d');
+                        ctx.fillStyle = '#111111';
+                        ctx.fillRect(0, 0, width, height);
                         ctx.drawImage(img, 0, 0, width, height);
 
-                        window.pendingBase64Image = canvas.toDataURL('image/jpeg', 0.65);
-
-                        document.getElementById('pending-preview-img').src = window.pendingBase64Image;
-                        document.getElementById('pending-photo-preview-wrap').style.display = 'block';
-                        document.getElementById('upload-label-text').textContent = "Change Selected Photo";
+                        const dataUrl = canvas.toDataURL('image/jpeg', quality);
+                        const base64 = dataUrl.split(',')[1] || '';
+                        const compBytes = Math.round((base64.length * 3) / 4);
+                        resolve({
+                            name: file.name || 'photo.jpg',
+                            dataUrl,
+                            base64,
+                            origBytes: file.size || 0,
+                            compBytes,
+                            width,
+                            height
+                        });
                     };
                     img.src = e.target.result;
                 };
-                reader.readAsDataURL(input.files[0]);
+                reader.readAsDataURL(file);
+            });
+        };
+
+        function formatKb(bytes) {
+            if (!bytes) return "0 KB";
+            if (bytes >= 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+            return Math.max(1, Math.round(bytes / 1024)) + " KB";
+        }
+
+        function renderPendingGalleryBatch() {
+            const wrap = document.getElementById('pending-photo-preview-wrap');
+            const grid = document.getElementById('pending-batch-grid');
+            const summary = document.getElementById('pending-batch-summary');
+            const labelText = document.getElementById('upload-label-text');
+            if (!wrap || !grid) return;
+
+            if (window.pendingGalleryBatch.length === 0) {
+                wrap.style.display = 'none';
+                grid.innerHTML = '';
+                if (labelText) labelText.textContent = "Tap to Select Photos from Phone (Multi-Select)";
+                return;
             }
-        }
 
-        window.confirmAndSaveGalleryPhoto = async function() {
-            if (!window.pendingBase64Image) return alert("No photo selected.");
-            const tag = document.getElementById('pending-photo-tag').value.trim() || "COMPLETED";
-            if (!window.siteData.photos) window.siteData.photos = [];
-
-            window.siteData.photos.push({ url: window.pendingBase64Image, tag: tag });
-            await window.saveSiteDataToCloud();
-
-            window.pendingBase64Image = "";
-            document.getElementById('pending-photo-preview-wrap').style.display = 'none';
-            document.getElementById('upload-label-text').textContent = "Tap to Select Photo from Phone";
-        }
-
-        window.deletePhoto = async function(idx) {
-            window.siteData.photos.splice(idx, 1);
-            if (window.siteData.beforeAfterPair) {
-                delete window.siteData.beforeAfterPair;
+            wrap.style.display = 'block';
+            const totalKb = window.pendingGalleryBatch.reduce((acc, item) => acc + item.compBytes, 0);
+            if (summary) {
+                summary.textContent = `${window.pendingGalleryBatch.length} Photo${window.pendingGalleryBatch.length === 1 ? '' : 's'} Ready (${formatKb(totalKb)} compressed)`;
             }
-            await window.saveSiteDataToCloud();
+            if (labelText) {
+                labelText.textContent = "Tap to Add More Photos to This Batch";
+            }
+
+            grid.innerHTML = '';
+            window.pendingGalleryBatch.forEach((item, idx) => {
+                const div = document.createElement('div');
+                div.className = 'pending-batch-item';
+                div.innerHTML = `
+                    <button type="button" class="pending-batch-remove" onclick="window.removePendingPhoto(${idx})" aria-label="Remove">&times;</button>
+                    <img src="${item.dataUrl}" alt="${escapeHtml(item.name)}">
+                    <div style="font-size:0.65rem; color:#e2e8f0; font-weight:700;">${item.width}×${item.height}</div>
+                    <div style="font-size:0.62rem; color:#4ade80;">${formatKb(item.origBytes)} → ${formatKb(item.compBytes)}</div>
+                `;
+                grid.appendChild(div);
+            });
         }
+
+        window.handleGalleryBatchSelect = async function(input) {
+            const files = Array.from(input.files || []);
+            if (!files.length) return;
+            const statusEl = document.getElementById('gallery-upload-status');
+            if (statusEl) {
+                statusEl.style.display = 'block';
+                statusEl.textContent = `Resizing & compressing ${files.length} photo${files.length === 1 ? '' : 's'}...`;
+            }
+            try {
+                for (const file of files) {
+                    const compressed = await window.resizeAndCompressPhoto(file, 1600, 0.82);
+                    window.pendingGalleryBatch.push(compressed);
+                }
+            } catch (e) {
+                alert(e.message || "Error processing one or more images.");
+            }
+            input.value = "";
+            if (statusEl) statusEl.style.display = 'none';
+            renderPendingGalleryBatch();
+        };
+
+        window.removePendingPhoto = function(idx) {
+            window.pendingGalleryBatch.splice(idx, 1);
+            renderPendingGalleryBatch();
+        };
+
+        window.clearPendingGalleryBatch = function() {
+            window.pendingGalleryBatch = [];
+            renderPendingGalleryBatch();
+        };
+
+        function slugifyName(name) {
+            return String(name || 'photo')
+                .replace(/\.[^.]+$/, '')
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, '-')
+                .replace(/^-+|-+$/g, '')
+                .slice(0, 36) || 'project';
+        }
+
+        window.confirmAndSaveGalleryBatch = async function() {
+            if (!window.pendingGalleryBatch.length) return alert("Select at least one photo first.");
+
+            const category = document.getElementById('gallery-upload-category')?.value || "Interior";
+            const caption = (document.getElementById('gallery-upload-caption')?.value || "").trim();
+            const featured = Boolean(document.getElementById('gallery-upload-featured')?.checked);
+            const btn = document.getElementById('btn-publish-gallery-batch');
+            const statusEl = document.getElementById('gallery-upload-status');
+            const cfg = getGithubConfig();
+
+            if (btn) btn.disabled = true;
+            if (statusEl) statusEl.style.display = 'block';
+
+            try {
+                if (cfg.token) {
+                    // Publish compressed JPEGs to /images/gallery/ and update gallery.json via GitHub API
+                    if (statusEl) statusEl.textContent = "Reading latest gallery.json from GitHub...";
+                    const manifest = await fetchGithubManifestFile();
+                    const newEntries = [];
+
+                    for (let i = 0; i < window.pendingGalleryBatch.length; i++) {
+                        const item = window.pendingGalleryBatch[i];
+                        if (statusEl) {
+                            statusEl.textContent = `Uploading photo ${i + 1} of ${window.pendingGalleryBatch.length} to /images/gallery/...`;
+                        }
+                        const ts = Date.now() + i;
+                        const slug = slugifyName(caption || item.name);
+                        const repoPath = `images/gallery/${ts}-${slug}.jpg`;
+
+                        await ghApiFetch(repoPath, {
+                            method: "PUT",
+                            body: JSON.stringify({
+                                message: `Add gallery photo (${category}): ${repoPath}`,
+                                content: item.base64,
+                                branch: cfg.branch
+                            })
+                        });
+
+                        window.localPhotoPreviewMap[repoPath] = item.dataUrl;
+                        newEntries.push({
+                            id: `gh-${ts}`,
+                            src: repoPath,
+                            category,
+                            caption,
+                            featured,
+                            createdAt: new Date().toISOString()
+                        });
+                    }
+
+                    if (statusEl) statusEl.textContent = "Updating gallery.json manifest...";
+                    const updatedPhotos = [...newEntries, ...manifest.photos];
+                    await commitGithubManifest(
+                        updatedPhotos,
+                        `Update gallery.json (+${newEntries.length} ${category} photo${newEntries.length === 1 ? '' : 's'})`,
+                        manifest.sha
+                    );
+
+                    window.manifestPhotos = updatedPhotos;
+                    window.pendingGalleryBatch = [];
+                    if (document.getElementById('gallery-upload-caption')) {
+                        document.getElementById('gallery-upload-caption').value = "";
+                    }
+                    renderPendingGalleryBatch();
+                    renderSite();
+                    alert(`Published ${newEntries.length} photo${newEntries.length === 1 ? '' : 's'} to /images/gallery/ and gallery.json! GitHub Pages will refresh live in ~30–60 seconds.`);
+                } else {
+                    // Cloud Firestore fallback when GitHub Repo Sync is not yet configured
+                    if (statusEl) statusEl.textContent = "Saving photos to Cloud Firestore...";
+                    if (!Array.isArray(window.siteData.photos)) window.siteData.photos = [];
+
+                    const newCloudEntries = [];
+                    for (let i = 0; i < window.pendingGalleryBatch.length; i++) {
+                        const item = window.pendingGalleryBatch[i];
+                        const ts = Date.now() + i;
+                        newCloudEntries.push({
+                            id: `cloud-${ts}`,
+                            url: item.dataUrl,
+                            src: item.dataUrl,
+                            category,
+                            caption,
+                            tag: category,
+                            featured,
+                            createdAt: new Date().toISOString()
+                        });
+                    }
+
+                    const candidate = [...newCloudEntries, ...window.siteData.photos];
+                    const approxSize = JSON.stringify(candidate).length;
+                    if (approxSize > 900000) {
+                        throw new Error("Cloud Firestore 1MB document limit reached. Connect GitHub Repo Sync above to upload unlimited full-resolution 1600px photos to /images/gallery/!");
+                    }
+
+                    window.siteData.photos = candidate;
+                    await window.saveSiteDataToCloud(true);
+                    window.pendingGalleryBatch = [];
+                    if (document.getElementById('gallery-upload-caption')) {
+                        document.getElementById('gallery-upload-caption').value = "";
+                    }
+                    renderPendingGalleryBatch();
+                    alert(`Published ${newCloudEntries.length} photo${newCloudEntries.length === 1 ? '' : 's'} to Cloud Gallery!`);
+                }
+            } catch (e) {
+                alert("Upload error: " + (e.message || e));
+            } finally {
+                if (btn) btn.disabled = false;
+                if (statusEl) statusEl.style.display = 'none';
+            }
+        };
+
+        window.toggleGalleryReorderMode = function() {
+            window.galleryReorderMode = !window.galleryReorderMode;
+            renderSite();
+        };
+
+        window.moveGalleryPhoto = function(source, sourceIdx, delta) {
+            const arr = source === "github" ? window.manifestPhotos : window.siteData.photos;
+            if (!Array.isArray(arr)) return;
+            const targetIdx = sourceIdx + delta;
+            if (targetIdx < 0 || targetIdx >= arr.length) return;
+            const tmp = arr[sourceIdx];
+            arr[sourceIdx] = arr[targetIdx];
+            arr[targetIdx] = tmp;
+            window.galleryOrderDirty = true;
+            window.galleryDirtySources[source] = true;
+            renderSite();
+        };
+
+        window.saveGalleryOrderChanges = async function() {
+            const btn = document.getElementById('btn-save-gallery-order');
+            if (btn) btn.disabled = true;
+            try {
+                if (window.galleryDirtySources.github) {
+                    const cfg = getGithubConfig();
+                    if (!cfg.token) {
+                        throw new Error("Connect GitHub Repo Sync above to save ordering for gallery.json photos.");
+                    }
+                    await commitGithubManifest(window.manifestPhotos, "Reorder gallery photos in gallery.json");
+                }
+                if (window.galleryDirtySources.cloud) {
+                    await window.saveSiteDataToCloud(true);
+                }
+                window.galleryOrderDirty = false;
+                window.galleryDirtySources = { github: false, cloud: false };
+                renderSite();
+                alert("Gallery photo order saved!");
+            } catch (e) {
+                alert("Could not save order: " + (e.message || e));
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+        };
+
+        window.toggleGalleryFeatured = async function(source, sourceIdx) {
+            try {
+                if (source === "github") {
+                    const cfg = getGithubConfig();
+                    if (!cfg.token) {
+                        alert("Connect GitHub Repo Sync above to toggle Featured status on repo photos.");
+                        return;
+                    }
+                    const target = window.manifestPhotos[sourceIdx];
+                    if (!target) return;
+                    target.featured = !Boolean(target.featured);
+                    renderSite();
+                    await commitGithubManifest(window.manifestPhotos, `Update featured status in gallery.json`);
+                } else {
+                    const target = window.siteData.photos[sourceIdx];
+                    if (!target) return;
+                    target.featured = target.featured === undefined ? false : !Boolean(target.featured);
+                    await window.saveSiteDataToCloud(true);
+                }
+            } catch (e) {
+                alert("Update error: " + (e.message || e));
+            }
+        };
+
+        window.updateGalleryPhotoCategory = async function(source, sourceIdx, newCategory) {
+            if (!GALLERY_CATEGORIES.includes(newCategory)) return;
+            try {
+                if (source === "github") {
+                    const cfg = getGithubConfig();
+                    if (!cfg.token) {
+                        alert("Connect GitHub Repo Sync above to update category on repo photos.");
+                        renderSite();
+                        return;
+                    }
+                    const target = window.manifestPhotos[sourceIdx];
+                    if (!target) return;
+                    target.category = newCategory;
+                    renderSite();
+                    await commitGithubManifest(window.manifestPhotos, `Update photo category to ${newCategory} in gallery.json`);
+                } else {
+                    const target = window.siteData.photos[sourceIdx];
+                    if (!target) return;
+                    target.category = newCategory;
+                    if (!target.tag || !/\b(before|after)\b/i.test(target.tag)) {
+                        target.tag = newCategory;
+                    }
+                    await window.saveSiteDataToCloud(true);
+                }
+            } catch (e) {
+                alert("Category update error: " + (e.message || e));
+            }
+        };
+
+        window.deleteGalleryPhoto = async function(source, sourceIdx) {
+            if (!confirm("Delete this photo from the gallery?")) return;
+            try {
+                if (source === "github") {
+                    const cfg = getGithubConfig();
+                    if (!cfg.token) {
+                        alert("Connect GitHub Repo Sync above to delete repo photos from gallery.json.");
+                        return;
+                    }
+                    const [removed] = window.manifestPhotos.splice(sourceIdx, 1);
+                    await commitGithubManifest(window.manifestPhotos, `Remove photo from gallery.json`);
+                    if (removed && removed.src && removed.src.startsWith("images/gallery/")) {
+                        try {
+                            const meta = await ghApiFetch(`${removed.src}?ref=${encodeURIComponent(cfg.branch)}`, { method: "GET" });
+                            if (meta && meta.sha) {
+                                await ghApiFetch(removed.src, {
+                                    method: "DELETE",
+                                    body: JSON.stringify({
+                                        message: `Delete gallery image ${removed.src}`,
+                                        sha: meta.sha,
+                                        branch: cfg.branch
+                                    })
+                                });
+                            }
+                        } catch (imgErr) {
+                            console.warn("Image file delete skipped:", imgErr);
+                        }
+                    }
+                    renderSite();
+                } else {
+                    window.siteData.photos.splice(sourceIdx, 1);
+                    if (window.siteData.beforeAfterPair) {
+                        delete window.siteData.beforeAfterPair;
+                    }
+                    await window.saveSiteDataToCloud(true);
+                }
+            } catch (e) {
+                alert("Delete error: " + (e.message || e));
+            }
+        };
+
+        // Keep legacy helper name as alias
+        window.deletePhoto = function(idx) {
+            return window.deleteGalleryPhoto('cloud', idx);
+        };
 
         window.exportSiteCode = function() {
             const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;

@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Photo Gallery | Krueger Painting</title>
+    <meta name="description" content="Explore completed interior painting, cabinet refinishing, exterior painting, wood &amp; handrail finishes, and drywall repair projects by Krueger Painting across Washington County &amp; Southeast Wisconsin.">
+    <meta property="og:title" content="Project Photo Gallery | Krueger Painting">
+    <meta property="og:description" content="Completed residential painting, cabinet refinishing, exterior, wood &amp; handrails, and drywall repair projects across Southeast Wisconsin.">
+    <style>
+        :root {
+            --primary: #ffcc00;
+            --primary-soft: rgba(255, 204, 0, 0.14);
+            --accent-blue: #38bdf8;
+            --bg: #111111;
+            --surface: #181a1f;
+            --card-bg: #1c1f26;
+            --border-color: #2c313b;
+            --header-bg: #181c20;
+            --footer-bg: #181c20;
+            --text: #ffffff;
+            --text-muted: #9ca3af;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* TWO-TIER STACKED HEADER (Matches kruegerpaintingwi.com) */
+        header {
+            background: var(--header-bg);
+            border-bottom: 1px solid #282828;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .header-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            gap: 12px;
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+
+        .logo-row {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-row a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-circle {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 2px solid var(--primary);
+            background: #1c1c1c;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 0 8px rgba(255, 204, 0, 0.25);
+        }
+
+        .logo-circle img.logo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            display: block;
+        }
+
+        .logo-circle img[hidden],
+        .logo-fallback[hidden] {
+            display: none;
+        }
+
+        .logo-fallback {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 30% 30%, #2a2a2a, #141414);
+        }
+
+        .logo-monogram {
+            font-size: 0.9rem;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .brand-title {
+            font-size: 1rem;
+            font-weight: 900;
+            color: var(--primary);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            line-height: 1.1;
+        }
+
+        .brand-sub {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            display: block;
+        }
+
+        .header-center-banner {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            padding: 0 8px;
+        }
+
+        #header-announcement-banner {
+            display: none;
+            background: var(--primary);
+            color: #000000;
+            padding: 5px 12px;
+            font-weight: 900;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            border-radius: 4px;
+            letter-spacing: 0.3px;
+            text-align: center;
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-header-action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 6px;
+            text-decoration: none;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+            transition: transform 0.15s ease;
+        }
+
+        .btn-header-action:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn-header-phone {
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            font-size: 1.15rem;
+        }
+
+        .btn-header-sms {
+            background: linear-gradient(135deg, #38bdf8, #0284c7);
+            font-size: 1.15rem;
+        }
+
+        .btn-header-fb {
+            background: linear-gradient(135deg, #1877f2, #0d65d9);
+        }
+
+        .btn-header-fb svg {
+            width: 20px;
+            height: 20px;
+            fill: #ffffff;
+        }
+
+        .header-nav-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 16px;
+            background: rgba(0, 0, 0, 0.28);
+            border-top: 1px solid #222;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            font-size: 0.92rem;
+            font-weight: 700;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            transition: color 0.15s;
+            padding: 2px 4px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+
+        /* HERO BANNER */
+        .gallery-hero {
+            background: radial-gradient(circle at top center, rgba(255, 204, 0, 0.11), transparent 62%), #13151a;
+            border-bottom: 1px solid #23262e;
+            padding: 36px 20px 28px;
+            text-align: center;
+        }
+
+        .gallery-hero-inner {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.72rem;
+            font-weight: 900;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .gallery-hero h1 {
+            margin: 0 0 10px;
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            color: #ffffff;
+        }
+
+        .gallery-hero h1 span {
+            color: var(--primary);
+        }
+
+        .gallery-hero p {
+            margin: 0 auto 18px;
+            max-width: 620px;
+            font-size: 0.96rem;
+            color: #cbd5e1;
+        }
+
+        .hero-meta-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .back-home-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: #e2e8f0;
+            text-decoration: none;
+            padding: 7px 14px;
+            border-radius: 999px;
+            background: #1c2028;
+            border: 1px solid #2f3542;
+            transition: border-color 0.15s, color 0.15s;
+        }
+
+        .back-home-link:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .photo-count-pill {
+            display: inline-flex;
+            align-items: center;
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--primary);
+            background: var(--primary-soft);
+            border: 1px solid rgba(255, 204, 0, 0.35);
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* MAIN GALLERY CONTAINER */
+        main.gallery-main {
+            flex: 1;
+            max-width: 1180px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 24px 16px 64px;
+        }
+
+        /* CATEGORY FILTER PILLS */
+        .filter-bar-wrap {
+            position: sticky;
+            top: 105px;
+            z-index: 30;
+            background: rgba(17, 17, 17, 0.92);
+            backdrop-filter: blur(10px);
+            margin: 0 -16px 24px;
+            padding: 12px 16px;
+            border-bottom: 1px solid #23262e;
+        }
+
+        .filter-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+            max-width: 1148px;
+            margin: 0 auto;
+            padding-bottom: 2px;
+        }
+
+        .filter-bar::-webkit-scrollbar {
+            display: none;
+        }
+
+        @media (min-width: 768px) {
+            .filter-bar {
+                justify-content: center;
+                flex-wrap: wrap;
+                overflow-x: visible;
+            }
+        }
+
+        .filter-pill {
+            flex-shrink: 0;
+            appearance: none;
+            border: 1px solid #2f3542;
+            background: #181b21;
+            color: #d1d5db;
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 800;
+            padding: 8px 15px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.16s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .filter-pill:hover {
+            border-color: rgba(255, 204, 0, 0.65);
+            color: #ffffff;
+        }
+
+        .filter-pill.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #111111;
+            box-shadow: 0 4px 14px rgba(255, 204, 0, 0.25);
+        }
+
+        .filter-pill .pill-count {
+            font-size: 0.72rem;
+            font-weight: 900;
+            opacity: 0.78;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* RESPONSIVE MASONRY / GRID LAYOUT */
+        .gallery-masonry {
+            columns: 1;
+            column-gap: 16px;
+        }
+
+        @media (min-width: 560px) {
+            .gallery-masonry {
+                columns: 2;
+            }
+        }
+
+        @media (min-width: 960px) {
+            .gallery-masonry {
+                columns: 3;
+                column-gap: 18px;
+            }
+        }
+
+        .gallery-card {
+            break-inside: avoid;
+            margin: 0 0 16px 0;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 0;
+            color: inherit;
+            font-family: inherit;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(255, 204, 0, 0.65);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+        }
+
+        .gallery-card-media {
+            position: relative;
+            background: #0d0f13;
+            overflow: hidden;
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+            min-height: 180px;
+            max-height: 520px;
+            transition: transform 0.35s ease;
+        }
+
+        .gallery-card:hover img {
+            transform: scale(1.03);
+        }
+
+        .gallery-cat-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(17, 17, 17, 0.86);
+            border: 1px solid rgba(255, 204, 0, 0.6);
+            color: var(--primary);
+            font-size: 0.68rem;
+            font-weight: 900;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 4px 9px;
+            border-radius: 999px;
+            backdrop-filter: blur(6px);
+        }
+
+        .gallery-card-caption {
+            padding: 11px 13px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #f1f5f9;
+            background: var(--card-bg);
+            border-top: 1px solid #262b35;
+        }
+
+        .gallery-empty-state {
+            text-align: center;
+            padding: 48px 20px;
+            background: var(--surface);
+            border: 1px dashed var(--border-color);
+            border-radius: 16px;
+            color: var(--text-muted);
+        }
+
+        .gallery-empty-state strong {
+            display: block;
+            color: #ffffff;
+            font-size: 1.05rem;
+            margin-bottom: 6px;
+        }
+
+        /* BOTTOM CTA CARD */
+        .gallery-cta-box {
+            margin-top: 44px;
+            padding: 28px 20px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #1a1c22, #121418);
+            border: 1px solid #2e333e;
+            border-left: 4px solid var(--primary);
+            text-align: center;
+        }
+
+        .gallery-cta-box h2 {
+            margin: 0 0 8px;
+            font-size: 1.35rem;
+            font-weight: 900;
+            color: #ffffff;
+        }
+
+        .gallery-cta-box p {
+            margin: 0 0 18px;
+            color: #9ca3af;
+            font-size: 0.92rem;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: var(--primary);
+            color: #111111;
+            font-weight: 900;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 13px 26px;
+            border-radius: 10px;
+            text-decoration: none;
+            box-shadow: 0 6px 20px rgba(255, 204, 0, 0.25);
+            transition: transform 0.15s ease, background 0.15s ease;
+        }
+
+        .btn-primary:hover {
+            background: #e6b800;
+            transform: translateY(-1px);
+        }
+
+        /* FULL-SCREEN LIGHTBOX MODAL WITH NEXT/PREV & SWIPE */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: rgba(6, 7, 10, 0.95);
+            backdrop-filter: blur(8px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            user-select: none;
+        }
+
+        .lightbox[hidden] {
+            display: none;
+        }
+
+        .lightbox-topbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 210;
+            background: linear-gradient(180deg, rgba(6, 7, 10, 0.85), transparent);
+        }
+
+        .lightbox-counter {
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: #cbd5e1;
+            font-variant-numeric: tabular-nums;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 5px 12px;
+            border-radius: 999px;
+        }
+
+        .lightbox-close {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(20, 22, 28, 0.85);
+            color: #ffffff;
+            font-size: 1.5rem;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.15s, border-color 0.15s;
+        }
+
+        .lightbox-close:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #111111;
+        }
+
+        .lightbox-stage {
+            position: relative;
+            width: 100%;
+            max-width: 1080px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 28px;
+        }
+
+        .lightbox-img {
+            max-width: 100%;
+            max-height: 74vh;
+            width: auto;
+            height: auto;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+            object-fit: contain;
+        }
+
+        .lightbox-nav {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 204, 0, 0.45);
+            background: rgba(17, 17, 17, 0.82);
+            color: var(--primary);
+            font-size: 1.65rem;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 215;
+            transition: background 0.15s, transform 0.15s;
+        }
+
+        .lightbox-nav:hover {
+            background: var(--primary);
+            color: #111111;
+        }
+
+        .lightbox-nav.prev {
+            left: 14px;
+        }
+
+        .lightbox-nav.next {
+            right: 14px;
+        }
+
+        .lightbox-nav[hidden] {
+            display: none;
+        }
+
+        .lightbox-meta {
+            margin-top: 14px;
+            text-align: center;
+            max-width: 680px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .lightbox-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: #111111;
+            font-size: 0.72rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 4px 11px;
+            border-radius: 999px;
+        }
+
+        .lightbox-caption {
+            margin: 0;
+            color: #f8fafc;
+            font-size: 0.96rem;
+            font-weight: 700;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--footer-bg);
+            border-top: 1px solid #262930;
+            text-align: center;
+            padding: 26px 16px;
+            font-size: 0.85rem;
+            color: #9ca3af;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        @media (max-width: 600px) {
+            .brand-sub {
+                display: none;
+            }
+            .filter-bar-wrap {
+                top: 98px;
+            }
+            .lightbox-nav {
+                width: 40px;
+                height: 40px;
+                font-size: 1.4rem;
+            }
+            .lightbox-nav.prev {
+                left: 8px;
+            }
+            .lightbox-nav.next {
+                right: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- STICKY HEADER -->
+    <header>
+        <div class="header-top-row">
+            <div class="logo-row">
+                <a href="index.html" aria-label="Krueger Painting Home">
+                    <div class="logo-circle">
+                        <img src="" alt="Krueger Painting logo" class="logo-img" id="header-logo-img" hidden>
+                        <div class="logo-fallback" id="header-logo-fallback">
+                            <span class="logo-monogram">KP</span>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="brand-title" id="header-brand-title">Krueger Painting</span>
+                        <span class="brand-sub">Washington County &amp; SE Wisconsin</span>
+                    </div>
+                </a>
+            </div>
+            <div class="header-center-banner">
+                <div id="header-announcement-banner"></div>
+            </div>
+            <div class="header-actions">
+                <a href="tel:262-443-1199" class="btn-header-action btn-header-phone" id="header-phone-link" aria-label="Call Now">📞</a>
+                <a href="sms:262-443-1199?body=Hi!%20I'm%20interested%20in%20getting%20a%20free%20estimate%20for%20a%20painting%20project." class="btn-header-action btn-header-sms" id="header-sms-link" aria-label="Text Us">💬</a>
+                <a href="https://www.facebook.com/share/1EySXfm7FM/" target="_blank" rel="noopener" class="btn-header-action btn-header-fb" aria-label="Facebook">
+                    <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                </a>
+            </div>
+        </div>
+        <div class="header-nav-row">
+            <nav class="nav-links" aria-label="Primary Navigation">
+                <a href="index.html">Home</a>
+                <a href="index.html#services">Services</a>
+                <a href="gallery.html" class="active" aria-current="page">Gallery</a>
+                <a href="index.html#service-area">Service Area</a>
+                <a href="index.html#estimate">Free Estimate</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- GALLERY HERO -->
+    <section class="gallery-hero">
+        <div class="gallery-hero-inner">
+            <span class="eyebrow">Krueger Painting Portfolio</span>
+            <h1>Project <span>Photo Gallery</span></h1>
+            <p>Browse our completed interior, cabinet, exterior, wood &amp; handrail, and drywall repair work across Southeast Wisconsin.</p>
+            <div class="hero-meta-row">
+                <a href="index.html" class="back-home-link">← Back to Home</a>
+                <span class="photo-count-pill" id="gallery-count-pill">Loading photos...</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN GALLERY -->
+    <main class="gallery-main">
+        <!-- Category Filter Pills -->
+        <div class="filter-bar-wrap">
+            <div id="gallery-filter-bar" class="filter-bar" role="tablist" aria-label="Filter photos by category"></div>
+        </div>
+
+        <!-- Responsive Masonry Grid -->
+        <div id="gallery-grid" class="gallery-masonry" aria-live="polite">
+            <div class="gallery-empty-state" style="column-span: all;">
+                <strong>Loading project gallery...</strong>
+                Fetching photos from Krueger Painting portfolio.
+            </div>
+        </div>
+
+        <!-- Bottom CTA -->
+        <div class="gallery-cta-box">
+            <h2>Ready for a Flawless Finish?</h2>
+            <p>Fully insured residential painting &amp; drywall finishing with free written estimates.</p>
+            <a href="index.html#estimate" class="btn-primary">Request Your Free Estimate</a>
+        </div>
+    </main>
+
+    <!-- FULL-SCREEN LIGHTBOX MODAL -->
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Project photo viewer" hidden>
+        <div class="lightbox-topbar">
+            <span class="lightbox-counter" id="lightbox-counter">1 / 1</span>
+            <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close photo viewer">&times;</button>
+        </div>
+
+        <button type="button" class="lightbox-nav prev" id="lightbox-prev" aria-label="Previous photo">&#8249;</button>
+        <div class="lightbox-stage" id="lightbox-stage">
+            <img src="" alt="" id="lightbox-img" class="lightbox-img">
+        </div>
+        <button type="button" class="lightbox-nav next" id="lightbox-next" aria-label="Next photo">&#8250;</button>
+
+        <div class="lightbox-meta">
+            <span class="lightbox-badge" id="lightbox-badge">Interior</span>
+            <p class="lightbox-caption" id="lightbox-caption"></p>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p style="margin: 0 0 8px;"><strong>Phone:</strong> <a href="tel:262-443-1199" id="footer-phone-text">262-443-1199</a> &nbsp;•&nbsp; N630 Moraine Dr., Campbellsport, WI 53010</p>
+        <p style="margin: 0;">&copy; <span id="year-copy"></span> Krueger Painting. All rights reserved.</p>
+    </footer>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const GALLERY_CATEGORIES = [
+            "All",
+            "Interior",
+            "Cabinets",
+            "Exterior",
+            "Wood & Handrails",
+            "Drywall & Repairs"
+        ];
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBBFi6XGAsdENyNGzHlIAjxlcqwGA9f0Cc",
+            authDomain: "kpwebsite-83a6b.firebaseapp.com",
+            projectId: "kpwebsite-83a6b",
+            storageBucket: "kpwebsite-83a6b.firebasestorage.app",
+            messagingSenderId: "489955386353",
+            appId: "1:489955386353:web:57ff0a92fb9dc3bd189a50",
+            measurementId: "G-PV7PNYLMB4"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        let allPhotos = [];
+        let filteredPhotos = [];
+        let activeCategory = "All";
+        let activeLightboxIdx = 0;
+
+        function normalizeCategory(rawCategory, rawTag, rawCaption) {
+            const direct = String(rawCategory || "").trim();
+            if (GALLERY_CATEGORIES.includes(direct) && direct !== "All") {
+                return direct;
+            }
+            const combined = `${direct} ${rawTag || ""} ${rawCaption || ""}`.toLowerCase();
+            if (/cabinet|vanit|cupboard/.test(combined)) return "Cabinets";
+            if (/handrail|rail|stair|wood|stain|banister|mantel/.test(combined)) return "Wood & Handrails";
+            if (/drywall|patch|repair|plaster|mud|tape|ceiling crack/.test(combined)) return "Drywall & Repairs";
+            if (/exterior|deck|siding|porch|fascia|soffit|garage|barn|house|wash|outside/.test(combined)) return "Exterior";
+            return "Interior";
+        }
+
+        function normalizePhotoRecord(raw, idx) {
+            if (!raw || typeof raw !== "object") return null;
+            const src = raw.src || raw.url || raw.image || "";
+            if (!src) return null;
+            const caption = (raw.caption || raw.title || (raw.tag && !/^(completed|before|after)$/i.test(raw.tag) ? raw.tag : "") || "").trim();
+            const category = normalizeCategory(raw.category, raw.tag, caption);
+            return {
+                id: String(raw.id || `photo-${idx}`),
+                src,
+                category,
+                caption,
+                featured: Boolean(raw.featured),
+                order: typeof raw.order === "number" ? raw.order : idx
+            };
+        }
+
+        async function loadManifestJson() {
+            try {
+                const res = await fetch(`gallery.json?t=${Date.now()}`, { cache: "no-store" });
+                if (!res.ok) return [];
+                const data = await res.json();
+                const list = Array.isArray(data) ? data : Array.isArray(data.photos) ? data.photos : [];
+                return list.map(normalizePhotoRecord).filter(Boolean);
+            } catch {
+                return [];
+            }
+        }
+
+        async function loadCloudSiteData() {
+            try {
+                const snap = await getDoc(doc(db, "content", "mainSite"));
+                if (!snap.exists()) return null;
+                return snap.data();
+            } catch {
+                return null;
+            }
+        }
+
+        function applyBranding(siteData) {
+            if (!siteData) return;
+            if (siteData.bizName) {
+                document.getElementById("header-brand-title").textContent = siteData.bizName;
+                document.title = `Project Photo Gallery | ${siteData.bizName}`;
+            }
+            if (siteData.phone) {
+                document.getElementById("header-phone-link").href = "tel:" + siteData.phone;
+                document.getElementById("header-sms-link").href = `sms:${siteData.phone}?body=Hi!%20I'm%20interested%20in%20getting%20a%20free%20estimate%20for%20a%20painting%20project.`;
+                const fp = document.getElementById("footer-phone-text");
+                fp.textContent = siteData.phone;
+                fp.href = "tel:" + siteData.phone;
+            }
+            if (siteData.logoUrl) {
+                const img = document.getElementById("header-logo-img");
+                img.src = siteData.logoUrl;
+                img.hidden = false;
+                document.getElementById("header-logo-fallback").hidden = true;
+            }
+            const banner = document.getElementById("header-announcement-banner");
+            if (siteData.bannerActive && siteData.bannerText) {
+                banner.textContent = siteData.bannerText;
+                banner.style.display = "block";
+            }
+        }
+
+        function renderFilterBar() {
+            const bar = document.getElementById("gallery-filter-bar");
+            bar.innerHTML = "";
+
+            const counts = { All: allPhotos.length };
+            GALLERY_CATEGORIES.forEach((cat) => {
+                if (cat !== "All") counts[cat] = 0;
+            });
+            allPhotos.forEach((p) => {
+                counts[p.category] = (counts[p.category] || 0) + 1;
+            });
+
+            GALLERY_CATEGORIES.forEach((cat) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "filter-pill" + (activeCategory === cat ? " active" : "");
+                btn.setAttribute("role", "tab");
+                btn.setAttribute("aria-selected", activeCategory === cat ? "true" : "false");
+                btn.dataset.galleryFilter = cat;
+                btn.innerHTML = `<span>${cat}</span><span class="pill-count">${counts[cat] || 0}</span>`;
+                btn.addEventListener("click", () => {
+                    activeCategory = cat;
+                    renderFilterBar();
+                    renderGrid();
+                });
+                bar.appendChild(btn);
+            });
+        }
+
+        function renderGrid() {
+            const grid = document.getElementById("gallery-grid");
+            const countPill = document.getElementById("gallery-count-pill");
+
+            filteredPhotos = activeCategory === "All"
+                ? allPhotos
+                : allPhotos.filter((p) => p.category === activeCategory);
+
+            countPill.textContent = `${filteredPhotos.length} ${filteredPhotos.length === 1 ? "Photo" : "Photos"}${activeCategory !== "All" ? ` in ${activeCategory}` : ""}`;
+
+            grid.innerHTML = "";
+            if (filteredPhotos.length === 0) {
+                grid.innerHTML = `
+                    <div class="gallery-empty-state" style="column-span: all;">
+                        <strong>${activeCategory === "All" ? "Project photos coming soon" : `No ${activeCategory} photos yet`}</strong>
+                        ${activeCategory === "All"
+                            ? "Check back soon or request a free estimate below."
+                            : "Select another category above to view more completed Krueger Painting work."}
+                    </div>
+                `;
+                return;
+            }
+
+            filteredPhotos.forEach((photo, idx) => {
+                const card = document.createElement("button");
+                card.type = "button";
+                card.className = "gallery-card";
+                card.dataset.galleryCard = String(idx);
+                card.setAttribute("aria-label", `View ${photo.caption || photo.category} photo`);
+
+                const media = document.createElement("div");
+                media.className = "gallery-card-media";
+
+                const img = document.createElement("img");
+                img.src = photo.src;
+                img.alt = photo.caption ? `${photo.caption} — ${photo.category} by Krueger Painting` : `${photo.category} project by Krueger Painting`;
+                img.loading = "lazy";
+                img.decoding = "async";
+                media.appendChild(img);
+
+                const badge = document.createElement("span");
+                badge.className = "gallery-cat-badge";
+                badge.textContent = photo.category;
+                media.appendChild(badge);
+
+                card.appendChild(media);
+
+                if (photo.caption) {
+                    const cap = document.createElement("div");
+                    cap.className = "gallery-card-caption";
+                    cap.textContent = photo.caption;
+                    card.appendChild(cap);
+                }
+
+                card.addEventListener("click", () => openLightbox(idx));
+                grid.appendChild(card);
+            });
+        }
+
+        function openLightbox(idx) {
+            if (!filteredPhotos.length) return;
+            activeLightboxIdx = ((idx % filteredPhotos.length) + filteredPhotos.length) % filteredPhotos.length;
+            updateLightboxContent();
+            const lb = document.getElementById("lightbox");
+            lb.hidden = false;
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeLightbox() {
+            const lb = document.getElementById("lightbox");
+            lb.hidden = true;
+            document.body.style.overflow = "";
+        }
+
+        function stepLightbox(delta) {
+            if (filteredPhotos.length <= 1) return;
+            activeLightboxIdx = (activeLightboxIdx + delta + filteredPhotos.length) % filteredPhotos.length;
+            updateLightboxContent();
+        }
+
+        function updateLightboxContent() {
+            const photo = filteredPhotos[activeLightboxIdx];
+            if (!photo) return;
+            document.getElementById("lightbox-img").src = photo.src;
+            document.getElementById("lightbox-img").alt = photo.caption || photo.category;
+            document.getElementById("lightbox-badge").textContent = photo.category;
+            document.getElementById("lightbox-caption").textContent = photo.caption || "";
+            document.getElementById("lightbox-counter").textContent = `${activeLightboxIdx + 1} / ${filteredPhotos.length}`;
+
+            const showArrows = filteredPhotos.length > 1;
+            document.getElementById("lightbox-prev").hidden = !showArrows;
+            document.getElementById("lightbox-next").hidden = !showArrows;
+        }
+
+        function setupLightboxControls() {
+            const lb = document.getElementById("lightbox");
+            document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
+            document.getElementById("lightbox-prev").addEventListener("click", (e) => {
+                e.stopPropagation();
+                stepLightbox(-1);
+            });
+            document.getElementById("lightbox-next").addEventListener("click", (e) => {
+                e.stopPropagation();
+                stepLightbox(1);
+            });
+            lb.addEventListener("click", (e) => {
+                if (e.target === lb || e.target === document.getElementById("lightbox-stage")) {
+                    closeLightbox();
+                }
+            });
+
+            // Keyboard navigation
+            document.addEventListener("keydown", (e) => {
+                if (lb.hidden) return;
+                if (e.key === "Escape") closeLightbox();
+                else if (e.key === "ArrowLeft") stepLightbox(-1);
+                else if (e.key === "ArrowRight") stepLightbox(1);
+            });
+
+            // Touch swipe left / right on mobile
+            let touchStartX = 0;
+            let touchStartY = 0;
+            lb.addEventListener("touchstart", (e) => {
+                if (!e.touches || !e.touches[0]) return;
+                touchStartX = e.touches[0].clientX;
+                touchStartY = e.touches[0].clientY;
+            }, { passive: true });
+
+            lb.addEventListener("touchend", (e) => {
+                if (!e.changedTouches || !e.changedTouches[0]) return;
+                const dx = e.changedTouches[0].clientX - touchStartX;
+                const dy = e.changedTouches[0].clientY - touchStartY;
+                if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+                    if (dx < 0) stepLightbox(1);
+                    else stepLightbox(-1);
+                }
+            }, { passive: true });
+        }
+
+        async function initGalleryPage() {
+            document.getElementById("year-copy").textContent = new Date().getFullYear();
+            setupLightboxControls();
+
+            // Support optional ?category=Interior deep links
+            const urlCat = new URLSearchParams(window.location.search).get("category");
+            if (urlCat && GALLERY_CATEGORIES.includes(urlCat)) {
+                activeCategory = urlCat;
+            }
+
+            const [manifestPhotos, cloudSite] = await Promise.all([
+                loadManifestJson(),
+                loadCloudSiteData()
+            ]);
+
+            applyBranding(cloudSite);
+
+            const cloudPhotos = Array.isArray(cloudSite?.photos)
+                ? cloudSite.photos.map((p, i) => normalizePhotoRecord(p, manifestPhotos.length + i)).filter(Boolean)
+                : [];
+
+            // Merge manifest photos first (GitHub /images/gallery/), then any legacy cloud photos not already present
+            const seenSrc = new Set();
+            const merged = [];
+            [...manifestPhotos, ...cloudPhotos].forEach((item) => {
+                if (!seenSrc.has(item.src)) {
+                    seenSrc.add(item.src);
+                    merged.push(item);
+                }
+            });
+
+            allPhotos = merged;
+            renderFilterBar();
+            renderGrid();
+        }
+
+        document.addEventListener("DOMContentLoaded", initGalleryPage);
+    </script>
+</body>
+</html>
