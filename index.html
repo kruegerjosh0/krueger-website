@@ -109,6 +109,35 @@ header {
     width: 100%;
     box-sizing: border-box;
 }
+@media (max-width: 768px) {
+    .header-top-row {
+        flex-wrap: wrap;
+        padding: 10px 14px;
+        row-gap: 8px;
+    }
+    .logo-row {
+        order: 1;
+    }
+    .header-actions {
+        order: 2;
+        margin-left: auto;
+    }
+    .header-center-banner {
+        order: 3;
+        flex: 0 0 100%;
+        width: 100%;
+        padding: 0;
+        display: none;
+    }
+    .header-center-banner.has-banner {
+        display: flex;
+    }
+    #header-announcement-banner {
+        font-size: 0.72rem;
+        padding: 6px 10px;
+        line-height: 1.3;
+    }
+}
 .header-actions {
     display: flex;
     align-items: center;
@@ -2048,11 +2077,14 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
 
             // Header Banner Render
             const headerBanner = document.getElementById('header-announcement-banner');
+            const headerBannerWrap = headerBanner ? headerBanner.closest('.header-center-banner') : null;
             if (window.siteData.bannerActive && window.siteData.bannerText) {
                 headerBanner.textContent = window.siteData.bannerText;
                 headerBanner.style.display = 'block';
+                if (headerBannerWrap) headerBannerWrap.classList.add('has-banner');
             } else {
                 headerBanner.style.display = 'none';
+                if (headerBannerWrap) headerBannerWrap.classList.remove('has-banner');
             }
 
             if (window.siteData.heroBg) {
@@ -2391,11 +2423,13 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
 
                 grid.innerHTML = "";
                 homepageHighlights.forEach((p) => {
+                    const cleanCap = String(p.caption || '').trim();
+                    const isRedundantCap = !cleanCap || cleanCap.toLowerCase() === String(p.category || '').trim().toLowerCase();
                     const fig = document.createElement('figure');
                     fig.className = 'photo-tile';
                     fig.onclick = () => {
                         document.getElementById('lightbox-img').src = p.displaySrc;
-                        const labelParts = [p.category, p.stage, p.caption].filter(Boolean);
+                        const labelParts = [p.category, p.stage, isRedundantCap ? '' : cleanCap].filter(Boolean);
                         document.getElementById('lightbox-caption').textContent = labelParts.join(' • ');
                         document.getElementById('lightbox').hidden = false;
                     };
@@ -2414,15 +2448,15 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
 
                     const img = document.createElement('img');
                     img.src = p.displaySrc;
-                    img.alt = p.caption ? `${p.caption} (${p.category})` : `${p.category} Painting Project`;
+                    img.alt = !isRedundantCap ? `${cleanCap} (${p.category})` : `${p.category} Painting Project`;
                     img.loading = "lazy";
                     img.decoding = "async";
                     fig.appendChild(img);
 
-                    if (p.caption) {
+                    if (!isRedundantCap) {
                         const cap = document.createElement('figcaption');
                         cap.className = 'photo-tile-caption';
-                        cap.textContent = p.caption;
+                        cap.textContent = cleanCap;
                         fig.appendChild(cap);
                     }
 

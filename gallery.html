@@ -770,12 +770,60 @@
             font-weight: 700;
         }
 
+        @media (max-width: 768px) {
+            .header-top-row {
+                flex-wrap: wrap;
+                padding: 10px 14px;
+                row-gap: 8px;
+            }
+            .logo-row {
+                order: 1;
+            }
+            .header-actions {
+                order: 2;
+                margin-left: auto;
+            }
+            .header-center-banner {
+                order: 3;
+                flex: 0 0 100%;
+                width: 100%;
+                padding: 0;
+                display: none;
+            }
+            .header-center-banner.has-banner {
+                display: flex;
+            }
+            #header-announcement-banner {
+                font-size: 0.72rem;
+                padding: 6px 10px;
+                line-height: 1.3;
+            }
+        }
+
         @media (max-width: 600px) {
+            .logo-circle {
+                width: 38px;
+                height: 38px;
+            }
+            .logo-row a {
+                gap: 7px;
+            }
+            .brand-title {
+                font-size: 0.84rem;
+                letter-spacing: 0.3px;
+            }
             .brand-sub {
                 display: none;
             }
+            .header-actions {
+                gap: 6px;
+            }
+            .btn-header-action {
+                width: 34px;
+                height: 34px;
+            }
             .filter-bar-wrap {
-                top: 98px;
+                top: var(--header-h, 114px);
             }
             .lightbox-nav {
                 width: 40px;
@@ -961,12 +1009,21 @@
             return "Interior";
         }
 
+        function isRedundantCaption(caption, category) {
+            const cleanCap = String(caption || "").trim().toLowerCase();
+            if (!cleanCap) return true;
+            const cleanCat = String(category || "").trim().toLowerCase();
+            if (cleanCap === cleanCat) return true;
+            return GALLERY_CATEGORIES.some((cat) => cat !== "All" && cat.toLowerCase() === cleanCap);
+        }
+
         function normalizePhotoRecord(raw, idx) {
             if (!raw || typeof raw !== "object") return null;
             const src = raw.src || raw.url || raw.image || "";
             if (!src) return null;
-            const caption = (raw.caption || raw.title || (raw.tag && !/^(completed|before|after|in progress)$/i.test(raw.tag) ? raw.tag : "") || "").trim();
-            const category = normalizeCategory(raw.category, raw.tag, caption);
+            const rawCaption = (raw.caption || raw.title || (raw.tag && !/^(completed|before|after|in progress)$/i.test(raw.tag) ? raw.tag : "") || "").trim();
+            const category = normalizeCategory(raw.category, raw.tag, rawCaption);
+            const caption = isRedundantCaption(rawCaption, category) ? "" : rawCaption;
             const stage = normalizeStage(raw.stage, raw.tag);
             return {
                 id: String(raw.id || `photo-${idx}`),
@@ -1002,6 +1059,13 @@
             }
         }
 
+        function syncHeaderHeightVar() {
+            const hdr = document.querySelector("header");
+            if (hdr) {
+                document.documentElement.style.setProperty("--header-h", `${hdr.offsetHeight}px`);
+            }
+        }
+
         function applyBranding(siteData) {
             if (!siteData) return;
             if (siteData.bizName) {
@@ -1022,10 +1086,16 @@
                 document.getElementById("header-logo-fallback").hidden = true;
             }
             const banner = document.getElementById("header-announcement-banner");
+            const bannerWrap = banner ? banner.closest(".header-center-banner") : null;
             if (siteData.bannerActive && siteData.bannerText) {
                 banner.textContent = siteData.bannerText;
                 banner.style.display = "block";
+                if (bannerWrap) bannerWrap.classList.add("has-banner");
+            } else {
+                if (banner) banner.style.display = "none";
+                if (bannerWrap) bannerWrap.classList.remove("has-banner");
             }
+            syncHeaderHeightVar();
         }
 
         function renderFilterBar() {
@@ -1112,7 +1182,7 @@
 
                 card.appendChild(media);
 
-                if (photo.caption) {
+                if (!isRedundantCaption(photo.caption, photo.category)) {
                     const cap = document.createElement("div");
                     cap.className = "gallery-card-caption";
                     cap.textContent = photo.caption;
@@ -1165,7 +1235,9 @@
                 }
             }
 
-            document.getElementById("lightbox-caption").textContent = photo.caption || "";
+            document.getElementById("lightbox-caption").textContent = isRedundantCaption(photo.caption, photo.category)
+                ? ""
+                : photo.caption;
             document.getElementById("lightbox-counter").textContent = `${activeLightboxIdx + 1} / ${filteredPhotos.length}`;
 
             const showArrows = filteredPhotos.length > 1;
@@ -1220,6 +1292,8 @@
 
         async function initGalleryPage() {
             document.getElementById("year-copy").textContent = new Date().getFullYear();
+            syncHeaderHeightVar();
+            window.addEventListener("resize", syncHeaderHeightVar);
             setupLightboxControls();
 
             // Support optional ?category=Interior deep links
