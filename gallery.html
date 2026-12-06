@@ -489,21 +489,27 @@
         }
 
         .gallery-stage-badge.stage-before,
-        .lightbox-stage-badge.stage-before {
+        .lightbox-stage-badge.stage-before,
+        .gallery-stage-badge.stage-start,
+        .lightbox-stage-badge.stage-start {
             background: rgba(234, 88, 12, 0.9);
             color: #ffffff;
             border: 1px solid rgba(251, 146, 60, 0.85);
         }
 
         .gallery-stage-badge.stage-in-progress,
-        .lightbox-stage-badge.stage-in-progress {
+        .lightbox-stage-badge.stage-in-progress,
+        .gallery-stage-badge.stage-middle,
+        .lightbox-stage-badge.stage-middle {
             background: rgba(2, 132, 199, 0.9);
             color: #ffffff;
             border: 1px solid rgba(56, 189, 248, 0.85);
         }
 
         .gallery-stage-badge.stage-after,
-        .lightbox-stage-badge.stage-after {
+        .lightbox-stage-badge.stage-after,
+        .gallery-stage-badge.stage-end,
+        .lightbox-stage-badge.stage-end {
             background: rgba(22, 163, 74, 0.9);
             color: #ffffff;
             border: 1px solid rgba(74, 222, 128, 0.85);
@@ -974,6 +980,9 @@
         let activeCategory = "All";
         let activeLightboxIdx = 0;
 
+        const GALLERY_MANIFEST_PATH = "gallery.json";
+        const GH_CONFIG_KEY = "kp_gh_gallery_config";
+
         function normalizeStage(rawStage, rawTag) {
             if (rawStage === "") return "";
             const direct = String(rawStage || "").trim();
@@ -981,11 +990,17 @@
                 if (/^before$/i.test(direct)) return "Before";
                 if (/^in[\s_-]*progress$/i.test(direct)) return "In Progress";
                 if (/^after$/i.test(direct)) return "After";
+                if (/^start$/i.test(direct)) return "Start";
+                if (/^middle$/i.test(direct)) return "Middle";
+                if (/^end$/i.test(direct)) return "End";
             }
             const tagStr = String(rawTag || "").trim();
             if (/\bin\s*progress\b/i.test(tagStr)) return "In Progress";
             if (/\bbefore\b/i.test(tagStr)) return "Before";
             if (/\bafter\b/i.test(tagStr)) return "After";
+            if (/\bstart\b/i.test(tagStr)) return "Start";
+            if (/\bmiddle\b/i.test(tagStr)) return "Middle";
+            if (/\bend\b/i.test(tagStr)) return "End";
             return "";
         }
 
@@ -993,6 +1008,9 @@
             if (stage === "Before") return "before";
             if (stage === "In Progress") return "in-progress";
             if (stage === "After") return "after";
+            if (stage === "Start") return "start";
+            if (stage === "Middle") return "middle";
+            if (stage === "End") return "end";
             return "";
         }
 
@@ -1045,7 +1063,7 @@
             if (!raw || typeof raw !== "object") return null;
             const src = raw.src || raw.url || raw.image || "";
             if (!src) return null;
-            const rawCaption = (raw.caption || raw.title || (raw.tag && !/^(completed|before|after|in progress)$/i.test(raw.tag) ? raw.tag : "") || "").trim();
+            const rawCaption = (raw.caption || raw.title || (raw.tag && !/^(completed|before|after|in progress|start|middle|end)$/i.test(raw.tag) ? raw.tag : "") || "").trim();
             const category = normalizeCategory(raw.category, raw.tag, rawCaption);
             const caption = isRedundantCaption(rawCaption, category) ? "" : rawCaption;
             const stage = normalizeStage(raw.stage, raw.tag);
@@ -1060,11 +1078,62 @@
             };
         }
 
+        function base64ToUtf8(b64) {
+            const binary = atob(String(b64 || "").replace(/\s/g, ""));
+            const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+            return new TextDecoder().decode(bytes);
+        }
+
+        async function loadLiveGithubManifestIfConfigured() {
+            try {
+                const raw = localStorage.getItem(GH_CONFIG_KEY);
+                if (!raw) return null;
+                const parsed = JSON.parse(raw);
+                const token = String(parsed.token || "").trim();
+                if (!token) return null;
+                const repo = String(parsed.repo || "kruegerjosh0/krueger-website").trim();
+                const branch = String(parsed.branch || "main").trim();
+                const url = `https://api.github.com/repos/${repo}/contents/${GALLERY_MANIFEST_PATH}?ref=${encodeURIComponent(branch)}&t=${Date.now()}`;
+                const res = await fetch(url, {
+                    method: "GET",
+                    cache: "no-store",
+                    headers: {
+                        "Authorization": `Bearer ${token}`,
+                        "Accept": "application/vnd.github+json",
+                        "If-None-Match": ""
+                    }
+                });
+                if (!res.ok) return null;
+                const file = await res.json();
+                return JSON.parse(base64ToUtf8(file.content));
+            } catch {
+                return null;
+            }
+        }
+
         async function loadManifestJson() {
             try {
-                const res = await fetch(`gallery.json?t=${Date.now()}`, { cache: "no-store" });
-                if (!res.ok) return [];
-                const data = await res.json();
+                const [liveData, staticData] = await Promise.all([
+                    loadLiveGithubManifestIfConfigured(),
+                    (async () => {
+                        try {
+                            const res = await fetch(`${GALLERY_MANIFEST_PATH}?t=${Date.now()}`, { cache: "no-store" });
+                            if (!res.ok) return null;
+                            return await res.json();
+                        } catch {
+                            return null;
+                        }
+                    })()
+                ]);
+                let data = staticData;
+                if (liveData) {
+                    const liveTs = Date.parse(liveData.updatedAt || "") || 0;
+                    const staticTs = Date.parse(staticData?.updatedAt || "") || 0;
+                    if (!staticData || liveTs >= staticTs) {
+                        data = liveData;
+                    }
+                }
+                if (!data) return [];
                 const list = Array.isArray(data) ? data : Array.isArray(data.photos) ? data.photos : [];
                 return list.map(normalizePhotoRecord).filter(Boolean);
             } catch {

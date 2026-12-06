@@ -454,6 +454,174 @@ header {
     font-size: 0.88rem;
     font-weight: 700;
 }
+.ba-dynamic-stack {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+.ba-dynamic-stack:empty {
+    display: none;
+}
+
+/* 3-STAGE PROGRESSION SLIDER (START -> MIDDLE -> END) */
+.stage3-stage-wrap {
+    background: #0b0d10;
+    display: flex;
+    justify-content: center;
+    padding: 0;
+}
+.stage3-stage {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    aspect-ratio: 4 / 5;
+    max-height: 540px;
+    overflow: hidden;
+    background: #0d0f12;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: pan-y;
+    cursor: ew-resize;
+}
+.stage3-img-portrait {
+    object-fit: cover;
+    object-position: center 45%;
+}
+.stage3-clip {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    clip-path: inset(0 100% 0 0);
+    pointer-events: none;
+}
+.stage3-middle-clip {
+    z-index: 2;
+}
+.stage3-end-clip {
+    z-index: 3;
+}
+.stage3-corner-left {
+    left: 12px;
+    right: auto;
+    z-index: 5;
+}
+.stage3-corner-right {
+    right: 12px;
+    left: auto;
+    z-index: 5;
+}
+.stage3-active-pill {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(15, 17, 22, 0.9);
+    border: 1px solid rgba(255, 204, 0, 0.65);
+    color: var(--primary);
+    font-size: 0.75rem;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 999px;
+    white-space: nowrap;
+    max-width: calc(100% - 24px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7);
+    pointer-events: none;
+    z-index: 6;
+}
+.stage3-divider[hidden],
+.stage3-handle[hidden],
+.stage3-corner-left[hidden],
+.stage3-corner-right[hidden] {
+    display: none !important;
+}
+.stage3-controls {
+    background: #14171c;
+    border-top: 1px solid #262c34;
+    padding: 14px 16px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.stage3-scrub-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.stage3-range {
+    width: 100%;
+    height: 10px;
+    margin: 6px 0;
+    border-radius: 999px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: linear-gradient(90deg, var(--primary) var(--scrub-pct, 0%), #2c3340 var(--scrub-pct, 0%));
+    outline: none;
+    cursor: ew-resize;
+    touch-action: pan-y;
+}
+.stage3-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--primary);
+    border: 3px solid #111111;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+    cursor: ew-resize;
+}
+.stage3-range::-moz-range-thumb {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--primary);
+    border: 3px solid #111111;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+    cursor: ew-resize;
+}
+.stage3-ticks {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #94a3b8;
+}
+.stage3-pills {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+.stage3-pill {
+    appearance: none;
+    background: #1b2029;
+    border: 1px solid #313a49;
+    color: #e2e8f0;
+    border-radius: 999px;
+    padding: 9px 10px;
+    font-size: 0.78rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: all 0.16s ease;
+}
+.stage3-pill:hover {
+    border-color: rgba(255, 204, 0, 0.65);
+    color: #ffffff;
+}
+.stage3-pill.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #111111;
+    box-shadow: 0 4px 12px rgba(255, 204, 0, 0.28);
+}
+
 @media (max-width: 600px) {
     .ba-header { padding: 10px 14px; }
     .ba-header-title { font-size: 0.8rem; }
@@ -461,6 +629,8 @@ header {
     .ba-handle { width: 40px; height: 40px; font-size: 0.95rem; }
     .ba-footer { padding: 10px 14px; }
     .ba-caption-text { font-size: 0.82rem; }
+    .stage3-pill { font-size: 0.72rem; padding: 8px 6px; }
+    .stage3-active-pill { font-size: 0.68rem; padding: 5px 11px; }
 }
 
 /* GALLERY GRID */
@@ -1144,17 +1314,20 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
     backdrop-filter: blur(4px);
     pointer-events: none;
 }
-.stage-badge.stage-before {
+.stage-badge.stage-before,
+.stage-badge.stage-start {
     background: rgba(234, 88, 12, 0.88);
     color: #fff;
     border: 1px solid rgba(251, 146, 60, 0.8);
 }
-.stage-badge.stage-in-progress {
+.stage-badge.stage-in-progress,
+.stage-badge.stage-middle {
     background: rgba(2, 132, 199, 0.88);
     color: #fff;
     border: 1px solid rgba(56, 189, 248, 0.8);
 }
-.stage-badge.stage-after {
+.stage-badge.stage-after,
+.stage-badge.stage-end {
     background: rgba(22, 163, 74, 0.88);
     color: #fff;
     border: 1px solid rgba(74, 222, 128, 0.8);
@@ -1181,17 +1354,20 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
     color: #fff;
     border-color: #4b586e;
 }
-.admin-stage-pill.active-before {
+.admin-stage-pill.active-before,
+.admin-stage-pill.active-start {
     background: rgba(234, 88, 12, 0.25);
     color: #fdba74;
     border-color: #f97316;
 }
-.admin-stage-pill.active-in-progress {
+.admin-stage-pill.active-in-progress,
+.admin-stage-pill.active-middle {
     background: rgba(2, 132, 199, 0.25);
     color: #7dd3fc;
     border-color: #38bdf8;
 }
-.admin-stage-pill.active-after {
+.admin-stage-pill.active-after,
+.admin-stage-pill.active-end {
     background: rgba(22, 163, 74, 0.25);
     color: #86efac;
     border-color: #22c55e;
@@ -1278,6 +1454,70 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+}
+.admin-busy-bar {
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.5);
+    color: #bae6fd;
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 9px 13px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+.admin-bulk-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    border-radius: 8px;
+    padding: 9px 12px;
+    margin-bottom: 12px;
+}
+.btn-bulk-danger {
+    background: #dc2626;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-size: 0.78rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition: opacity 0.15s, background 0.15s;
+}
+.btn-bulk-danger:hover:not(:disabled) {
+    background: #b91c1c;
+}
+.btn-bulk-danger:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+.admin-photo-card.is-bulk-selected {
+    border-color: #ef4444 !important;
+    box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.35);
+}
+.admin-bulk-check-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #fca5a5;
+    cursor: pointer;
+    padding: 2px 4px;
+    border-radius: 4px;
+    background: rgba(239, 68, 68, 0.12);
+}
+.admin-bulk-check-wrap input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #ef4444;
+    cursor: pointer;
 }
     </style>
 </head>
@@ -1378,8 +1618,9 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
         </div>
         <p style="text-align: center; color: #aaa;" id="gallery-intro">Highlights from our recent interior, cabinet, exterior, and finish work.</p>
 
-        <!-- Permanent Locked Before & After Comparison Slider(s) — Hardcoded & Immune to Admin Portal Overwrites -->
+        <!-- Permanent Locked Before & After / 3-Stage Progression Showcase(s) — Hardcoded & Immune to Admin Portal Overwrites -->
         <div id="homepage-ba-sliders" class="ba-sliders-grid" data-permanent-ba-grid="true">
+            <!-- 1) PERMANENT LOCKED 2-STAGE CEDAR DECK BEFORE & AFTER SLIDER -->
             <article id="deck-before-after-showcase" class="ba-card" data-permanent-deck-slider="true" data-ba-slider="true" aria-label="Cedar Deck Restoration Before and After Comparison">
                 <div class="ba-header">
                     <h4 class="ba-header-title">Cedar Deck Restoration • Before &amp; After</h4>
@@ -1409,10 +1650,66 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                     <span class="ba-caption-text">Cedar Deck Restoration — Full Prep &amp; Rich Cedar Stain Finish</span>
                 </div>
             </article>
+
+            <!-- 2) PERMANENT LOCKED 3-STAGE DRYWALL REPAIR PROGRESSION SHOWCASE (START -> MIDDLE -> END) -->
+            <article id="drywall-3stage-showcase" class="ba-card stage3-card" data-permanent-drywall-slider="true" data-stage3-slider="true" aria-label="Drywall Repair 3-Stage Start to Middle to End Progression">
+                <div class="ba-header">
+                    <h4 class="ba-header-title">Drywall Repair • Start → Middle → End</h4>
+                    <span class="ba-header-hint">◀ Scrub 3 stages or tap pills ▶</span>
+                </div>
+                <div class="stage3-stage-wrap">
+                    <div class="stage3-stage" id="drywall-stage3-stage">
+                        <img src="images/drywall-start.jpg" alt="Drywall repair stage 1 — Start: patch installed" class="ba-img-layer stage3-img-portrait" id="drywall-start-img">
+                        <div class="stage3-clip stage3-middle-clip" id="drywall-middle-clip">
+                            <img src="images/drywall-middle.jpg" alt="Drywall repair stage 2 — Middle: mudded and primed" class="ba-img-layer stage3-img-portrait" id="drywall-middle-img">
+                        </div>
+                        <div class="stage3-clip stage3-end-clip" id="drywall-end-clip">
+                            <img src="images/drywall-end.jpg" alt="Drywall repair stage 3 — End: seamless painted finish" class="ba-img-layer stage3-img-portrait" id="drywall-end-img">
+                        </div>
+                        <span class="ba-label stage3-corner-left" id="drywall-corner-left" hidden></span>
+                        <span class="ba-label stage3-corner-right" id="drywall-corner-right" hidden></span>
+                        <span class="stage3-active-pill" id="drywall-stage-badge" data-label-start="1. Start • Patch Installed" data-label-middle="2. Middle • Mudded &amp; Primed" data-label-end="3. End • Seamless Finish">1. Start • Patch Installed</span>
+                        <div class="ba-divider stage3-divider" id="drywall-stage3-divider" aria-hidden="true" hidden></div>
+                        <div class="ba-handle stage3-handle" id="drywall-stage3-handle" aria-hidden="true" hidden>↔</div>
+                    </div>
+                </div>
+                <div class="stage3-controls">
+                    <div class="stage3-scrub-row">
+                        <input
+                            type="range"
+                            id="drywall-3stage-range"
+                            class="stage3-range"
+                            min="0"
+                            max="100"
+                            value="0"
+                            aria-label="Scrub drywall repair progression from Start (0%) to Middle (50%) to End (100%)"
+                        >
+                        <div class="stage3-ticks" aria-hidden="true">
+                            <span>0% Start</span>
+                            <span>50% Middle</span>
+                            <span>100% End</span>
+                        </div>
+                    </div>
+                    <div class="stage3-pills" role="group" aria-label="Jump to drywall repair stage">
+                        <button type="button" class="stage3-pill active" data-stage3-target="0" aria-pressed="true">1. Start</button>
+                        <button type="button" class="stage3-pill" data-stage3-target="50" aria-pressed="false">2. Middle</button>
+                        <button type="button" class="stage3-pill" data-stage3-target="100" aria-pressed="false">3. End</button>
+                    </div>
+                </div>
+                <div class="ba-footer">
+                    <span class="ba-cat-pill">Drywall &amp; Repairs</span>
+                    <span class="ba-caption-text">Drywall Patch — Patch Installed → Mudded &amp; Primed → Seamless Finish</span>
+                </div>
+            </article>
+
+            <!-- 3) DYNAMIC 2-STAGE & 3-STAGE SLIDERS CREATED IN KRUEGER COMMAND PORTAL -->
+            <div id="dynamic-progression-sliders" class="ba-dynamic-stack"></div>
         </div>
         <script>
             (function () {
-                document.querySelectorAll("[data-ba-slider]").forEach(function (card) {
+                function initTwoStageCard(card) {
+                    if (card.dataset.sliderBound === "true") return;
+                    card.dataset.sliderBound = "true";
                     var stage = card.querySelector(".ba-stage");
                     var range = card.querySelector(".ba-range-input");
                     var beforeClip = card.querySelector(".ba-before-clip");
@@ -1471,7 +1768,130 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                         touchTracking = false;
                         horizontalLocked = false;
                     }, { passive: true });
-                });
+                }
+
+                function initThreeStageCard(card) {
+                    if (card.dataset.sliderBound === "true") return;
+                    card.dataset.sliderBound = "true";
+                    var stage = card.querySelector(".stage3-stage");
+                    var range = card.querySelector(".stage3-range");
+                    var middleClip = card.querySelector(".stage3-middle-clip");
+                    var endClip = card.querySelector(".stage3-end-clip");
+                    var divider = card.querySelector(".stage3-divider");
+                    var handle = card.querySelector(".stage3-handle");
+                    var activePill = card.querySelector(".stage3-active-pill");
+                    var leftCorner = card.querySelector(".stage3-corner-left");
+                    var rightCorner = card.querySelector(".stage3-corner-right");
+                    var pills = card.querySelectorAll(".stage3-pill[data-stage3-target]");
+                    if (!stage || !range || !middleClip || !endClip) return;
+
+                    var labelStart = (activePill && activePill.dataset.labelStart) || "1. Start";
+                    var labelMiddle = (activePill && activePill.dataset.labelMiddle) || "2. Middle";
+                    var labelEnd = (activePill && activePill.dataset.labelEnd) || "3. End";
+
+                    function applyThreeStage(val) {
+                        var p = Math.max(0, Math.min(100, Number(val)));
+                        var t1 = Math.max(0, Math.min(1, p / 50));
+                        var t2 = Math.max(0, Math.min(1, (p - 50) / 50));
+
+                        middleClip.style.clipPath = "inset(0 " + ((1 - t1) * 100).toFixed(2) + "% 0 0)";
+                        endClip.style.clipPath = "inset(0 " + ((1 - t2) * 100).toFixed(2) + "% 0 0)";
+                        range.style.setProperty("--scrub-pct", p + "%");
+
+                        var activeIdx = 0;
+                        if (p >= 75) activeIdx = 2;
+                        else if (p >= 25) activeIdx = 1;
+
+                        pills.forEach(function (btn, idx) {
+                            var isOn = idx === activeIdx;
+                            btn.classList.toggle("active", isOn);
+                            btn.setAttribute("aria-pressed", isOn ? "true" : "false");
+                        });
+
+                        if (p > 0.5 && p < 49.5) {
+                            var seam1 = (t1 * 100).toFixed(2) + "%";
+                            if (divider) { divider.hidden = false; divider.style.left = seam1; }
+                            if (handle) { handle.hidden = false; handle.style.left = seam1; }
+                            if (leftCorner) { leftCorner.hidden = false; leftCorner.textContent = "MIDDLE"; leftCorner.className = "ba-label ba-label-after stage3-corner-left"; }
+                            if (rightCorner) { rightCorner.hidden = false; rightCorner.textContent = "START"; rightCorner.className = "ba-label ba-label-before stage3-corner-right"; }
+                            if (activePill) activePill.textContent = "Start → Middle (" + Math.round(p) + "%)";
+                        } else if (p > 50.5 && p < 99.5) {
+                            var seam2 = (t2 * 100).toFixed(2) + "%";
+                            if (divider) { divider.hidden = false; divider.style.left = seam2; }
+                            if (handle) { handle.hidden = false; handle.style.left = seam2; }
+                            if (leftCorner) { leftCorner.hidden = false; leftCorner.textContent = "END"; leftCorner.className = "ba-label ba-label-after stage3-corner-left"; }
+                            if (rightCorner) { rightCorner.hidden = false; rightCorner.textContent = "MIDDLE"; rightCorner.className = "ba-label ba-label-before stage3-corner-right"; }
+                            if (activePill) activePill.textContent = "Middle → End (" + Math.round(p) + "%)";
+                        } else {
+                            if (divider) divider.hidden = true;
+                            if (handle) handle.hidden = true;
+                            if (leftCorner) leftCorner.hidden = true;
+                            if (rightCorner) rightCorner.hidden = true;
+                            if (activePill) {
+                                activePill.textContent = p <= 0.5 ? labelStart : (p < 99.5 ? labelMiddle : labelEnd);
+                            }
+                        }
+                    }
+
+                    applyThreeStage(range.value);
+                    range.addEventListener("input", function (e) { applyThreeStage(e.target.value); });
+                    range.addEventListener("change", function (e) { applyThreeStage(e.target.value); });
+
+                    pills.forEach(function (btn) {
+                        btn.addEventListener("click", function () {
+                            var target = Number(btn.getAttribute("data-stage3-target") || 0);
+                            range.value = String(target);
+                            applyThreeStage(target);
+                        });
+                    });
+
+                    // Allow horizontal drag/touch scrubbing directly across the photo stage too
+                    var dragging = false;
+                    var startX = 0;
+                    var startY = 0;
+                    var startVal = 0;
+                    var horizLocked = false;
+
+                    stage.addEventListener("touchstart", function (e) {
+                        if (!e.touches || !e.touches[0]) return;
+                        dragging = true;
+                        horizLocked = false;
+                        startX = e.touches[0].clientX;
+                        startY = e.touches[0].clientY;
+                        startVal = Number(range.value) || 0;
+                    }, { passive: true });
+
+                    stage.addEventListener("touchmove", function (e) {
+                        if (!dragging || !e.touches || !e.touches[0]) return;
+                        var dxRaw = e.touches[0].clientX - startX;
+                        var dyRaw = e.touches[0].clientY - startY;
+                        if (!horizLocked && Math.abs(dxRaw) > 6 && Math.abs(dxRaw) > Math.abs(dyRaw)) {
+                            horizLocked = true;
+                        }
+                        if (horizLocked) {
+                            e.preventDefault();
+                            var rect = stage.getBoundingClientRect();
+                            if (!rect.width) return;
+                            var deltaPct = (dxRaw / rect.width) * 100;
+                            var nextVal = Math.max(0, Math.min(100, Math.round((startVal + deltaPct) * 10) / 10));
+                            range.value = String(nextVal);
+                            applyThreeStage(nextVal);
+                        }
+                    }, { passive: false });
+
+                    stage.addEventListener("touchend", function () {
+                        dragging = false;
+                        horizLocked = false;
+                    }, { passive: true });
+                }
+
+                window.initInteractiveSliders = function (root) {
+                    var scope = root || document;
+                    scope.querySelectorAll("[data-ba-slider]").forEach(initTwoStageCard);
+                    scope.querySelectorAll("[data-stage3-slider]").forEach(initThreeStageCard);
+                };
+
+                window.initInteractiveSliders(document);
             })();
         </script>
 
@@ -1741,12 +2161,12 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                         </div>
                     </div>
                     <p class="admin-card-desc">
-                        Controls <strong>ONLY</strong> the standalone highlight photos (up to 6) shown underneath the permanent Cedar Deck Before/After slider on the homepage. Changes here never affect <code>gallery.html</code> or the locked deck slider.
+                        Controls <strong>ONLY</strong> the standalone highlight photos (up to 6) shown underneath the permanent Cedar Deck &amp; Drywall Repair showcases on the homepage. Changes here never affect <code>gallery.html</code> or the locked showcases.
                     </p>
 
                     <div class="featured-lock-banner">
                         <span>🔒</span>
-                        <span><strong>Cedar Deck Before &amp; After Slider</strong> is permanently locked at the top of Featured Projects on <code>index.html</code> and cannot be overwritten.</span>
+                        <span><strong>Cedar Deck Before/After</strong> &amp; <strong>Drywall Repair 3-Stage Progression</strong> are permanently locked at the top of Featured Projects on <code>index.html</code>.</span>
                     </div>
 
                     <!-- UPLOAD NEW FEATURED PHOTO(S) DIRECTLY TO HOMEPAGE -->
@@ -1803,14 +2223,23 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                     </details>
 
                     <!-- ACTIVE HOMEPAGE FEATURED PHOTOS -->
+                    <div id="admin-featured-busy-bar" class="admin-busy-bar" style="display: none;" role="status" aria-live="polite"></div>
                     <div class="gallery-manage-toolbar">
                         <div>
                             <h3 style="color: var(--primary); font-size: 0.95rem; margin: 0; text-transform: uppercase;">Active Homepage Highlights (<span id="admin-featured-count">0 / 6</span>)</h3>
-                            <span style="font-size: 0.74rem; color: #94a3b8;">Edit captions, reorder with ◀ / ▶, or remove standalone photos from the homepage.</span>
+                            <span style="font-size: 0.74rem; color: #94a3b8;">Edit captions, reorder with ◀ / ▶, or bulk-remove standalone photos from the homepage.</span>
                         </div>
                         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                            <button type="button" id="btn-toggle-featured-bulk" class="btn-toggle-manage" onclick="window.toggleFeaturedBulkMode()">☑ Bulk Remove</button>
                             <button type="button" id="btn-save-featured-order" class="btn-primary" onclick="window.saveFeaturedOrderChanges()" style="display: none; padding: 7px 14px; font-size: 0.78rem; border: none; cursor: pointer; background: #22c55e; color: #fff;">💾 Save Order</button>
                         </div>
+                    </div>
+                    <div id="featured-bulk-bar" class="admin-bulk-bar" style="display: none;">
+                        <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                            <button type="button" class="btn-toggle-manage" onclick="window.selectAllFeatured(true)" style="padding: 5px 10px; font-size: 0.72rem;">Select All</button>
+                            <button type="button" class="btn-toggle-manage" onclick="window.selectAllFeatured(false)" style="padding: 5px 10px; font-size: 0.72rem;">Clear</button>
+                        </div>
+                        <button type="button" id="btn-bulk-remove-featured" class="btn-bulk-danger" onclick="window.bulkRemoveFeaturedPhotos()" disabled>🗑 Remove Selected (0)</button>
                     </div>
                     <div id="admin-featured-manager-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 10px;"></div>
                 </section>
@@ -1824,7 +2253,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                         </div>
                         <a href="gallery.html" target="_blank" rel="noopener" style="color: var(--primary); font-size: 0.82rem; font-weight: 800; text-decoration: none;">Open gallery.html ↗</a>
                     </div>
-                    <p class="admin-card-desc">Controls <strong>ONLY</strong> the main photo library on <code>gallery.html</code>. Batch upload from your phone (auto-resized to max 1600px, ~82% JPEG) to <code>/images/gallery/</code> &amp; <code>gallery.json</code> when GitHub Sync is connected (or Cloud Firestore otherwise).</p>
+                    <p class="admin-card-desc">Controls <strong>ONLY</strong> the main photo library on <code>gallery.html</code>. Batch upload from your phone (auto-resized to max 1600px, ~82% JPEG) to <code>/images/gallery/</code> &amp; root <code>gallery.json</code>.</p>
 
                     <!-- GITHUB REPO SYNC SETTINGS (STORED ONLY IN THIS BROWSER) -->
                     <details class="gh-sync-box" id="gh-sync-details">
@@ -1871,18 +2300,25 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                                 </select>
                             </div>
                             <div class="form-group" style="margin-bottom: 0;">
-                                <label for="gallery-upload-stage">Job Stage (optional)</label>
+                                <label for="gallery-upload-stage">Job Stage (optional — pairs sliders)</label>
                                 <select id="gallery-upload-stage" class="form-control">
                                     <option value="">None</option>
-                                    <option value="Before">Before</option>
-                                    <option value="In Progress">In Progress</option>
-                                    <option value="After">After</option>
+                                    <optgroup label="2-Stage Before / After">
+                                        <option value="Before">Before</option>
+                                        <option value="In Progress">In Progress</option>
+                                        <option value="After">After</option>
+                                    </optgroup>
+                                    <optgroup label="3-Stage Progression Slider">
+                                        <option value="Start">1. Start</option>
+                                        <option value="Middle">2. Middle</option>
+                                        <option value="End">3. End</option>
+                                    </optgroup>
                                 </select>
                             </div>
                         </div>
 
                         <div class="form-group" style="margin-bottom: 14px;">
-                            <label for="gallery-upload-caption">Caption / Project Name (optional)</label>
+                            <label for="gallery-upload-caption">Project Title / Caption (match title + Start/Middle/End or Before/After for homepage slider)</label>
                             <input type="text" id="gallery-upload-caption" class="form-control" placeholder="e.g. Kitchen Cabinets — West Bend, WI">
                         </div>
 
@@ -1904,16 +2340,25 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                         </div>
                     </div>
 
-                    <!-- CURRENT GALLERY PHOTOS + REORDER / DELETE TOGGLE -->
+                    <!-- CURRENT GALLERY PHOTOS + REORDER / BULK DELETE TOOLBAR -->
+                    <div id="admin-gallery-busy-bar" class="admin-busy-bar" style="display: none;" role="status" aria-live="polite"></div>
                     <div class="gallery-manage-toolbar">
                         <div>
                             <h3 style="color: var(--primary); font-size: 0.95rem; margin: 0; text-transform: uppercase;">Full Gallery Photos (<span id="admin-photo-count">0</span>)</h3>
-                            <span style="font-size: 0.74rem; color: #94a3b8;">Change categories, edit captions, tag <strong>Before</strong> / <strong>In Progress</strong> / <strong>After</strong>, or reorder &amp; delete photos.</span>
+                            <span style="font-size: 0.74rem; color: #94a3b8;">Tag <strong>Before/After</strong> or <strong>Start/Middle/End</strong> with matching Project Titles to build homepage sliders, or use <strong>Bulk Delete</strong> for one-commit cleanup.</span>
                         </div>
                         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                            <button type="button" id="btn-toggle-reorder-mode" class="btn-toggle-manage" onclick="window.toggleGalleryReorderMode()">⇅ Reorder / Delete</button>
+                            <button type="button" id="btn-toggle-gallery-bulk" class="btn-toggle-manage" onclick="window.toggleGalleryBulkMode()">☑ Bulk Delete</button>
+                            <button type="button" id="btn-toggle-reorder-mode" class="btn-toggle-manage" onclick="window.toggleGalleryReorderMode()">⇅ Reorder</button>
                             <button type="button" id="btn-save-gallery-order" class="btn-primary" onclick="window.saveGalleryOrderChanges()" style="display: none; padding: 7px 14px; font-size: 0.78rem; border: none; cursor: pointer; background: #22c55e; color: #fff;">💾 Save Order</button>
                         </div>
+                    </div>
+                    <div id="gallery-bulk-bar" class="admin-bulk-bar" style="display: none;">
+                        <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                            <button type="button" class="btn-toggle-manage" onclick="window.selectAllGallery(true)" style="padding: 5px 10px; font-size: 0.72rem;">Select All</button>
+                            <button type="button" class="btn-toggle-manage" onclick="window.selectAllGallery(false)" style="padding: 5px 10px; font-size: 0.72rem;">Clear</button>
+                        </div>
+                        <button type="button" id="btn-bulk-delete-gallery" class="btn-bulk-danger" onclick="window.bulkDeleteGalleryPhotos()" disabled>🗑 Delete Selected (0)</button>
                     </div>
                     <div id="admin-gallery-manager-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 10px;"></div>
                 </section>
@@ -1961,6 +2406,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
         ];
         const HOMEPAGE_HIGHLIGHT_LIMIT = 6;
         const GH_CONFIG_KEY = "kp_gh_gallery_config";
+        const GALLERY_MANIFEST_PATH = "gallery.json";
 
         // Fingerprints of the two original Firestore cedar deck photos now permanently hardcoded in the homepage Before/After slider
         const HARDCODED_DECK_FINGERPRINTS = [
@@ -2007,16 +2453,34 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
         window.galleryReorderMode = false;
         window.galleryOrderDirty = false;
         window.galleryDirtySources = { github: false, cloud: false };
+        window.galleryBulkMode = false;
+        window.gallerySelectedSrcs = new Set();
 
         // Manager 1 (Homepage Featured Photos — index.html only)
         // null means not yet explicitly initialized in gallery.json; Array means explicitly managed
         window.manifestFeaturedPhotos = null;
         window.pendingFeaturedBatch = [];
         window.featuredOrderDirty = false;
+        window.featuredBulkMode = false;
+        window.featuredSelectedSrcs = new Set();
 
         window.localPhotoPreviewMap = {};
 
-        const JOB_STAGES = ["Before", "In Progress", "After"];
+        const STAGE_2_LIST = ["Before", "In Progress", "After"];
+        const STAGE_3_LIST = ["Start", "Middle", "End"];
+        const JOB_STAGES = [...STAGE_2_LIST, ...STAGE_3_LIST];
+
+        function setManagerBusy(manager, text) {
+            const el = document.getElementById(manager === 'featured' ? 'admin-featured-busy-bar' : 'admin-gallery-busy-bar');
+            if (!el) return;
+            if (text) {
+                el.textContent = `⏳ ${text}`;
+                el.style.display = 'block';
+            } else {
+                el.textContent = '';
+                el.style.display = 'none';
+            }
+        }
 
         function normalizeStage(rawStage, rawTag) {
             if (rawStage === "") return "";
@@ -2025,11 +2489,17 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                 if (/^before$/i.test(direct)) return "Before";
                 if (/^in[\s_-]*progress$/i.test(direct)) return "In Progress";
                 if (/^after$/i.test(direct)) return "After";
+                if (/^start$/i.test(direct)) return "Start";
+                if (/^middle$/i.test(direct)) return "Middle";
+                if (/^end$/i.test(direct)) return "End";
             }
             const tagStr = String(rawTag || "").trim();
             if (/\bin\s*progress\b/i.test(tagStr)) return "In Progress";
             if (/\bbefore\b/i.test(tagStr)) return "Before";
             if (/\bafter\b/i.test(tagStr)) return "After";
+            if (/\bstart\b/i.test(tagStr)) return "Start";
+            if (/\bmiddle\b/i.test(tagStr)) return "Middle";
+            if (/\bend\b/i.test(tagStr)) return "End";
             return "";
         }
 
@@ -2037,6 +2507,9 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             if (stage === "Before") return "before";
             if (stage === "In Progress") return "in-progress";
             if (stage === "After") return "after";
+            if (stage === "Start") return "start";
+            if (stage === "Middle") return "middle";
+            if (stage === "End") return "end";
             return "";
         }
 
@@ -2055,7 +2528,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             if (!raw || typeof raw !== "object") return null;
             const src = raw.src || raw.url || raw.image || "";
             if (!src) return null;
-            const caption = (raw.caption || raw.title || (raw.tag && !/^(completed|before|after|in progress)$/i.test(raw.tag) && !GALLERY_CATEGORIES.includes(raw.tag) ? raw.tag : "") || "").trim();
+            const caption = (raw.caption || raw.title || (raw.tag && !/^(completed|before|after|in progress|start|middle|end)$/i.test(raw.tag) && !GALLERY_CATEGORIES.includes(raw.tag) ? raw.tag : "") || "").trim();
             const category = normalizeCategory(raw.category, raw.tag, caption);
             const stage = normalizeStage(raw.stage, raw.tag);
             return {
@@ -2141,8 +2614,9 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             const cleanList = nextList.slice(0, HOMEPAGE_HIGHLIGHT_LIMIT).map(serializePhotoRecord);
             const cfg = getGithubConfig();
             if (cfg.token) {
-                await commitGithubManifest({ featuredPhotos: cleanList }, commitMessage);
-                window.manifestFeaturedPhotos = cleanList;
+                // Only update local state & DOM AFTER GitHub PUT returns HTTP 200/201
+                const committed = await commitGithubManifest({ featuredPhotos: cleanList }, commitMessage);
+                window.manifestFeaturedPhotos = committed.featuredPhotos;
                 window.featuredOrderDirty = false;
                 renderSite();
             } else {
@@ -2150,10 +2624,17 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                 if (approxSize > 850000) {
                     throw new Error("Cloud Firestore size limit reached. Connect GitHub Repo Sync to upload full-resolution photos to /images/gallery/!");
                 }
+                const prevFeatured = window.siteData.featuredPhotos;
                 window.siteData.featuredPhotos = cleanList;
                 window.manifestFeaturedPhotos = null;
                 window.featuredOrderDirty = false;
-                await window.saveSiteDataToCloud(true);
+                try {
+                    await window.saveSiteDataToCloud(true);
+                } catch (err) {
+                    window.siteData.featuredPhotos = prevFeatured;
+                    renderSite();
+                    throw err;
+                }
             }
         }
 
@@ -2217,7 +2698,8 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             updateGithubConfigUI();
             const details = document.getElementById("gh-sync-details");
             if (details) details.open = false;
-            alert("GitHub Repo Sync connected on this device! New uploads will commit to /images/gallery/ and update gallery.json.");
+            alert("GitHub Repo Sync connected on this device! Reloading live gallery.json from GitHub...");
+            fetchSiteData();
         };
 
         window.clearGithubConfig = function() {
@@ -2242,23 +2724,29 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
         async function ghApiFetch(path, options = {}) {
             const cfg = getGithubConfig();
             if (!cfg.token) throw new Error("GitHub token is not configured.");
+            const method = String(options.method || "GET").toUpperCase();
             const url = `https://api.github.com/repos/${cfg.repo}/contents/${path}`;
+            const headers = {
+                "Authorization": `Bearer ${cfg.token}`,
+                "Accept": "application/vnd.github+json",
+                ...(method === "GET" ? { "If-None-Match": "" } : { "Content-Type": "application/json" }),
+                ...(options.headers || {})
+            };
             const res = await fetch(url, {
                 ...options,
-                headers: {
-                    "Authorization": `Bearer ${cfg.token}`,
-                    "Accept": "application/vnd.github+json",
-                    "Content-Type": "application/json",
-                    ...(options.headers || {})
-                }
+                method,
+                cache: "no-store",
+                headers
             });
             if (!res.ok) {
                 let errMsg = `GitHub API error (${res.status})`;
                 try {
                     const data = await res.json();
-                    if (data && data.message) errMsg = data.message;
+                    if (data && data.message) errMsg = `${data.message} (HTTP ${res.status})`;
                 } catch {}
-                throw new Error(errMsg);
+                const err = new Error(errMsg);
+                err.status = res.status;
+                throw err;
             }
             return res.json();
         }
@@ -2266,65 +2754,107 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
         async function fetchGithubManifestFile() {
             const cfg = getGithubConfig();
             try {
-                const file = await ghApiFetch(`gallery.json?ref=${encodeURIComponent(cfg.branch)}`, { method: "GET" });
+                const file = await ghApiFetch(
+                    `${GALLERY_MANIFEST_PATH}?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`,
+                    { method: "GET", cache: "no-store", headers: { "If-None-Match": "" } }
+                );
                 const parsed = JSON.parse(base64ToUtf8(file.content));
                 return {
                     sha: file.sha,
+                    updatedAt: parsed.updatedAt || "",
                     photos: Array.isArray(parsed.photos) ? parsed.photos : [],
                     featuredPhotos: Array.isArray(parsed.featuredPhotos) ? parsed.featuredPhotos : null
                 };
             } catch (e) {
-                if (String(e.message || "").toLowerCase().includes("not found")) {
-                    return { sha: null, photos: [], featuredPhotos: null };
+                if (e.status === 404 || String(e.message || "").toLowerCase().includes("not found")) {
+                    return { sha: null, updatedAt: "", photos: [], featuredPhotos: null };
                 }
                 throw e;
             }
         }
 
-        async function commitGithubManifest(patch, message, existingManifest = null) {
+        async function commitGithubManifest(patchOrBuilder, message) {
             const cfg = getGithubConfig();
-            const latest = existingManifest || await fetchGithubManifestFile();
-            const nextPhotos = Array.isArray(patch.photos) ? patch.photos : latest.photos;
-            const nextFeatured = patch.featuredPhotos !== undefined
-                ? patch.featuredPhotos
-                : (Array.isArray(latest.featuredPhotos) ? latest.featuredPhotos : undefined);
+            let lastErr = null;
+            // Always fetch live SHA before PUT; if GitHub returns HTTP 409 (stale SHA), re-fetch live SHA and retry once
+            for (let attempt = 0; attempt < 2; attempt++) {
+                const latest = await fetchGithubManifestFile();
+                const patch = typeof patchOrBuilder === "function" ? (patchOrBuilder(latest) || {}) : (patchOrBuilder || {});
+                const nextPhotos = Array.isArray(patch.photos) ? patch.photos : latest.photos;
+                const nextFeatured = patch.featuredPhotos !== undefined
+                    ? patch.featuredPhotos
+                    : (Array.isArray(latest.featuredPhotos) ? latest.featuredPhotos : undefined);
 
-            const payloadObj = {
-                updatedAt: new Date().toISOString(),
-                categories: GALLERY_CATEGORIES,
-                photos: nextPhotos.map(serializePhotoRecord)
-            };
-            if (Array.isArray(nextFeatured)) {
-                payloadObj.featuredPhotos = nextFeatured.slice(0, HOMEPAGE_HIGHLIGHT_LIMIT).map(serializePhotoRecord);
+                const payloadObj = {
+                    updatedAt: new Date().toISOString(),
+                    categories: GALLERY_CATEGORIES,
+                    photos: nextPhotos.map(serializePhotoRecord)
+                };
+                if (Array.isArray(nextFeatured)) {
+                    payloadObj.featuredPhotos = nextFeatured.slice(0, HOMEPAGE_HIGHLIGHT_LIMIT).map(serializePhotoRecord);
+                }
+
+                const body = {
+                    message,
+                    content: utf8ToBase64(JSON.stringify(payloadObj, null, 2) + "\n"),
+                    branch: cfg.branch
+                };
+                if (latest.sha) body.sha = latest.sha;
+
+                try {
+                    await ghApiFetch(GALLERY_MANIFEST_PATH, {
+                        method: "PUT",
+                        cache: "no-store",
+                        body: JSON.stringify(body)
+                    });
+                    return {
+                        photos: payloadObj.photos,
+                        featuredPhotos: Array.isArray(payloadObj.featuredPhotos) ? payloadObj.featuredPhotos : null,
+                        updatedAt: payloadObj.updatedAt
+                    };
+                } catch (err) {
+                    lastErr = err;
+                    if (err && err.status === 409 && attempt === 0) {
+                        console.warn("GitHub SHA conflict (HTTP 409) — re-fetching live SHA and retrying once...");
+                        continue;
+                    }
+                    throw err;
+                }
             }
-
-            const body = {
-                message,
-                content: utf8ToBase64(JSON.stringify(payloadObj, null, 2) + "\n"),
-                branch: cfg.branch
-            };
-            if (latest.sha) body.sha = latest.sha;
-            await ghApiFetch("gallery.json", {
-                method: "PUT",
-                body: JSON.stringify(body)
-            });
+            throw lastErr || new Error("GitHub commit failed.");
         }
 
         async function loadStaticGalleryManifest() {
-            try {
-                const res = await fetch(`gallery.json?t=${Date.now()}`, { cache: "no-store" });
-                if (!res.ok) return { photos: [], featuredPhotos: null };
-                const data = await res.json();
-                if (Array.isArray(data)) {
-                    return { photos: data, featuredPhotos: null };
+            const cfg = getGithubConfig();
+            const [liveData, staticData] = await Promise.all([
+                cfg.token ? fetchGithubManifestFile().catch(() => null) : Promise.resolve(null),
+                (async () => {
+                    try {
+                        const res = await fetch(`${GALLERY_MANIFEST_PATH}?t=${Date.now()}`, { cache: "no-store" });
+                        if (!res.ok) return null;
+                        const data = await res.json();
+                        if (Array.isArray(data)) {
+                            return { updatedAt: "", photos: data, featuredPhotos: null };
+                        }
+                        return {
+                            updatedAt: data.updatedAt || "",
+                            photos: Array.isArray(data.photos) ? data.photos : [],
+                            featuredPhotos: Array.isArray(data.featuredPhotos) ? data.featuredPhotos : null
+                        };
+                    } catch {
+                        return null;
+                    }
+                })()
+            ]);
+
+            if (liveData) {
+                const liveTs = Date.parse(liveData.updatedAt || "") || 0;
+                const staticTs = Date.parse(staticData?.updatedAt || "") || 0;
+                if (!staticData || liveTs >= staticTs) {
+                    return liveData;
                 }
-                return {
-                    photos: Array.isArray(data.photos) ? data.photos : [],
-                    featuredPhotos: Array.isArray(data.featuredPhotos) ? data.featuredPhotos : null
-                };
-            } catch {
-                return { photos: [], featuredPhotos: null };
             }
+            return staticData || { updatedAt: "", photos: [], featuredPhotos: null };
         }
 
         async function fetchSiteData() {
@@ -2365,6 +2895,129 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                 .replace(/</g, "&lt;")
                 .replace(/>/g, "&gt;")
                 .replace(/"/g, "&quot;");
+        }
+
+        function renderDynamicProgressionSliders(allGalleryPhotos) {
+            const host = document.getElementById('dynamic-progression-sliders');
+            if (!host) return;
+            host.innerHTML = "";
+            if (!Array.isArray(allGalleryPhotos) || allGalleryPhotos.length < 2) return;
+
+            // Group gallery photos by non-empty Project Title / Caption (case-insensitive)
+            const groups = new Map();
+            allGalleryPhotos.forEach((p) => {
+                const title = String(p.caption || "").trim();
+                if (!title) return;
+                const key = title.toLowerCase();
+                if (!groups.has(key)) {
+                    groups.set(key, {
+                        title,
+                        category: p.category || "Interior",
+                        start: null,
+                        middle: null,
+                        end: null,
+                        before: null,
+                        after: null
+                    });
+                }
+                const g = groups.get(key);
+                if (p.stage === "Start" && !g.start) g.start = p;
+                else if (p.stage === "Middle" && !g.middle) g.middle = p;
+                else if (p.stage === "End" && !g.end) g.end = p;
+                else if (p.stage === "Before" && !g.before) g.before = p;
+                else if (p.stage === "After" && !g.after) g.after = p;
+            });
+
+            let renderedAny = false;
+            groups.forEach((g) => {
+                if (g.start && g.middle && g.end) {
+                    // 3-Stage Start -> Middle -> End Interactive Progression Card
+                    const card = document.createElement('article');
+                    card.className = 'ba-card stage3-card';
+                    card.dataset.stage3Slider = 'true';
+                    card.dataset.dynamicSlider = '3stage';
+                    card.innerHTML = `
+                        <div class="ba-header">
+                            <h4 class="ba-header-title">${escapeHtml(g.title)} • Start → Middle → End</h4>
+                            <span class="ba-header-hint">◀ Scrub 3 stages or tap pills ▶</span>
+                        </div>
+                        <div class="stage3-stage-wrap">
+                            <div class="stage3-stage">
+                                <img src="${escapeHtml(g.start.displaySrc)}" alt="${escapeHtml(g.title)} — Start" class="ba-img-layer" loading="lazy">
+                                <div class="stage3-clip stage3-middle-clip">
+                                    <img src="${escapeHtml(g.middle.displaySrc)}" alt="${escapeHtml(g.title)} — Middle" class="ba-img-layer" loading="lazy">
+                                </div>
+                                <div class="stage3-clip stage3-end-clip">
+                                    <img src="${escapeHtml(g.end.displaySrc)}" alt="${escapeHtml(g.title)} — End" class="ba-img-layer" loading="lazy">
+                                </div>
+                                <span class="ba-label stage3-corner-left" hidden></span>
+                                <span class="ba-label stage3-corner-right" hidden></span>
+                                <span class="stage3-active-pill">1. Start</span>
+                                <div class="ba-divider stage3-divider" aria-hidden="true" hidden></div>
+                                <div class="ba-handle stage3-handle" aria-hidden="true" hidden>↔</div>
+                            </div>
+                        </div>
+                        <div class="stage3-controls">
+                            <div class="stage3-scrub-row">
+                                <input type="range" class="stage3-range" min="0" max="100" value="0" aria-label="Scrub ${escapeHtml(g.title)} from Start to Middle to End">
+                                <div class="stage3-ticks">
+                                    <span>0% Start</span>
+                                    <span>50% Middle</span>
+                                    <span>100% End</span>
+                                </div>
+                            </div>
+                            <div class="stage3-pills" role="group" aria-label="Select project stage">
+                                <button type="button" class="stage3-pill active" data-stage3-target="0">1. Start</button>
+                                <button type="button" class="stage3-pill" data-stage3-target="50">2. Middle</button>
+                                <button type="button" class="stage3-pill" data-stage3-target="100">3. End</button>
+                            </div>
+                        </div>
+                        <div class="ba-footer">
+                            <span class="ba-cat-pill">${escapeHtml(g.category)}</span>
+                            <span class="ba-caption-text">${escapeHtml(g.title)} — 3-Stage Progression</span>
+                        </div>
+                    `;
+                    host.appendChild(card);
+                    renderedAny = true;
+                } else {
+                    const beforeImg = g.before || g.start;
+                    const afterImg = g.after || g.end;
+                    if (beforeImg && afterImg) {
+                        // 2-Stage Before / After Interactive Comparison Card
+                        const card = document.createElement('article');
+                        card.className = 'ba-card';
+                        card.dataset.baSlider = 'true';
+                        card.dataset.dynamicSlider = '2stage';
+                        card.innerHTML = `
+                            <div class="ba-header">
+                                <h4 class="ba-header-title">${escapeHtml(g.title)} • Before &amp; After</h4>
+                                <span class="ba-header-hint">◀ Drag slider to compare ▶</span>
+                            </div>
+                            <div class="ba-stage">
+                                <img src="${escapeHtml(afterImg.displaySrc)}" alt="${escapeHtml(g.title)} — After" class="ba-img-layer" loading="lazy">
+                                <div class="ba-before-clip">
+                                    <img src="${escapeHtml(beforeImg.displaySrc)}" alt="${escapeHtml(g.title)} — Before" class="ba-img-layer" loading="lazy">
+                                </div>
+                                <span class="ba-label ba-label-before">Before</span>
+                                <span class="ba-label ba-label-after">After</span>
+                                <div class="ba-divider" aria-hidden="true"></div>
+                                <div class="ba-handle" aria-hidden="true">↔</div>
+                                <input type="range" class="ba-range-input" min="0" max="100" value="50" aria-label="Compare before and after ${escapeHtml(g.title)}">
+                            </div>
+                            <div class="ba-footer">
+                                <span class="ba-cat-pill">${escapeHtml(g.category)}</span>
+                                <span class="ba-caption-text">${escapeHtml(g.title)}</span>
+                            </div>
+                        `;
+                        host.appendChild(card);
+                        renderedAny = true;
+                    }
+                }
+            });
+
+            if (renderedAny && typeof window.initInteractiveSliders === "function") {
+                window.initInteractiveSliders(host);
+            }
         }
 
         window.renderSite = function() {
@@ -2417,10 +3070,12 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             document.getElementById('edit-banner-active').checked = !!window.siteData.bannerActive;
             document.getElementById('edit-banner-text').value = window.siteData.bannerText || "";
 
-            // 1) Render Homepage Featured Highlight Photos (Manager 1 — up to 6 photos underneath the permanent Cedar Deck slider)
+            // 1) Render Dynamic 2-Stage & 3-Stage Progression Sliders + Homepage Featured Highlight Photos
             const grid = document.getElementById('photo-grid');
             const allGalleryPhotos = getMergedGalleryPhotos();
             const homepageHighlights = getHomepageFeaturedPhotos();
+
+            renderDynamicProgressionSliders(allGalleryPhotos);
 
             const fullGalleryBtn = document.querySelector('[data-view-full-gallery="true"]');
             if (fullGalleryBtn) {
@@ -2492,6 +3147,23 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                 saveFeaturedOrderBtn.style.display = window.featuredOrderDirty ? "inline-flex" : "none";
             }
 
+            const featBulkToggle = document.getElementById('btn-toggle-featured-bulk');
+            if (featBulkToggle) {
+                featBulkToggle.classList.toggle('active', window.featuredBulkMode);
+                featBulkToggle.textContent = window.featuredBulkMode ? "✓ Done Selecting" : "☑ Bulk Remove";
+            }
+
+            const featBulkBar = document.getElementById('featured-bulk-bar');
+            const featBulkCount = window.featuredSelectedSrcs.size;
+            if (featBulkBar) {
+                featBulkBar.style.display = window.featuredBulkMode ? "flex" : "none";
+            }
+            const featBulkBtn = document.getElementById('btn-bulk-remove-featured');
+            if (featBulkBtn) {
+                featBulkBtn.disabled = featBulkCount === 0;
+                featBulkBtn.textContent = `🗑 Remove Selected (${featBulkCount})`;
+            }
+
             const adminFeaturedGrid = document.getElementById('admin-featured-manager-grid');
             if (adminFeaturedGrid) {
                 adminFeaturedGrid.innerHTML = "";
@@ -2501,15 +3173,21 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                     homepageHighlights.forEach((p, idx) => {
                         const canMoveLeft = idx > 0;
                         const canMoveRight = idx < homepageHighlights.length - 1;
+                        const isChecked = window.featuredSelectedSrcs.has(p.src);
                         const card = document.createElement('div');
-                        card.className = 'admin-photo-card is-featured';
+                        card.className = `admin-photo-card is-featured${isChecked ? ' is-bulk-selected' : ''}`;
                         card.dataset.adminFeaturedCard = String(idx);
 
                         const catOptionsHtml = GALLERY_CATEGORIES.map((c) =>
                             `<option value="${escapeHtml(c)}"${c === p.category ? ' selected' : ''}>${escapeHtml(c)}</option>`
                         ).join('');
 
+                        const bulkCheckHtml = window.featuredBulkMode
+                            ? `<label class="admin-bulk-check-wrap" title="Select for bulk remove"><input type="checkbox" data-featured-bulk-check="${idx}" ${isChecked ? 'checked' : ''} onchange="window.toggleFeaturedSelect(${idx})"><span>Select</span></label>`
+                            : '';
+
                         card.innerHTML = `
+                            ${bulkCheckHtml}
                             <img src="${escapeHtml(p.displaySrc)}" alt="${escapeHtml(p.caption || p.category)}" class="admin-photo-thumb" loading="lazy">
                             <div style="display:flex; align-items:center; justify-content:space-between; gap:4px;">
                                 <select aria-label="Featured photo category" onchange="window.updateFeaturedPhotoCategory(${idx}, this.value)" style="flex:1; min-width:0; background:#181e26; color:var(--primary); border:1px solid #303946; border-radius:4px; padding:2px 4px; font-size:0.66rem; font-weight:800; text-transform:uppercase;">
@@ -2521,7 +3199,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                             <div class="admin-photo-actions">
                                 <button type="button" class="admin-mini-btn" onclick="window.moveFeaturedPhoto(${idx}, -1)" ${canMoveLeft ? '' : 'disabled style="opacity:0.35;cursor:not-allowed;"'} title="Move Left">◀</button>
                                 <button type="button" class="admin-mini-btn" onclick="window.moveFeaturedPhoto(${idx}, 1)" ${canMoveRight ? '' : 'disabled style="opacity:0.35;cursor:not-allowed;"'} title="Move Right">▶</button>
-                                <button type="button" class="admin-mini-btn danger" onclick="window.removeFeaturedPhoto(${idx})">✕ Remove</button>
+                                <button type="button" class="admin-mini-btn danger" onclick="window.removeFeaturedPhoto(${idx}, this)">✕ Remove</button>
                             </div>
                         `;
                         adminFeaturedGrid.appendChild(card);
@@ -2565,7 +3243,24 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             const toggleBtn = document.getElementById('btn-toggle-reorder-mode');
             if (toggleBtn) {
                 toggleBtn.classList.toggle('active', window.galleryReorderMode);
-                toggleBtn.textContent = window.galleryReorderMode ? "✓ Done Reordering" : "⇅ Reorder / Delete";
+                toggleBtn.textContent = window.galleryReorderMode ? "✓ Done Reordering" : "⇅ Reorder";
+            }
+
+            const bulkBtnToggle = document.getElementById('btn-toggle-gallery-bulk');
+            if (bulkBtnToggle) {
+                bulkBtnToggle.classList.toggle('active', window.galleryBulkMode);
+                bulkBtnToggle.textContent = window.galleryBulkMode ? "✓ Done Selecting" : "☑ Bulk Delete";
+            }
+
+            const galleryBulkBar = document.getElementById('gallery-bulk-bar');
+            const galleryBulkCount = window.gallerySelectedSrcs.size;
+            if (galleryBulkBar) {
+                galleryBulkBar.style.display = window.galleryBulkMode ? "flex" : "none";
+            }
+            const galleryBulkDeleteBtn = document.getElementById('btn-bulk-delete-gallery');
+            if (galleryBulkDeleteBtn) {
+                galleryBulkDeleteBtn.disabled = galleryBulkCount === 0;
+                galleryBulkDeleteBtn.textContent = `🗑 Delete Selected (${galleryBulkCount})`;
             }
 
             const saveOrderBtn = document.getElementById('btn-save-gallery-order');
@@ -2579,17 +3274,18 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                 if (allGalleryPhotos.length === 0) {
                     adminGrid.innerHTML = '<p style="color:#8893a2; font-size:0.86rem; grid-column: 1/-1; margin: 8px 0;">No gallery photos published yet. Tap above to upload photos from your phone.</p>';
                 } else {
-                    allGalleryPhotos.forEach((p) => {
+                    allGalleryPhotos.forEach((p, listIdx) => {
                         const sourceArr = p.source === "github" ? window.manifestPhotos : window.siteData.photos;
                         const canMoveLeft = p.sourceIdx > 0;
                         const canMoveRight = p.sourceIdx < sourceArr.length - 1;
+                        const isChecked = window.gallerySelectedSrcs.has(p.src);
                         const card = document.createElement('div');
-                        card.className = `admin-photo-card${window.galleryReorderMode ? ' reorder-active' : ''}`;
+                        card.className = `admin-photo-card${window.galleryReorderMode ? ' reorder-active' : ''}${isChecked ? ' is-bulk-selected' : ''}`;
                         card.dataset.adminPhotoCard = p.id;
 
-                        const stagePillsHtml = `
-                            <div class="admin-stage-row" role="group" aria-label="Job stage">
-                                ${JOB_STAGES.map((st) => {
+                        const renderStageRow = (list, label) => `
+                            <div class="admin-stage-row" role="group" aria-label="${label}">
+                                ${list.map((st) => {
                                     const slug = stageCssSlug(st);
                                     const isActive = p.stage === st;
                                     return `<button type="button" data-stage-pill="${escapeHtml(st)}" aria-pressed="${isActive ? 'true' : 'false'}" class="admin-stage-pill${isActive ? ` active-${slug}` : ''}" onclick="window.toggleGalleryStage('${p.source}', ${p.sourceIdx}, '${st}')">${escapeHtml(st)}</button>`;
@@ -2597,21 +3293,30 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                             </div>
                         `;
 
+                        const stagePillsHtml =
+                            renderStageRow(STAGE_2_LIST, "2-stage job tags") +
+                            renderStageRow(STAGE_3_LIST, "3-stage progression tags");
+
                         const actionHtml = window.galleryReorderMode
                             ? `
                                 <button type="button" class="admin-mini-btn" onclick="window.moveGalleryPhoto('${p.source}', ${p.sourceIdx}, -1)" ${canMoveLeft ? '' : 'disabled style="opacity:0.35;cursor:not-allowed;"'}>◀ Move</button>
                                 <button type="button" class="admin-mini-btn" onclick="window.moveGalleryPhoto('${p.source}', ${p.sourceIdx}, 1)" ${canMoveRight ? '' : 'disabled style="opacity:0.35;cursor:not-allowed;"'}>Move ▶</button>
-                                <button type="button" class="admin-mini-btn danger" onclick="window.deleteGalleryPhoto('${p.source}', ${p.sourceIdx})">Delete</button>
+                                <button type="button" class="admin-mini-btn danger" onclick="window.deleteGalleryPhoto('${p.source}', ${p.sourceIdx}, this)">Delete</button>
                               `
                             : `
-                                <button type="button" class="admin-mini-btn danger" onclick="window.deleteGalleryPhoto('${p.source}', ${p.sourceIdx})">🗑 Delete</button>
+                                <button type="button" class="admin-mini-btn danger" onclick="window.deleteGalleryPhoto('${p.source}', ${p.sourceIdx}, this)">🗑 Delete</button>
                               `;
 
                         const catOptionsHtml = GALLERY_CATEGORIES.map((c) =>
                             `<option value="${escapeHtml(c)}"${c === p.category ? ' selected' : ''}>${escapeHtml(c)}</option>`
                         ).join('');
 
+                        const bulkCheckHtml = window.galleryBulkMode
+                            ? `<label class="admin-bulk-check-wrap" title="Select for bulk delete"><input type="checkbox" data-gallery-bulk-check="${listIdx}" ${isChecked ? 'checked' : ''}><span>Select</span></label>`
+                            : '';
+
                         card.innerHTML = `
+                            ${bulkCheckHtml}
                             <img src="${escapeHtml(p.displaySrc)}" alt="${escapeHtml(p.caption || p.category)}" class="admin-photo-thumb" loading="lazy">
                             <div style="display:flex; align-items:center; justify-content:space-between; gap:4px;">
                                 <select aria-label="Photo category" onchange="window.updateGalleryPhotoCategory('${p.source}', ${p.sourceIdx}, this.value)" style="flex:1; min-width:0; background:#181e26; color:var(--primary); border:1px solid #303946; border-radius:4px; padding:2px 4px; font-size:0.66rem; font-weight:800; text-transform:uppercase;">
@@ -2619,10 +3324,16 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                                 </select>
                                 <span style="font-size:0.58rem; color:#94a3b8; font-weight:700; flex-shrink:0;">${p.source === 'github' ? 'REPO' : 'CLOUD'}</span>
                             </div>
-                            <input type="text" class="admin-caption-input" value="${escapeHtml(p.caption || '')}" placeholder="Caption (optional)..." aria-label="Gallery photo caption" onchange="window.updateGalleryPhotoCaption('${p.source}', ${p.sourceIdx}, this.value)">
+                            <input type="text" class="admin-caption-input" value="${escapeHtml(p.caption || '')}" placeholder="Project title / caption..." aria-label="Gallery photo caption" onchange="window.updateGalleryPhotoCaption('${p.source}', ${p.sourceIdx}, this.value)">
                             ${stagePillsHtml}
                             <div class="admin-photo-actions">${actionHtml}</div>
                         `;
+                        if (window.galleryBulkMode) {
+                            const chk = card.querySelector(`[data-gallery-bulk-check="${listIdx}"]`);
+                            if (chk) {
+                                chk.addEventListener('change', () => window.toggleGallerySelect(p.src));
+                            }
+                        }
                         adminGrid.appendChild(card);
                     });
                 }
@@ -2858,8 +3569,6 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
 
             try {
                 if (cfg.token) {
-                    if (statusEl) statusEl.textContent = "Reading latest gallery.json from GitHub...";
-                    const manifest = await fetchGithubManifestFile();
                     const newEntries = [];
 
                     for (let i = 0; i < batch.length; i++) {
@@ -2891,15 +3600,15 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                         });
                     }
 
-                    if (statusEl) statusEl.textContent = "Saving Homepage Featured photos to gallery.json...";
-                    const updatedFeatured = [...newEntries, ...currentList].slice(0, HOMEPAGE_HIGHLIGHT_LIMIT);
-                    await commitGithubManifest(
-                        { featuredPhotos: updatedFeatured },
-                        `Update Homepage Featured photos (+${newEntries.length})`,
-                        manifest
-                    );
+                    if (statusEl) statusEl.textContent = "Fetching live gallery.json SHA and saving Homepage Featured...";
+                    const committed = await commitGithubManifest((live) => {
+                        const baseList = Array.isArray(live.featuredPhotos) ? live.featuredPhotos : currentList;
+                        return {
+                            featuredPhotos: [...newEntries, ...baseList].slice(0, HOMEPAGE_HIGHLIGHT_LIMIT)
+                        };
+                    }, `Update Homepage Featured photos (+${newEntries.length})`);
 
-                    window.manifestFeaturedPhotos = updatedFeatured;
+                    window.manifestFeaturedPhotos = committed.featuredPhotos;
                     window.pendingFeaturedBatch = [];
                     if (document.getElementById('featured-upload-caption')) {
                         document.getElementById('featured-upload-caption').value = "";
@@ -2957,10 +3666,13 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                     createdAt: new Date().toISOString()
                 }
             ];
+            setManagerBusy('featured', 'Adding photo to Homepage Featured...');
             try {
                 await persistHomepageFeaturedList(nextList, "Add gallery photo to Homepage Featured");
             } catch (e) {
                 alert("Could not add featured photo: " + (e.message || e));
+            } finally {
+                setManagerBusy('featured', '');
             }
         };
 
@@ -2968,10 +3680,14 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             const list = materializeFeaturedListForEdit();
             if (!list[idx]) return;
             list[idx].caption = String(newCaption || "").trim();
+            setManagerBusy('featured', 'Saving caption...');
             try {
                 await persistHomepageFeaturedList(list, "Update Homepage Featured photo caption");
             } catch (e) {
                 alert("Caption update error: " + (e.message || e));
+                renderSite();
+            } finally {
+                setManagerBusy('featured', '');
             }
         };
 
@@ -2980,10 +3696,14 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             const list = materializeFeaturedListForEdit();
             if (!list[idx]) return;
             list[idx].category = newCategory;
+            setManagerBusy('featured', 'Saving category...');
             try {
                 await persistHomepageFeaturedList(list, `Update Homepage Featured category to ${newCategory}`);
             } catch (e) {
                 alert("Category update error: " + (e.message || e));
+                renderSite();
+            } finally {
+                setManagerBusy('featured', '');
             }
         };
 
@@ -3006,7 +3726,11 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
 
         window.saveFeaturedOrderChanges = async function() {
             const btn = document.getElementById('btn-save-featured-order');
-            if (btn) btn.disabled = true;
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = "Saving...";
+            }
+            setManagerBusy('featured', 'Saving Homepage Featured order to GitHub...');
             try {
                 const list = materializeFeaturedListForEdit();
                 await persistHomepageFeaturedList(list, "Reorder Homepage Featured photos");
@@ -3014,19 +3738,89 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             } catch (e) {
                 alert("Could not save order: " + (e.message || e));
             } finally {
-                if (btn) btn.disabled = false;
+                setManagerBusy('featured', '');
+                if (btn) {
+                    btn.disabled = false;
+                    btn.textContent = "💾 Save Order";
+                }
             }
         };
 
-        window.removeFeaturedPhoto = async function(idx) {
+        window.removeFeaturedPhoto = async function(idx, btnEl = null) {
             if (!confirm("Remove this photo from Homepage Featured Highlights?\n\n(This only removes it from index.html and does NOT delete it from gallery.html.)")) return;
             const list = materializeFeaturedListForEdit();
             if (!list[idx]) return;
-            list.splice(idx, 1);
+            const nextList = list.filter((_, i) => i !== idx);
+            const origText = btnEl ? btnEl.textContent : "";
+            if (btnEl) {
+                btnEl.disabled = true;
+                btnEl.textContent = "Deleting...";
+            }
+            setManagerBusy('featured', 'Deleting from Homepage Featured (waiting for GitHub HTTP 200)...');
             try {
-                await persistHomepageFeaturedList(list, "Remove photo from Homepage Featured");
+                await persistHomepageFeaturedList(nextList, "Remove photo from Homepage Featured");
             } catch (e) {
-                alert("Remove error: " + (e.message || e));
+                alert("Remove failed — photo was NOT removed: " + (e.message || e));
+                if (btnEl) {
+                    btnEl.disabled = false;
+                    btnEl.textContent = origText || "✕ Remove";
+                }
+            } finally {
+                setManagerBusy('featured', '');
+            }
+        };
+
+        window.toggleFeaturedBulkMode = function() {
+            window.featuredBulkMode = !window.featuredBulkMode;
+            if (!window.featuredBulkMode) {
+                window.featuredSelectedSrcs.clear();
+            }
+            renderSite();
+        };
+
+        window.toggleFeaturedSelect = function(idx) {
+            const list = getHomepageFeaturedPhotos();
+            const item = list[idx];
+            if (!item) return;
+            if (window.featuredSelectedSrcs.has(item.src)) {
+                window.featuredSelectedSrcs.delete(item.src);
+            } else {
+                window.featuredSelectedSrcs.add(item.src);
+            }
+            renderSite();
+        };
+
+        window.selectAllFeatured = function(selectAll) {
+            window.featuredSelectedSrcs.clear();
+            if (selectAll) {
+                getHomepageFeaturedPhotos().forEach((p) => window.featuredSelectedSrcs.add(p.src));
+            }
+            renderSite();
+        };
+
+        window.bulkRemoveFeaturedPhotos = async function() {
+            const count = window.featuredSelectedSrcs.size;
+            if (!count) return alert("Check at least one Homepage Featured photo first.");
+            if (!confirm(`Remove ${count} selected photo${count === 1 ? '' : 's'} from Homepage Featured Highlights in ONE commit?\n\n(Originals in gallery.html will NOT be deleted.)`)) return;
+            const selected = new Set(window.featuredSelectedSrcs);
+            const currentList = materializeFeaturedListForEdit();
+            const nextList = currentList.filter((item) => !selected.has(item.src));
+            const btn = document.getElementById('btn-bulk-remove-featured');
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = `Deleting ${count}...`;
+            }
+            setManagerBusy('featured', `Removing ${count} photo${count === 1 ? '' : 's'} in one GitHub commit...`);
+            try {
+                await persistHomepageFeaturedList(nextList, `Bulk remove ${count} Homepage Featured photo${count === 1 ? '' : 's'}`);
+                window.featuredSelectedSrcs.clear();
+                window.featuredBulkMode = false;
+                renderSite();
+            } catch (e) {
+                alert("Bulk remove failed — photos were NOT removed: " + (e.message || e));
+            } finally {
+                setManagerBusy('featured', '');
+                if (btn) btn.disabled = false;
             }
         };
 
@@ -3116,9 +3910,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
 
             try {
                 if (cfg.token) {
-                    // Publish compressed JPEGs to /images/gallery/ and update gallery.json photos[] via GitHub API
-                    if (statusEl) statusEl.textContent = "Reading latest gallery.json from GitHub...";
-                    const manifest = await fetchGithubManifestFile();
+                    // Publish compressed JPEGs to /images/gallery/ and update root gallery.json photos[] via GitHub API
                     const newEntries = [];
 
                     for (let i = 0; i < window.pendingGalleryBatch.length; i++) {
@@ -3150,15 +3942,13 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                         });
                     }
 
-                    if (statusEl) statusEl.textContent = "Updating gallery.json manifest...";
-                    const updatedPhotos = [...newEntries, ...manifest.photos];
-                    await commitGithubManifest(
-                        { photos: updatedPhotos },
-                        `Update gallery.json (+${newEntries.length} ${category} photo${newEntries.length === 1 ? '' : 's'})`,
-                        manifest
+                    if (statusEl) statusEl.textContent = "Fetching live gallery.json SHA and committing...";
+                    const committed = await commitGithubManifest(
+                        (live) => ({ photos: [...newEntries, ...live.photos] }),
+                        `Update gallery.json (+${newEntries.length} ${category} photo${newEntries.length === 1 ? '' : 's'})`
                     );
 
-                    window.manifestPhotos = updatedPhotos;
+                    window.manifestPhotos = committed.photos;
                     window.pendingGalleryBatch = [];
                     if (document.getElementById('gallery-upload-caption')) {
                         document.getElementById('gallery-upload-caption').value = "";
@@ -3168,7 +3958,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                     }
                     renderPendingGalleryBatch();
                     renderSite();
-                    alert(`Published ${newEntries.length} photo${newEntries.length === 1 ? '' : 's'} to Full Project Gallery (gallery.html)! GitHub Pages will refresh live in ~30–60 seconds.`);
+                    alert(`Published ${newEntries.length} photo${newEntries.length === 1 ? '' : 's'} to Full Project Gallery (gallery.html)!`);
                 } else {
                     // Cloud Firestore fallback when GitHub Repo Sync is not yet configured
                     if (statusEl) statusEl.textContent = "Saving photos to Cloud Firestore...";
@@ -3218,6 +4008,38 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
 
         window.toggleGalleryReorderMode = function() {
             window.galleryReorderMode = !window.galleryReorderMode;
+            if (window.galleryReorderMode) {
+                window.galleryBulkMode = false;
+                window.gallerySelectedSrcs.clear();
+            }
+            renderSite();
+        };
+
+        window.toggleGalleryBulkMode = function() {
+            window.galleryBulkMode = !window.galleryBulkMode;
+            if (window.galleryBulkMode) {
+                window.galleryReorderMode = false;
+            } else {
+                window.gallerySelectedSrcs.clear();
+            }
+            renderSite();
+        };
+
+        window.toggleGallerySelect = function(src) {
+            if (!src) return;
+            if (window.gallerySelectedSrcs.has(src)) {
+                window.gallerySelectedSrcs.delete(src);
+            } else {
+                window.gallerySelectedSrcs.add(src);
+            }
+            renderSite();
+        };
+
+        window.selectAllGallery = function(selectAll) {
+            window.gallerySelectedSrcs.clear();
+            if (selectAll) {
+                getMergedGalleryPhotos().forEach((p) => window.gallerySelectedSrcs.add(p.src));
+            }
             renderSite();
         };
 
@@ -3236,14 +4058,22 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
 
         window.saveGalleryOrderChanges = async function() {
             const btn = document.getElementById('btn-save-gallery-order');
-            if (btn) btn.disabled = true;
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = "Saving...";
+            }
+            setManagerBusy('gallery', 'Saving gallery photo order to GitHub...');
             try {
                 if (window.galleryDirtySources.github) {
                     const cfg = getGithubConfig();
                     if (!cfg.token) {
                         throw new Error("Connect GitHub Repo Sync above to save ordering for gallery.json photos.");
                     }
-                    await commitGithubManifest({ photos: window.manifestPhotos }, "Reorder gallery photos in gallery.json");
+                    const committed = await commitGithubManifest(
+                        { photos: window.manifestPhotos },
+                        "Reorder gallery photos in gallery.json"
+                    );
+                    window.manifestPhotos = committed.photos;
                 }
                 if (window.galleryDirtySources.cloud) {
                     await window.saveSiteDataToCloud(true);
@@ -3255,28 +4085,56 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             } catch (e) {
                 alert("Could not save order: " + (e.message || e));
             } finally {
-                if (btn) btn.disabled = false;
+                setManagerBusy('gallery', '');
+                if (btn) {
+                    btn.disabled = false;
+                    btn.textContent = "💾 Save Order";
+                }
             }
         };
 
         async function persistGalleryPhotoMutation(source, sourceIdx, mutator, commitMessage) {
-            if (source === "github") {
-                const cfg = getGithubConfig();
-                if (!cfg.token) {
-                    alert("Connect GitHub Repo Sync above to update repo photos in gallery.json.");
+            setManagerBusy('gallery', 'Saving change (waiting for live SHA & HTTP 200)...');
+            try {
+                if (source === "github") {
+                    const cfg = getGithubConfig();
+                    if (!cfg.token) {
+                        alert("Connect GitHub Repo Sync above to update repo photos in gallery.json.");
+                        renderSite();
+                        return;
+                    }
+                    const targetRef = window.manifestPhotos[sourceIdx];
+                    if (!targetRef) return;
+                    const targetSrc = targetRef.src;
+                    const committed = await commitGithubManifest((live) => {
+                        const nextPhotos = live.photos.map((item) => ({ ...item }));
+                        const match = nextPhotos.find((item) => item.src === targetSrc) || nextPhotos[sourceIdx];
+                        if (match) mutator(match);
+                        return { photos: nextPhotos };
+                    }, commitMessage);
+                    window.manifestPhotos = committed.photos;
                     renderSite();
-                    return;
+                } else {
+                    const target = window.siteData.photos[sourceIdx];
+                    if (!target) return;
+                    const nextCloud = window.siteData.photos.map((item, i) => {
+                        if (i !== sourceIdx) return item;
+                        const copy = { ...item };
+                        mutator(copy);
+                        return copy;
+                    });
+                    const prevCloud = window.siteData.photos;
+                    window.siteData.photos = nextCloud;
+                    try {
+                        await window.saveSiteDataToCloud(true);
+                    } catch (err) {
+                        window.siteData.photos = prevCloud;
+                        renderSite();
+                        throw err;
+                    }
                 }
-                const target = window.manifestPhotos[sourceIdx];
-                if (!target) return;
-                mutator(target);
-                renderSite();
-                await commitGithubManifest({ photos: window.manifestPhotos }, commitMessage);
-            } else {
-                const target = window.siteData.photos[sourceIdx];
-                if (!target) return;
-                mutator(target);
-                await window.saveSiteDataToCloud(true);
+            } finally {
+                setManagerBusy('gallery', '');
             }
         }
 
@@ -3292,7 +4150,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                         target.stage = nextStage;
                         if (nextStage) {
                             target.tag = nextStage;
-                        } else if (/\b(before|after|in\s*progress)\b/i.test(target.tag || "")) {
+                        } else if (/\b(before|after|in\s*progress|start|middle|end)\b/i.test(target.tag || "")) {
                             target.tag = target.category || "Interior";
                         }
                     },
@@ -3327,7 +4185,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                     sourceIdx,
                     (target) => {
                         target.category = newCategory;
-                        if (!target.tag || !/\b(before|after|in\s*progress)\b/i.test(target.tag)) {
+                        if (!target.tag || !/\b(before|after|in\s*progress|start|middle|end)\b/i.test(target.tag)) {
                             target.tag = newCategory;
                         }
                     },
@@ -3338,8 +4196,37 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             }
         };
 
-        window.deleteGalleryPhoto = async function(source, sourceIdx) {
+        async function cleanupUnreferencedGithubImage(src) {
+            if (!src || !src.startsWith("images/gallery/")) return;
+            const cfg = getGithubConfig();
+            if (!cfg.token) return;
+            const stillInFeatured = getHomepageFeaturedPhotos().some((fp) => fp.src === src);
+            if (stillInFeatured) return;
+            try {
+                const meta = await ghApiFetch(`${src}?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`, { method: "GET" });
+                if (meta && meta.sha) {
+                    await ghApiFetch(src, {
+                        method: "DELETE",
+                        body: JSON.stringify({
+                            message: `Delete gallery image ${src}`,
+                            sha: meta.sha,
+                            branch: cfg.branch
+                        })
+                    });
+                }
+            } catch (imgErr) {
+                console.warn("Image file delete skipped:", imgErr);
+            }
+        }
+
+        window.deleteGalleryPhoto = async function(source, sourceIdx, btnEl = null) {
             if (!confirm("Delete this photo from the Full Project Gallery (gallery.html)?")) return;
+            const origText = btnEl ? btnEl.textContent : "";
+            if (btnEl) {
+                btnEl.disabled = true;
+                btnEl.textContent = "Deleting...";
+            }
+            setManagerBusy('gallery', 'Deleting photo (waiting for GitHub HTTP 200)...');
             try {
                 if (source === "github") {
                     const cfg = getGithubConfig();
@@ -3347,37 +4234,106 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                         alert("Connect GitHub Repo Sync above to delete repo photos from gallery.json.");
                         return;
                     }
-                    const [removed] = window.manifestPhotos.splice(sourceIdx, 1);
-                    await commitGithubManifest({ photos: window.manifestPhotos }, `Remove photo from gallery.json`);
-                    // Only delete the underlying image file if it is NOT still referenced in Homepage Featured Photos
-                    const stillInFeatured = removed && removed.src && getHomepageFeaturedPhotos().some((fp) => fp.src === removed.src);
-                    if (removed && removed.src && removed.src.startsWith("images/gallery/") && !stillInFeatured) {
-                        try {
-                            const meta = await ghApiFetch(`${removed.src}?ref=${encodeURIComponent(cfg.branch)}`, { method: "GET" });
-                            if (meta && meta.sha) {
-                                await ghApiFetch(removed.src, {
-                                    method: "DELETE",
-                                    body: JSON.stringify({
-                                        message: `Delete gallery image ${removed.src}`,
-                                        sha: meta.sha,
-                                        branch: cfg.branch
-                                    })
-                                });
-                            }
-                        } catch (imgErr) {
-                            console.warn("Image file delete skipped:", imgErr);
-                        }
-                    }
+                    const target = window.manifestPhotos[sourceIdx];
+                    if (!target) return;
+                    const targetSrc = target.src;
+                    // Do NOT mutate window.manifestPhotos or remove from DOM until GitHub PUT returns HTTP 200
+                    const committed = await commitGithubManifest(
+                        (live) => ({ photos: live.photos.filter((item) => item.src !== targetSrc) }),
+                        `Remove photo from gallery.json`
+                    );
+                    window.manifestPhotos = committed.photos;
                     renderSite();
+                    // Best-effort file cleanup after manifest commit succeeded
+                    await cleanupUnreferencedGithubImage(targetSrc);
                 } else {
-                    window.siteData.photos.splice(sourceIdx, 1);
+                    const prevCloud = window.siteData.photos;
+                    const nextCloud = prevCloud.filter((_, i) => i !== sourceIdx);
+                    window.siteData.photos = nextCloud;
                     if (window.siteData.beforeAfterPair) {
                         delete window.siteData.beforeAfterPair;
                     }
-                    await window.saveSiteDataToCloud(true);
+                    try {
+                        await window.saveSiteDataToCloud(true);
+                    } catch (err) {
+                        window.siteData.photos = prevCloud;
+                        renderSite();
+                        throw err;
+                    }
                 }
             } catch (e) {
-                alert("Delete error: " + (e.message || e));
+                alert("Delete failed — photo was NOT removed: " + (e.message || e));
+                if (btnEl) {
+                    btnEl.disabled = false;
+                    btnEl.textContent = origText || "🗑 Delete";
+                }
+            } finally {
+                setManagerBusy('gallery', '');
+            }
+        };
+
+        window.bulkDeleteGalleryPhotos = async function() {
+            const count = window.gallerySelectedSrcs.size;
+            if (!count) return alert("Check at least one photo to delete first.");
+            if (!confirm(`Delete ${count} selected photo${count === 1 ? '' : 's'} from Full Project Gallery (gallery.html) in ONE commit?`)) return;
+
+            const selected = new Set(window.gallerySelectedSrcs);
+            const hasGithubSelected = window.manifestPhotos.some((p) => selected.has(p.src));
+            const hasCloudSelected = (Array.isArray(window.siteData.photos) ? window.siteData.photos : []).some(
+                (p) => selected.has(p.src || p.url || p.image || "")
+            );
+            const btn = document.getElementById('btn-bulk-delete-gallery');
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = `Deleting ${count}...`;
+            }
+            setManagerBusy('gallery', `Deleting ${count} photo${count === 1 ? '' : 's'} in one commit (waiting for HTTP 200)...`);
+
+            try {
+                const deletedGithubSrcs = [];
+                if (hasGithubSelected) {
+                    const cfg = getGithubConfig();
+                    if (!cfg.token) {
+                        throw new Error("Connect GitHub Repo Sync above to delete repo photos from gallery.json.");
+                    }
+                    // ONE single GitHub PUT commit for all selected gallery.json photos
+                    const committed = await commitGithubManifest((live) => {
+                        live.photos.forEach((item) => {
+                            if (selected.has(item.src)) deletedGithubSrcs.push(item.src);
+                        });
+                        return { photos: live.photos.filter((item) => !selected.has(item.src)) };
+                    }, `Bulk delete ${count} photo${count === 1 ? '' : 's'} from gallery.json`);
+                    window.manifestPhotos = committed.photos;
+                }
+
+                if (hasCloudSelected) {
+                    const prevCloud = window.siteData.photos;
+                    window.siteData.photos = prevCloud.filter((p) => !selected.has(p.src || p.url || p.image || ""));
+                    if (window.siteData.beforeAfterPair) {
+                        delete window.siteData.beforeAfterPair;
+                    }
+                    try {
+                        await window.saveSiteDataToCloud(true);
+                    } catch (err) {
+                        window.siteData.photos = prevCloud;
+                        renderSite();
+                        throw err;
+                    }
+                }
+
+                window.gallerySelectedSrcs.clear();
+                window.galleryBulkMode = false;
+                renderSite();
+
+                // Clean up unreferenced image files after manifest commit confirmed HTTP 200
+                for (const src of deletedGithubSrcs) {
+                    await cleanupUnreferencedGithubImage(src);
+                }
+            } catch (e) {
+                alert("Bulk delete failed — photos were NOT removed: " + (e.message || e));
+            } finally {
+                setManagerBusy('gallery', '');
+                if (btn) btn.disabled = false;
             }
         };
 
