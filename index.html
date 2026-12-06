@@ -291,6 +291,178 @@ header {
 .service-card h4 { color: var(--primary); margin: 0 0 10px 0; font-size: 1.1rem; text-transform: uppercase; font-weight: 800;}
 .service-card p { margin: 0; color: #aaaaaa; font-size: 0.9rem; }
 
+/* PERMANENT LOCKED BEFORE & AFTER COMPARISON SLIDER(S) */
+.ba-sliders-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    max-width: 880px;
+    margin: 0 auto 28px auto;
+}
+.ba-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255, 204, 0, 0.38);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.48);
+}
+.ba-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 16px;
+    background: #14171c;
+    border-bottom: 1px solid #262c34;
+    flex-wrap: wrap;
+}
+.ba-header-title {
+    margin: 0;
+    font-size: 0.88rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--primary);
+}
+.ba-header-hint {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #cbd5e1;
+}
+.ba-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    max-height: 540px;
+    overflow: hidden;
+    background: #0d0f12;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: pan-y;
+    cursor: ew-resize;
+}
+.ba-img-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+}
+.ba-before-clip {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    clip-path: inset(0 50% 0 0);
+    pointer-events: none;
+}
+.ba-divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 3px;
+    margin-left: -1.5px;
+    background: var(--primary);
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.85);
+    pointer-events: none;
+    z-index: 4;
+}
+.ba-handle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #111111;
+    border: 3px solid #111111;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+    font-weight: 900;
+    pointer-events: none;
+    z-index: 5;
+}
+.ba-label {
+    position: absolute;
+    top: 12px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    pointer-events: none;
+    z-index: 4;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.65);
+}
+.ba-label-before {
+    left: 12px;
+    background: rgba(17, 17, 17, 0.88);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+}
+.ba-label-after {
+    right: 12px;
+    background: var(--primary);
+    color: #111111;
+    border: 1px solid #111111;
+}
+.ba-range-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    touch-action: pan-y;
+    z-index: 6;
+    -webkit-appearance: none;
+    appearance: none;
+}
+.ba-footer {
+    background: #14171c;
+    border-top: 1px solid #262c34;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    text-align: center;
+}
+.ba-cat-pill {
+    background: rgba(255, 204, 0, 0.14);
+    border: 1px solid rgba(255, 204, 0, 0.45);
+    color: var(--primary);
+    font-size: 0.7rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+.ba-caption-text {
+    color: #f1f5f9;
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+@media (max-width: 600px) {
+    .ba-header { padding: 10px 14px; }
+    .ba-header-title { font-size: 0.8rem; }
+    .ba-header-hint { font-size: 0.7rem; }
+    .ba-handle { width: 40px; height: 40px; font-size: 0.95rem; }
+    .ba-footer { padding: 10px 14px; }
+    .ba-caption-text { font-size: 0.82rem; }
+}
+
 /* GALLERY GRID */
 .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
 .photo-tile { position: relative; margin: 0; cursor: zoom-in; border: 1px solid var(--border-color); background: #222; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 4px; transition: border-color 0.2s; }
@@ -1039,6 +1211,74 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
 .admin-caption-input:focus {
     border-color: var(--primary);
 }
+/* SEPARATED MANAGER 1 & MANAGER 2 ADMIN UI */
+.manager-scope-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    background: rgba(255, 204, 0, 0.16);
+    color: var(--primary);
+    border: 1px solid rgba(255, 204, 0, 0.45);
+}
+.manager-scope-pill.gallery-scope {
+    background: rgba(56, 189, 248, 0.15);
+    color: #7dd3fc;
+    border-color: rgba(56, 189, 248, 0.45);
+}
+.featured-lock-banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 13px;
+    margin-bottom: 14px;
+    border-radius: 8px;
+    background: rgba(255, 204, 0, 0.08);
+    border: 1px solid rgba(255, 204, 0, 0.35);
+    color: #f1f5f9;
+    font-size: 0.8rem;
+    line-height: 1.4;
+}
+.featured-picker-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+    gap: 8px;
+    max-height: 320px;
+    overflow-y: auto;
+    padding-right: 2px;
+}
+.featured-picker-item {
+    background: #141920;
+    border: 1px solid #2b3340;
+    border-radius: 6px;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.featured-picker-item.is-selected {
+    border-color: rgba(255, 204, 0, 0.6);
+}
+.featured-picker-item img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 4px;
+    display: block;
+    background: #0d1015;
+}
+.featured-picker-meta {
+    font-size: 0.65rem;
+    color: #cbd5e1;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
     </style>
 </head>
 <body>
@@ -1137,6 +1377,103 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             <div class="underline"></div>
         </div>
         <p style="text-align: center; color: #aaa;" id="gallery-intro">Highlights from our recent interior, cabinet, exterior, and finish work.</p>
+
+        <!-- Permanent Locked Before & After Comparison Slider(s) — Hardcoded & Immune to Admin Portal Overwrites -->
+        <div id="homepage-ba-sliders" class="ba-sliders-grid" data-permanent-ba-grid="true">
+            <article id="deck-before-after-showcase" class="ba-card" data-permanent-deck-slider="true" data-ba-slider="true" aria-label="Cedar Deck Restoration Before and After Comparison">
+                <div class="ba-header">
+                    <h4 class="ba-header-title">Cedar Deck Restoration • Before &amp; After</h4>
+                    <span class="ba-header-hint">◀ Drag slider to compare ▶</span>
+                </div>
+                <div class="ba-stage" id="deck-ba-stage">
+                    <img src="images/deck-after.jpg" alt="Stained and finished cedar deck restoration — After" class="ba-img-layer" id="deck-ba-after-img">
+                    <div class="ba-before-clip" id="deck-ba-before-clip">
+                        <img src="images/deck-before.jpg" alt="Weathered uncoated cedar deck prior to staining — Before" class="ba-img-layer" id="deck-ba-before-img">
+                    </div>
+                    <span class="ba-label ba-label-before">Before</span>
+                    <span class="ba-label ba-label-after">After</span>
+                    <div class="ba-divider" id="deck-ba-divider" aria-hidden="true"></div>
+                    <div class="ba-handle" id="deck-ba-handle" aria-hidden="true">↔</div>
+                    <input
+                        type="range"
+                        id="deck-ba-range"
+                        class="ba-range-input"
+                        min="0"
+                        max="100"
+                        value="50"
+                        aria-label="Drag to compare before and after cedar deck restoration photos"
+                    >
+                </div>
+                <div class="ba-footer">
+                    <span class="ba-cat-pill">Exterior</span>
+                    <span class="ba-caption-text">Cedar Deck Restoration — Full Prep &amp; Rich Cedar Stain Finish</span>
+                </div>
+            </article>
+        </div>
+        <script>
+            (function () {
+                document.querySelectorAll("[data-ba-slider]").forEach(function (card) {
+                    var stage = card.querySelector(".ba-stage");
+                    var range = card.querySelector(".ba-range-input");
+                    var beforeClip = card.querySelector(".ba-before-clip");
+                    var divider = card.querySelector(".ba-divider");
+                    var handle = card.querySelector(".ba-handle");
+                    if (!stage || !range || !beforeClip || !divider || !handle) return;
+
+                    function applyPct(val) {
+                        var pct = Math.max(0, Math.min(100, Number(val)));
+                        beforeClip.style.clipPath = "inset(0 " + (100 - pct) + "% 0 0)";
+                        divider.style.left = pct + "%";
+                        handle.style.left = pct + "%";
+                    }
+
+                    function updateFromClientX(clientX) {
+                        var rect = stage.getBoundingClientRect();
+                        if (!rect.width) return;
+                        var pct = ((clientX - rect.left) / rect.width) * 100;
+                        pct = Math.max(0, Math.min(100, Math.round(pct * 10) / 10));
+                        range.value = String(pct);
+                        applyPct(pct);
+                    }
+
+                    applyPct(range.value);
+                    range.addEventListener("input", function (e) { applyPct(e.target.value); });
+                    range.addEventListener("change", function (e) { applyPct(e.target.value); });
+
+                    // Smooth horizontal touch-dragging on mobile while preserving vertical page scroll (touch-action: pan-y)
+                    var touchTracking = false;
+                    var startX = 0;
+                    var startY = 0;
+                    var horizontalLocked = false;
+
+                    stage.addEventListener("touchstart", function (e) {
+                        if (!e.touches || !e.touches[0]) return;
+                        touchTracking = true;
+                        horizontalLocked = false;
+                        startX = e.touches[0].clientX;
+                        startY = e.touches[0].clientY;
+                    }, { passive: true });
+
+                    stage.addEventListener("touchmove", function (e) {
+                        if (!touchTracking || !e.touches || !e.touches[0]) return;
+                        var dx = Math.abs(e.touches[0].clientX - startX);
+                        var dy = Math.abs(e.touches[0].clientY - startY);
+                        if (!horizontalLocked && dx > 6 && dx > dy) {
+                            horizontalLocked = true;
+                        }
+                        if (horizontalLocked) {
+                            e.preventDefault();
+                            updateFromClientX(e.touches[0].clientX);
+                        }
+                    }, { passive: false });
+
+                    stage.addEventListener("touchend", function () {
+                        touchTracking = false;
+                        horizontalLocked = false;
+                    }, { passive: true });
+                });
+            })();
+        </script>
 
         <div id="photo-grid" class="photo-grid">
             <div style="grid-column: 1 / -1; text-align: center; padding: 30px; color: #777; border: 1px dashed #444;">
@@ -1321,9 +1658,10 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
         <!-- AUTHENTICATED WEBSITE EDITOR -->
         <div id="admin-dashboard-view" style="display: none; flex-direction: column; flex: 1;">
             <div class="admin-tabs-nav">
-                <button type="button" class="admin-tab-btn active" onclick="switchAdminTab('tab-content', event)">Website Editor</button>
-                <button type="button" class="admin-tab-btn" onclick="switchAdminTab('tab-photos', event)">Manage Photo Gallery</button>
-                <button type="button" class="admin-tab-btn" onclick="switchAdminTab('tab-export', event)">Cloud Status</button>
+                <button type="button" class="admin-tab-btn active" data-admin-tab="tab-content" onclick="switchAdminTab('tab-content', event)">Website Editor</button>
+                <button type="button" class="admin-tab-btn" data-admin-tab="tab-featured" onclick="switchAdminTab('tab-featured', event)">★ Homepage Featured</button>
+                <button type="button" class="admin-tab-btn" data-admin-tab="tab-photos" onclick="switchAdminTab('tab-photos', event)">🖼️ Full Gallery</button>
+                <button type="button" class="admin-tab-btn" data-admin-tab="tab-export" onclick="switchAdminTab('tab-export', event)">Cloud Status</button>
                 <button type="button" class="admin-tab-btn" onclick="handleFirebaseLogout()" style="margin-left: auto; color: #ff6b6b;">Log Out</button>
             </div>
 
@@ -1390,13 +1728,103 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                     <button type="button" class="btn-primary" onclick="window.saveContentEdits()" style="max-width: 100%; border: none; cursor: pointer; margin-top: 10px;">Save Live to Cloud Database</button>
                 </section>
 
-                <!-- TAB 2: MANAGE PHOTO GALLERY -->
-                <section id="tab-photos" class="admin-card-box">
+                <!-- MANAGER 1: HOMEPAGE FEATURED PHOTOS (index.html ONLY) -->
+                <section id="tab-featured" class="admin-card-box" data-manager-section="homepage-featured">
                     <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px;">
-                        <h2 class="admin-card-title" style="margin: 0;">Manage Photo Gallery</h2>
+                        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                            <h2 class="admin-card-title" style="margin: 0;">Homepage Featured Photos</h2>
+                            <span class="manager-scope-pill">index.html Only</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <span id="gh-sync-status-pill-featured" class="gh-status-pill fallback">Cloud Fallback</span>
+                            <button type="button" class="btn-toggle-manage" onclick="window.openGithubSyncFromFeatured()" style="padding: 4px 10px; font-size: 0.72rem;">⚙️ Sync Settings</button>
+                        </div>
+                    </div>
+                    <p class="admin-card-desc">
+                        Controls <strong>ONLY</strong> the standalone highlight photos (up to 6) shown underneath the permanent Cedar Deck Before/After slider on the homepage. Changes here never affect <code>gallery.html</code> or the locked deck slider.
+                    </p>
+
+                    <div class="featured-lock-banner">
+                        <span>🔒</span>
+                        <span><strong>Cedar Deck Before &amp; After Slider</strong> is permanently locked at the top of Featured Projects on <code>index.html</code> and cannot be overwritten.</span>
+                    </div>
+
+                    <!-- UPLOAD NEW FEATURED PHOTO(S) DIRECTLY TO HOMEPAGE -->
+                    <div class="gallery-upload-card">
+                        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;">
+                            <strong style="color: var(--primary); font-size: 0.86rem; text-transform: uppercase;">Upload New Featured Photo(s)</strong>
+                            <span id="admin-featured-slots-remaining" style="font-size: 0.74rem; color: #94a3b8; font-weight: 700;"></span>
+                        </div>
+                        <div class="gallery-upload-fields">
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label for="featured-upload-category">Category Badge</label>
+                                <select id="featured-upload-category" class="form-control">
+                                    <option value="Interior">Interior</option>
+                                    <option value="Cabinets">Cabinets</option>
+                                    <option value="Exterior">Exterior</option>
+                                    <option value="Wood &amp; Handrails">Wood &amp; Handrails</option>
+                                    <option value="Drywall &amp; Repairs">Drywall &amp; Repairs</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label for="featured-upload-caption">Caption (optional)</label>
+                                <input type="text" id="featured-upload-caption" class="form-control" placeholder="e.g. Living Room Trim — West Bend">
+                            </div>
+                        </div>
+
+                        <div class="upload-dropzone-box" onclick="document.getElementById('featured-img-file').click()" style="margin-bottom: 0;">
+                            <div style="font-size: 1.65rem; margin-bottom: 4px;">⭐</div>
+                            <div style="font-weight: 800; color: #fff;" id="featured-upload-label-text">Tap to Upload New Homepage Featured Photo(s)</div>
+                            <div style="font-size: 0.76rem; color: #94a3b8; margin-top: 4px;">Auto-resized to max 1600px wide • JPEG ~82% • Added to index.html only</div>
+                            <input type="file" id="featured-img-file" accept="image/*" multiple style="display: none;" onchange="window.handleFeaturedBatchSelect(this)">
+                        </div>
+
+                        <div id="pending-featured-preview-wrap" style="display: none; margin-top: 14px; background: #101318; border: 1px solid var(--primary); padding: 12px; border-radius: 8px;">
+                            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px;">
+                                <strong id="pending-featured-batch-summary" style="color: var(--primary); font-size: 0.86rem;">Ready to Publish</strong>
+                                <button type="button" class="btn-toggle-manage" onclick="window.clearPendingFeaturedBatch()" style="padding: 4px 9px; font-size: 0.72rem;">Clear</button>
+                            </div>
+                            <div id="pending-featured-batch-grid" class="pending-batch-grid"></div>
+                            <div id="featured-upload-status" style="display: none; font-size: 0.82rem; color: #93c5fd; margin-bottom: 10px; font-weight: 700;"></div>
+                            <button type="button" id="btn-publish-featured-batch" class="btn-primary" onclick="window.confirmAndSaveFeaturedBatch()" style="width: 100%; max-width: 100%; border: none; cursor: pointer; background: #22c55e; color: #fff;">🚀 Add to Homepage Featured</button>
+                        </div>
+                    </div>
+
+                    <!-- PICK FROM UPLOADED FULL GALLERY PHOTOS -->
+                    <details class="gh-sync-box" id="featured-picker-details">
+                        <summary class="gh-sync-summary">
+                            <span>🖼️ Pick From Uploaded Gallery Photos</span>
+                            <span style="font-size: 0.74rem; color: var(--primary); font-weight: 800;">Expand Picker ▾</span>
+                        </summary>
+                        <div style="margin-top: 12px; border-top: 1px solid #262e39; padding-top: 12px;">
+                            <p style="margin: 0 0 10px; font-size: 0.76rem; color: #94a3b8;">Tap any photo from your Full Project Gallery to copy it into Homepage Featured Highlights (editing or removing it here will NOT alter the original in <code>gallery.html</code>).</p>
+                            <div id="admin-featured-picker-grid" class="featured-picker-grid"></div>
+                        </div>
+                    </details>
+
+                    <!-- ACTIVE HOMEPAGE FEATURED PHOTOS -->
+                    <div class="gallery-manage-toolbar">
+                        <div>
+                            <h3 style="color: var(--primary); font-size: 0.95rem; margin: 0; text-transform: uppercase;">Active Homepage Highlights (<span id="admin-featured-count">0 / 6</span>)</h3>
+                            <span style="font-size: 0.74rem; color: #94a3b8;">Edit captions, reorder with ◀ / ▶, or remove standalone photos from the homepage.</span>
+                        </div>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                            <button type="button" id="btn-save-featured-order" class="btn-primary" onclick="window.saveFeaturedOrderChanges()" style="display: none; padding: 7px 14px; font-size: 0.78rem; border: none; cursor: pointer; background: #22c55e; color: #fff;">💾 Save Order</button>
+                        </div>
+                    </div>
+                    <div id="admin-featured-manager-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 10px;"></div>
+                </section>
+
+                <!-- MANAGER 2: FULL PROJECT GALLERY (gallery.html ONLY) -->
+                <section id="tab-photos" class="admin-card-box" data-manager-section="full-gallery">
+                    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px;">
+                        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                            <h2 class="admin-card-title" style="margin: 0;">Full Project Gallery</h2>
+                            <span class="manager-scope-pill gallery-scope">gallery.html Only</span>
+                        </div>
                         <a href="gallery.html" target="_blank" rel="noopener" style="color: var(--primary); font-size: 0.82rem; font-weight: 800; text-decoration: none;">Open gallery.html ↗</a>
                     </div>
-                    <p class="admin-card-desc">Upload multiple photos directly from your phone. Images are automatically resized (max 1600px, ~82% JPEG) and published to <code>gallery.json</code> &amp; <code>/images/gallery/</code> when GitHub Sync is connected (or Cloud Firestore otherwise).</p>
+                    <p class="admin-card-desc">Controls <strong>ONLY</strong> the main photo library on <code>gallery.html</code>. Batch upload from your phone (auto-resized to max 1600px, ~82% JPEG) to <code>/images/gallery/</code> &amp; <code>gallery.json</code> when GitHub Sync is connected (or Cloud Firestore otherwise).</p>
 
                     <!-- GITHUB REPO SYNC SETTINGS (STORED ONLY IN THIS BROWSER) -->
                     <details class="gh-sync-box" id="gh-sync-details">
@@ -1429,7 +1857,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                         </div>
                     </details>
 
-                    <!-- BATCH UPLOAD FORM -->
+                    <!-- BATCH UPLOAD FORM (FULL PROJECT GALLERY ONLY) -->
                     <div class="gallery-upload-card">
                         <div class="gallery-upload-fields">
                             <div class="form-group" style="margin-bottom: 0;">
@@ -1453,22 +1881,15 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                             </div>
                         </div>
 
-                        <div class="form-group" style="margin-bottom: 12px;">
+                        <div class="form-group" style="margin-bottom: 14px;">
                             <label for="gallery-upload-caption">Caption / Project Name (optional)</label>
                             <input type="text" id="gallery-upload-caption" class="form-control" placeholder="e.g. Kitchen Cabinets — West Bend, WI">
                         </div>
 
-                        <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 14px;">
-                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 0.82rem; color: #e2e8f0; font-weight: 700;">
-                                <input type="checkbox" id="gallery-upload-featured" checked style="width: 17px; height: 17px; accent-color: var(--primary);">
-                                <span>Feature on Homepage</span>
-                            </label>
-                        </div>
-
                         <div class="upload-dropzone-box" onclick="document.getElementById('gallery-img-file').click()" style="margin-bottom: 0;">
                             <div style="font-size: 1.8rem; margin-bottom: 4px;">📸</div>
-                            <div style="font-weight: 800; color: #fff;" id="upload-label-text">Tap to Select Photos from Phone (Multi-Select)</div>
-                            <div style="font-size: 0.76rem; color: #94a3b8; margin-top: 4px;">Auto-resized to max 1600px wide • JPEG ~82% quality</div>
+                            <div style="font-weight: 800; color: #fff;" id="upload-label-text">Tap to Select Gallery Photos from Phone (Multi-Select)</div>
+                            <div style="font-size: 0.76rem; color: #94a3b8; margin-top: 4px;">Auto-resized to max 1600px wide • JPEG ~82% quality • Published to gallery.html</div>
                             <input type="file" id="gallery-img-file" accept="image/*" multiple style="display: none;" onchange="window.handleGalleryBatchSelect(this)">
                         </div>
 
@@ -1479,15 +1900,15 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                             </div>
                             <div id="pending-batch-grid" class="pending-batch-grid"></div>
                             <div id="gallery-upload-status" style="display: none; font-size: 0.82rem; color: #93c5fd; margin-bottom: 10px; font-weight: 700;"></div>
-                            <button type="button" id="btn-publish-gallery-batch" class="btn-primary" onclick="window.confirmAndSaveGalleryBatch()" style="width: 100%; max-width: 100%; border: none; cursor: pointer; background: #22c55e; color: #fff;">🚀 Upload &amp; Publish Photos</button>
+                            <button type="button" id="btn-publish-gallery-batch" class="btn-primary" onclick="window.confirmAndSaveGalleryBatch()" style="width: 100%; max-width: 100%; border: none; cursor: pointer; background: #22c55e; color: #fff;">🚀 Upload &amp; Publish to Full Gallery</button>
                         </div>
                     </div>
 
                     <!-- CURRENT GALLERY PHOTOS + REORDER / DELETE TOGGLE -->
                     <div class="gallery-manage-toolbar">
                         <div>
-                            <h3 style="color: var(--primary); font-size: 0.95rem; margin: 0; text-transform: uppercase;">Published Gallery Photos (<span id="admin-photo-count">0</span>)</h3>
-                            <span style="font-size: 0.74rem; color: #94a3b8;">Tag photos <strong>Before</strong> / <strong>In Progress</strong> / <strong>After</strong>, feature highlights on the homepage, or reorder &amp; delete photos.</span>
+                            <h3 style="color: var(--primary); font-size: 0.95rem; margin: 0; text-transform: uppercase;">Full Gallery Photos (<span id="admin-photo-count">0</span>)</h3>
+                            <span style="font-size: 0.74rem; color: #94a3b8;">Change categories, edit captions, tag <strong>Before</strong> / <strong>In Progress</strong> / <strong>After</strong>, or reorder &amp; delete photos.</span>
                         </div>
                         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
                             <button type="button" id="btn-toggle-reorder-mode" class="btn-toggle-manage" onclick="window.toggleGalleryReorderMode()">⇅ Reorder / Delete</button>
@@ -1541,6 +1962,31 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
         const HOMEPAGE_HIGHLIGHT_LIMIT = 6;
         const GH_CONFIG_KEY = "kp_gh_gallery_config";
 
+        // Fingerprints of the two original Firestore cedar deck photos now permanently hardcoded in the homepage Before/After slider
+        const HARDCODED_DECK_FINGERPRINTS = [
+            {
+                len: 120351,
+                mid: "JeNDP4jL499SLJcInzsEewwcOT+VN6uQ8guPSaAFaaIbZmz/Zc1WkS0c8WJ9+wiQ",
+                tail: "rxXV1Yxk9wo/iZvq+OZ4+LZc49QzRK2nS2maGKPhkK460Ng8s9mK6urVkSZ//9k="
+            },
+            {
+                len: 116047,
+                mid: "M74W5f8aWeOSJF/2eV1JxkT7/MihCjLMyiwibT114JH7NK0LOqn8nhcHJKy/wD1U",
+                tail: "lAwQaY7a5CGAI9nnXV1QEU4CMQOWrFRt611pPILkfCurqIoHmngeoTXV1Uh//9k="
+            }
+        ];
+
+        function isHardcodedDeckShowcasePhoto(src) {
+            const s = String(src || "").trim();
+            if (!s) return false;
+            if (/(?:^|\/)images\/deck-(?:before|after)\.jpg(?:[?#].*)?$/i.test(s)) {
+                return true;
+            }
+            return HARDCODED_DECK_FINGERPRINTS.some(
+                (fp) => s.length === fp.len && s.endsWith(fp.tail) && s.slice(4000, 4064) === fp.mid
+            );
+        }
+
         window.siteData = {
             bizName: "Krueger Painting",
             phone: "262-443-1199",
@@ -1555,12 +2001,20 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             photos: []
         };
 
+        // Manager 2 (Full Project Gallery — gallery.html only)
         window.manifestPhotos = [];
         window.pendingGalleryBatch = [];
-        window.localPhotoPreviewMap = {};
         window.galleryReorderMode = false;
         window.galleryOrderDirty = false;
         window.galleryDirtySources = { github: false, cloud: false };
+
+        // Manager 1 (Homepage Featured Photos — index.html only)
+        // null means not yet explicitly initialized in gallery.json; Array means explicitly managed
+        window.manifestFeaturedPhotos = null;
+        window.pendingFeaturedBatch = [];
+        window.featuredOrderDirty = false;
+
+        window.localPhotoPreviewMap = {};
 
         const JOB_STAGES = ["Before", "In Progress", "After"];
 
@@ -1614,6 +2068,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                 caption,
                 tag: raw.tag || stage || category,
                 featured: raw.featured !== undefined ? Boolean(raw.featured) : true,
+                createdAt: raw.createdAt || "",
                 source,
                 sourceIdx: idx
             };
@@ -1630,12 +2085,76 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             const seen = new Set();
             const merged = [];
             [...manifestList, ...cloudList].forEach((item) => {
+                if (isHardcodedDeckShowcasePhoto(item.src)) return;
                 if (!seen.has(item.src)) {
                     seen.add(item.src);
                     merged.push(item);
                 }
             });
             return merged;
+        }
+
+        function serializePhotoRecord(p) {
+            return {
+                id: p.id || `photo-${Date.now()}`,
+                src: p.src || p.url || "",
+                category: normalizeCategory(p.category, p.tag, p.caption),
+                stage: normalizeStage(p.stage, p.tag),
+                caption: String(p.caption || "").trim(),
+                createdAt: p.createdAt || new Date().toISOString()
+            };
+        }
+
+        function getHomepageFeaturedPhotos() {
+            // Priority 1: Explicit Manager 1 list from gallery.json
+            if (Array.isArray(window.manifestFeaturedPhotos)) {
+                return window.manifestFeaturedPhotos
+                    .map((p, i) => normalizePhotoItem(p, i, "featured-github"))
+                    .filter((item) => item && !isHardcodedDeckShowcasePhoto(item.src))
+                    .slice(0, HOMEPAGE_HIGHLIGHT_LIMIT);
+            }
+            // Priority 2: Explicit Manager 1 list from Cloud Firestore
+            if (Array.isArray(window.siteData.featuredPhotos)) {
+                return window.siteData.featuredPhotos
+                    .map((p, i) => normalizePhotoItem(p, i, "featured-cloud"))
+                    .filter((item) => item && !isHardcodedDeckShowcasePhoto(item.src))
+                    .slice(0, HOMEPAGE_HIGHLIGHT_LIMIT);
+            }
+            // Priority 3: Backward-compatible bootstrap before Manager 1 has been edited
+            const galleryPool = getMergedGalleryPhotos();
+            const flagged = galleryPool.filter((p) => p.featured);
+            const rest = galleryPool.filter((p) => !p.featured);
+            return [...flagged, ...rest].slice(0, HOMEPAGE_HIGHLIGHT_LIMIT);
+        }
+
+        function materializeFeaturedListForEdit() {
+            if (Array.isArray(window.manifestFeaturedPhotos)) {
+                return window.manifestFeaturedPhotos.map(serializePhotoRecord);
+            }
+            if (Array.isArray(window.siteData.featuredPhotos)) {
+                return window.siteData.featuredPhotos.map(serializePhotoRecord);
+            }
+            return getHomepageFeaturedPhotos().map(serializePhotoRecord);
+        }
+
+        async function persistHomepageFeaturedList(nextList, commitMessage) {
+            const cleanList = nextList.slice(0, HOMEPAGE_HIGHLIGHT_LIMIT).map(serializePhotoRecord);
+            const cfg = getGithubConfig();
+            if (cfg.token) {
+                await commitGithubManifest({ featuredPhotos: cleanList }, commitMessage);
+                window.manifestFeaturedPhotos = cleanList;
+                window.featuredOrderDirty = false;
+                renderSite();
+            } else {
+                const approxSize = JSON.stringify(cleanList).length;
+                if (approxSize > 850000) {
+                    throw new Error("Cloud Firestore size limit reached. Connect GitHub Repo Sync to upload full-resolution photos to /images/gallery/!");
+                }
+                window.siteData.featuredPhotos = cleanList;
+                window.manifestFeaturedPhotos = null;
+                window.featuredOrderDirty = false;
+                await window.saveSiteDataToCloud(true);
+            }
         }
 
         function getGithubConfig() {
@@ -1657,11 +2176,15 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             const repoEl = document.getElementById("gh-repo-input");
             const branchEl = document.getElementById("gh-branch-input");
             const tokenEl = document.getElementById("gh-token-input");
-            const pillEl = document.getElementById("gh-sync-status-pill");
+            const pills = [
+                document.getElementById("gh-sync-status-pill"),
+                document.getElementById("gh-sync-status-pill-featured")
+            ];
             if (repoEl) repoEl.value = cfg.repo;
             if (branchEl) branchEl.value = cfg.branch;
             if (tokenEl) tokenEl.value = cfg.token;
-            if (pillEl) {
+            pills.forEach((pillEl) => {
+                if (!pillEl) return;
                 if (cfg.token) {
                     pillEl.textContent = "GitHub Connected";
                     pillEl.className = "gh-status-pill connected";
@@ -1669,8 +2192,18 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                     pillEl.textContent = "Cloud Fallback";
                     pillEl.className = "gh-status-pill fallback";
                 }
-            }
+            });
         }
+
+        window.openGithubSyncFromFeatured = function() {
+            const galleryTabBtn = document.querySelector('[data-admin-tab="tab-photos"]');
+            window.switchAdminTab('tab-photos', galleryTabBtn ? { currentTarget: galleryTabBtn } : null);
+            const details = document.getElementById("gh-sync-details");
+            if (details) {
+                details.open = true;
+                details.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            }
+        };
 
         window.saveGithubConfig = function() {
             const repo = (document.getElementById("gh-repo-input")?.value || "kruegerjosh0/krueger-website").trim();
@@ -1737,42 +2270,40 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                 const parsed = JSON.parse(base64ToUtf8(file.content));
                 return {
                     sha: file.sha,
-                    photos: Array.isArray(parsed.photos) ? parsed.photos : []
+                    photos: Array.isArray(parsed.photos) ? parsed.photos : [],
+                    featuredPhotos: Array.isArray(parsed.featuredPhotos) ? parsed.featuredPhotos : null
                 };
             } catch (e) {
                 if (String(e.message || "").toLowerCase().includes("not found")) {
-                    return { sha: null, photos: [] };
+                    return { sha: null, photos: [], featuredPhotos: null };
                 }
                 throw e;
             }
         }
 
-        async function commitGithubManifest(photos, message, existingSha = null) {
+        async function commitGithubManifest(patch, message, existingManifest = null) {
             const cfg = getGithubConfig();
-            let sha = existingSha;
-            if (!sha) {
-                const latest = await fetchGithubManifestFile();
-                sha = latest.sha;
-            }
+            const latest = existingManifest || await fetchGithubManifestFile();
+            const nextPhotos = Array.isArray(patch.photos) ? patch.photos : latest.photos;
+            const nextFeatured = patch.featuredPhotos !== undefined
+                ? patch.featuredPhotos
+                : (Array.isArray(latest.featuredPhotos) ? latest.featuredPhotos : undefined);
+
             const payloadObj = {
                 updatedAt: new Date().toISOString(),
                 categories: GALLERY_CATEGORIES,
-                photos: photos.map((p) => ({
-                    id: p.id,
-                    src: p.src,
-                    category: normalizeCategory(p.category, p.tag, p.caption),
-                    stage: normalizeStage(p.stage, p.tag),
-                    caption: (p.caption || "").trim(),
-                    featured: Boolean(p.featured),
-                    createdAt: p.createdAt || new Date().toISOString()
-                }))
+                photos: nextPhotos.map(serializePhotoRecord)
             };
+            if (Array.isArray(nextFeatured)) {
+                payloadObj.featuredPhotos = nextFeatured.slice(0, HOMEPAGE_HIGHLIGHT_LIMIT).map(serializePhotoRecord);
+            }
+
             const body = {
                 message,
                 content: utf8ToBase64(JSON.stringify(payloadObj, null, 2) + "\n"),
                 branch: cfg.branch
             };
-            if (sha) body.sha = sha;
+            if (latest.sha) body.sha = latest.sha;
             await ghApiFetch("gallery.json", {
                 method: "PUT",
                 body: JSON.stringify(body)
@@ -1782,16 +2313,22 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
         async function loadStaticGalleryManifest() {
             try {
                 const res = await fetch(`gallery.json?t=${Date.now()}`, { cache: "no-store" });
-                if (!res.ok) return [];
+                if (!res.ok) return { photos: [], featuredPhotos: null };
                 const data = await res.json();
-                return Array.isArray(data) ? data : Array.isArray(data.photos) ? data.photos : [];
+                if (Array.isArray(data)) {
+                    return { photos: data, featuredPhotos: null };
+                }
+                return {
+                    photos: Array.isArray(data.photos) ? data.photos : [],
+                    featuredPhotos: Array.isArray(data.featuredPhotos) ? data.featuredPhotos : null
+                };
             } catch {
-                return [];
+                return { photos: [], featuredPhotos: null };
             }
         }
 
         async function fetchSiteData() {
-            const [manifestList] = await Promise.all([
+            const [manifestData] = await Promise.all([
                 loadStaticGalleryManifest(),
                 (async () => {
                     try {
@@ -1805,7 +2342,8 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                     }
                 })()
             ]);
-            window.manifestPhotos = Array.isArray(manifestList) ? manifestList : [];
+            window.manifestPhotos = Array.isArray(manifestData?.photos) ? manifestData.photos : [];
+            window.manifestFeaturedPhotos = Array.isArray(manifestData?.featuredPhotos) ? manifestData.featuredPhotos : null;
             updateGithubConfigUI();
             renderSite();
         }
@@ -1866,7 +2404,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                 document.getElementById('header-logo-fallback').hidden = false;
             }
 
-            // Populate form inputs
+            // Populate Website Editor form inputs
             document.getElementById('edit-biz-name').value = window.siteData.bizName;
             document.getElementById('edit-phone').value = window.siteData.phone;
             document.getElementById('edit-hero-1').value = window.siteData.heroWhite;
@@ -1879,22 +2417,19 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             document.getElementById('edit-banner-active').checked = !!window.siteData.bannerActive;
             document.getElementById('edit-banner-text').value = window.siteData.bannerText || "";
 
-            // Render Homepage Featured Highlights (strictly capped at 6 uncluttered photos)
+            // 1) Render Homepage Featured Highlight Photos (Manager 1 — up to 6 photos underneath the permanent Cedar Deck slider)
             const grid = document.getElementById('photo-grid');
-            const allPhotos = getMergedGalleryPhotos();
+            const allGalleryPhotos = getMergedGalleryPhotos();
+            const homepageHighlights = getHomepageFeaturedPhotos();
 
             const fullGalleryBtn = document.querySelector('[data-view-full-gallery="true"]');
             if (fullGalleryBtn) {
-                fullGalleryBtn.textContent = allPhotos.length > 0
-                    ? `View Full Project Gallery (${allPhotos.length}) →`
+                fullGalleryBtn.textContent = allGalleryPhotos.length > 0
+                    ? `View Full Project Gallery (${allGalleryPhotos.length}) →`
                     : "View Full Project Gallery →";
             }
 
-            if (allPhotos.length > 0) {
-                const featuredOnly = allPhotos.filter((p) => p.featured);
-                const nonFeatured = allPhotos.filter((p) => !p.featured);
-                const homepageHighlights = [...featuredOnly, ...nonFeatured].slice(0, HOMEPAGE_HIGHLIGHT_LIMIT);
-
+            if (homepageHighlights.length > 0) {
                 grid.innerHTML = "";
                 homepageHighlights.forEach((p) => {
                     const cleanCap = String(p.caption || '').trim();
@@ -1937,12 +2472,95 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                     grid.appendChild(fig);
                 });
             } else {
-                grid.innerHTML = '<div style="grid-column: 1 / -1; text-align: center; padding: 30px; color: #777; border: 1px dashed #444;">Project photos coming soon.</div>';
+                grid.innerHTML = '<div style="grid-column: 1 / -1; text-align: center; padding: 30px; color: #777; border: 1px dashed #444;">Add featured highlight photos in Krueger Command Portal → Homepage Featured.</div>';
             }
 
-            // Render Admin Manage Photo Gallery Grid (with Before / In Progress / After toggle pills + Featured toggle)
+            // 2) Render Admin Manager 1 — "Homepage Featured Photos" (index.html only)
+            const featuredCountEl = document.getElementById('admin-featured-count');
+            if (featuredCountEl) featuredCountEl.textContent = `${homepageHighlights.length} / ${HOMEPAGE_HIGHLIGHT_LIMIT}`;
+
+            const featuredSlotsEl = document.getElementById('admin-featured-slots-remaining');
+            const slotsLeft = Math.max(0, HOMEPAGE_HIGHLIGHT_LIMIT - homepageHighlights.length);
+            if (featuredSlotsEl) {
+                featuredSlotsEl.textContent = slotsLeft > 0
+                    ? `${slotsLeft} slot${slotsLeft === 1 ? '' : 's'} available`
+                    : "6 / 6 slots full — remove one to add another";
+            }
+
+            const saveFeaturedOrderBtn = document.getElementById('btn-save-featured-order');
+            if (saveFeaturedOrderBtn) {
+                saveFeaturedOrderBtn.style.display = window.featuredOrderDirty ? "inline-flex" : "none";
+            }
+
+            const adminFeaturedGrid = document.getElementById('admin-featured-manager-grid');
+            if (adminFeaturedGrid) {
+                adminFeaturedGrid.innerHTML = "";
+                if (homepageHighlights.length === 0) {
+                    adminFeaturedGrid.innerHTML = '<p style="color:#8893a2; font-size:0.86rem; grid-column: 1/-1; margin: 8px 0;">No standalone featured photos selected yet. Upload new photos above or pick from your Full Project Gallery.</p>';
+                } else {
+                    homepageHighlights.forEach((p, idx) => {
+                        const canMoveLeft = idx > 0;
+                        const canMoveRight = idx < homepageHighlights.length - 1;
+                        const card = document.createElement('div');
+                        card.className = 'admin-photo-card is-featured';
+                        card.dataset.adminFeaturedCard = String(idx);
+
+                        const catOptionsHtml = GALLERY_CATEGORIES.map((c) =>
+                            `<option value="${escapeHtml(c)}"${c === p.category ? ' selected' : ''}>${escapeHtml(c)}</option>`
+                        ).join('');
+
+                        card.innerHTML = `
+                            <img src="${escapeHtml(p.displaySrc)}" alt="${escapeHtml(p.caption || p.category)}" class="admin-photo-thumb" loading="lazy">
+                            <div style="display:flex; align-items:center; justify-content:space-between; gap:4px;">
+                                <select aria-label="Featured photo category" onchange="window.updateFeaturedPhotoCategory(${idx}, this.value)" style="flex:1; min-width:0; background:#181e26; color:var(--primary); border:1px solid #303946; border-radius:4px; padding:2px 4px; font-size:0.66rem; font-weight:800; text-transform:uppercase;">
+                                    ${catOptionsHtml}
+                                </select>
+                                <span style="font-size:0.62rem; color:var(--primary); font-weight:900; flex-shrink:0;">#${idx + 1}</span>
+                            </div>
+                            <input type="text" class="admin-caption-input" value="${escapeHtml(p.caption || '')}" placeholder="Homepage caption (optional)..." aria-label="Featured photo caption" onchange="window.updateFeaturedPhotoCaption(${idx}, this.value)">
+                            <div class="admin-photo-actions">
+                                <button type="button" class="admin-mini-btn" onclick="window.moveFeaturedPhoto(${idx}, -1)" ${canMoveLeft ? '' : 'disabled style="opacity:0.35;cursor:not-allowed;"'} title="Move Left">◀</button>
+                                <button type="button" class="admin-mini-btn" onclick="window.moveFeaturedPhoto(${idx}, 1)" ${canMoveRight ? '' : 'disabled style="opacity:0.35;cursor:not-allowed;"'} title="Move Right">▶</button>
+                                <button type="button" class="admin-mini-btn danger" onclick="window.removeFeaturedPhoto(${idx})">✕ Remove</button>
+                            </div>
+                        `;
+                        adminFeaturedGrid.appendChild(card);
+                    });
+                }
+            }
+
+            // Render Picker Grid inside Manager 1 (Pick from Uploaded Full Gallery Photos)
+            const pickerGrid = document.getElementById('admin-featured-picker-grid');
+            if (pickerGrid) {
+                pickerGrid.innerHTML = "";
+                const activeFeaturedSrcs = new Set(homepageHighlights.map((p) => p.src));
+                if (allGalleryPhotos.length === 0) {
+                    pickerGrid.innerHTML = '<p style="color:#8893a2; font-size:0.8rem; grid-column: 1/-1; margin: 4px 0;">Upload photos in Full Project Gallery first to pick them here.</p>';
+                } else {
+                    allGalleryPhotos.forEach((p, gIdx) => {
+                        const alreadyFeatured = activeFeaturedSrcs.has(p.src);
+                        const atLimit = homepageHighlights.length >= HOMEPAGE_HIGHLIGHT_LIMIT;
+                        const item = document.createElement('div');
+                        item.className = `featured-picker-item${alreadyFeatured ? ' is-selected' : ''}`;
+                        item.innerHTML = `
+                            <img src="${escapeHtml(p.displaySrc)}" alt="${escapeHtml(p.caption || p.category)}" loading="lazy">
+                            <div class="featured-picker-meta">${escapeHtml(p.category)}${p.caption ? ` • ${escapeHtml(p.caption)}` : ''}</div>
+                            <button type="button" class="admin-mini-btn${alreadyFeatured ? ' gold' : ''}" data-pick-gallery-idx="${gIdx}" ${alreadyFeatured || atLimit ? 'disabled style="opacity:0.55;cursor:not-allowed;"' : ''}>
+                                ${alreadyFeatured ? '✓ On Homepage' : (atLimit ? '6/6 Full' : '+ Add to Homepage')}
+                            </button>
+                        `;
+                        const btn = item.querySelector('button');
+                        if (btn && !alreadyFeatured && !atLimit) {
+                            btn.addEventListener('click', () => window.addGalleryPhotoToFeatured(gIdx));
+                        }
+                        pickerGrid.appendChild(item);
+                    });
+                }
+            }
+
+            // 3) Render Admin Manager 2 — "Full Project Gallery" (gallery.html only)
             const adminCountEl = document.getElementById('admin-photo-count');
-            if (adminCountEl) adminCountEl.textContent = String(allPhotos.length);
+            if (adminCountEl) adminCountEl.textContent = String(allGalleryPhotos.length);
 
             const toggleBtn = document.getElementById('btn-toggle-reorder-mode');
             if (toggleBtn) {
@@ -1958,15 +2576,15 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             const adminGrid = document.getElementById('admin-gallery-manager-grid');
             if (adminGrid) {
                 adminGrid.innerHTML = "";
-                if (allPhotos.length === 0) {
-                    adminGrid.innerHTML = '<p style="color:#8893a2; font-size:0.86rem; grid-column: 1/-1; margin: 8px 0;">No photos published yet. Tap above to upload photos from your phone.</p>';
+                if (allGalleryPhotos.length === 0) {
+                    adminGrid.innerHTML = '<p style="color:#8893a2; font-size:0.86rem; grid-column: 1/-1; margin: 8px 0;">No gallery photos published yet. Tap above to upload photos from your phone.</p>';
                 } else {
-                    allPhotos.forEach((p) => {
+                    allGalleryPhotos.forEach((p) => {
                         const sourceArr = p.source === "github" ? window.manifestPhotos : window.siteData.photos;
                         const canMoveLeft = p.sourceIdx > 0;
                         const canMoveRight = p.sourceIdx < sourceArr.length - 1;
                         const card = document.createElement('div');
-                        card.className = `admin-photo-card${p.featured ? ' is-featured' : ''}${window.galleryReorderMode ? ' reorder-active' : ''}`;
+                        card.className = `admin-photo-card${window.galleryReorderMode ? ' reorder-active' : ''}`;
                         card.dataset.adminPhotoCard = p.id;
 
                         const stagePillsHtml = `
@@ -1986,7 +2604,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                                 <button type="button" class="admin-mini-btn danger" onclick="window.deleteGalleryPhoto('${p.source}', ${p.sourceIdx})">Delete</button>
                               `
                             : `
-                                <button type="button" class="admin-mini-btn${p.featured ? ' gold' : ''}" onclick="window.toggleGalleryFeatured('${p.source}', ${p.sourceIdx})">${p.featured ? '★ Featured' : '☆ Feature'}</button>
+                                <button type="button" class="admin-mini-btn danger" onclick="window.deleteGalleryPhoto('${p.source}', ${p.sourceIdx})">🗑 Delete</button>
                               `;
 
                         const catOptionsHtml = GALLERY_CATEGORIES.map((c) =>
@@ -2001,7 +2619,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                                 </select>
                                 <span style="font-size:0.58rem; color:#94a3b8; font-weight:700; flex-shrink:0;">${p.source === 'github' ? 'REPO' : 'CLOUD'}</span>
                             </div>
-                            <input type="text" class="admin-caption-input" value="${escapeHtml(p.caption || '')}" placeholder="Caption / Project Name..." aria-label="Caption or Project Name" onchange="window.updateGalleryPhotoCaption('${p.source}', ${p.sourceIdx}, this.value)">
+                            <input type="text" class="admin-caption-input" value="${escapeHtml(p.caption || '')}" placeholder="Caption (optional)..." aria-label="Gallery photo caption" onchange="window.updateGalleryPhotoCaption('${p.source}', ${p.sourceIdx}, this.value)">
                             ${stagePillsHtml}
                             <div class="admin-photo-actions">${actionHtml}</div>
                         `;
@@ -2128,6 +2746,293 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             return Math.max(1, Math.round(bytes / 1024)) + " KB";
         }
 
+        function slugifyName(name) {
+            return String(name || 'photo')
+                .replace(/\.[^.]+$/, '')
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, '-')
+                .replace(/^-+|-+$/g, '')
+                .slice(0, 36) || 'project';
+        }
+
+        /* =========================================================
+           MANAGER 1 — HOMEPAGE FEATURED PHOTOS (index.html ONLY)
+           ========================================================= */
+        function renderPendingFeaturedBatch() {
+            const wrap = document.getElementById('pending-featured-preview-wrap');
+            const grid = document.getElementById('pending-featured-batch-grid');
+            const summary = document.getElementById('pending-featured-batch-summary');
+            const labelText = document.getElementById('featured-upload-label-text');
+            if (!wrap || !grid) return;
+
+            if (window.pendingFeaturedBatch.length === 0) {
+                wrap.style.display = 'none';
+                grid.innerHTML = '';
+                if (labelText) labelText.textContent = "Tap to Upload New Homepage Featured Photo(s)";
+                return;
+            }
+
+            wrap.style.display = 'block';
+            const totalKb = window.pendingFeaturedBatch.reduce((acc, item) => acc + item.compBytes, 0);
+            if (summary) {
+                summary.textContent = `${window.pendingFeaturedBatch.length} Featured Photo${window.pendingFeaturedBatch.length === 1 ? '' : 's'} Ready (${formatKb(totalKb)})`;
+            }
+            if (labelText) {
+                labelText.textContent = "Tap to Add More Featured Photos";
+            }
+
+            grid.innerHTML = '';
+            window.pendingFeaturedBatch.forEach((item, idx) => {
+                const div = document.createElement('div');
+                div.className = 'pending-batch-item';
+                div.innerHTML = `
+                    <button type="button" class="pending-batch-remove" onclick="window.removePendingFeaturedPhoto(${idx})" aria-label="Remove">&times;</button>
+                    <img src="${item.dataUrl}" alt="${escapeHtml(item.name)}">
+                    <div style="font-size:0.65rem; color:#e2e8f0; font-weight:700;">${item.width}×${item.height}</div>
+                    <div style="font-size:0.62rem; color:#4ade80;">${formatKb(item.origBytes)} → ${formatKb(item.compBytes)}</div>
+                `;
+                grid.appendChild(div);
+            });
+        }
+
+        window.handleFeaturedBatchSelect = async function(input) {
+            const files = Array.from(input.files || []);
+            if (!files.length) return;
+            const currentCount = getHomepageFeaturedPhotos().length + window.pendingFeaturedBatch.length;
+            const remaining = Math.max(0, HOMEPAGE_HIGHLIGHT_LIMIT - currentCount);
+            if (remaining <= 0) {
+                alert(`Homepage Featured is capped at ${HOMEPAGE_HIGHLIGHT_LIMIT} photos. Remove an existing featured photo first.`);
+                input.value = "";
+                return;
+            }
+            const toProcess = files.slice(0, remaining);
+            if (files.length > remaining) {
+                alert(`Only ${remaining} Homepage Featured slot${remaining === 1 ? '' : 's'} left. Keeping the first ${remaining} photo${remaining === 1 ? '' : 's'}.`);
+            }
+            const statusEl = document.getElementById('featured-upload-status');
+            if (statusEl) {
+                statusEl.style.display = 'block';
+                statusEl.textContent = `Resizing & compressing ${toProcess.length} photo${toProcess.length === 1 ? '' : 's'}...`;
+            }
+            try {
+                for (const file of toProcess) {
+                    const compressed = await window.resizeAndCompressPhoto(file, 1600, 0.82);
+                    window.pendingFeaturedBatch.push(compressed);
+                }
+            } catch (e) {
+                alert(e.message || "Error processing image.");
+            }
+            input.value = "";
+            if (statusEl) statusEl.style.display = 'none';
+            renderPendingFeaturedBatch();
+        };
+
+        window.removePendingFeaturedPhoto = function(idx) {
+            window.pendingFeaturedBatch.splice(idx, 1);
+            renderPendingFeaturedBatch();
+        };
+
+        window.clearPendingFeaturedBatch = function() {
+            window.pendingFeaturedBatch = [];
+            renderPendingFeaturedBatch();
+        };
+
+        window.confirmAndSaveFeaturedBatch = async function() {
+            if (!window.pendingFeaturedBatch.length) return alert("Select at least one photo first.");
+
+            const currentList = materializeFeaturedListForEdit();
+            const remaining = Math.max(0, HOMEPAGE_HIGHLIGHT_LIMIT - currentList.length);
+            if (remaining <= 0) {
+                return alert(`Homepage Featured already has ${HOMEPAGE_HIGHLIGHT_LIMIT} photos. Remove one first.`);
+            }
+
+            const category = document.getElementById('featured-upload-category')?.value || "Interior";
+            const caption = (document.getElementById('featured-upload-caption')?.value || "").trim();
+            const btn = document.getElementById('btn-publish-featured-batch');
+            const statusEl = document.getElementById('featured-upload-status');
+            const cfg = getGithubConfig();
+            const batch = window.pendingFeaturedBatch.slice(0, remaining);
+
+            if (btn) btn.disabled = true;
+            if (statusEl) statusEl.style.display = 'block';
+
+            try {
+                if (cfg.token) {
+                    if (statusEl) statusEl.textContent = "Reading latest gallery.json from GitHub...";
+                    const manifest = await fetchGithubManifestFile();
+                    const newEntries = [];
+
+                    for (let i = 0; i < batch.length; i++) {
+                        const item = batch[i];
+                        if (statusEl) {
+                            statusEl.textContent = `Uploading featured photo ${i + 1} of ${batch.length}...`;
+                        }
+                        const ts = Date.now() + i;
+                        const slug = slugifyName(caption || item.name);
+                        const repoPath = `images/gallery/featured-${ts}-${slug}.jpg`;
+
+                        await ghApiFetch(repoPath, {
+                            method: "PUT",
+                            body: JSON.stringify({
+                                message: `Add homepage featured photo (${category}): ${repoPath}`,
+                                content: item.base64,
+                                branch: cfg.branch
+                            })
+                        });
+
+                        window.localPhotoPreviewMap[repoPath] = item.dataUrl;
+                        newEntries.push({
+                            id: `feat-${ts}`,
+                            src: repoPath,
+                            category,
+                            stage: "",
+                            caption,
+                            createdAt: new Date().toISOString()
+                        });
+                    }
+
+                    if (statusEl) statusEl.textContent = "Saving Homepage Featured photos to gallery.json...";
+                    const updatedFeatured = [...newEntries, ...currentList].slice(0, HOMEPAGE_HIGHLIGHT_LIMIT);
+                    await commitGithubManifest(
+                        { featuredPhotos: updatedFeatured },
+                        `Update Homepage Featured photos (+${newEntries.length})`,
+                        manifest
+                    );
+
+                    window.manifestFeaturedPhotos = updatedFeatured;
+                    window.pendingFeaturedBatch = [];
+                    if (document.getElementById('featured-upload-caption')) {
+                        document.getElementById('featured-upload-caption').value = "";
+                    }
+                    renderPendingFeaturedBatch();
+                    renderSite();
+                    alert(`Added ${newEntries.length} photo${newEntries.length === 1 ? '' : 's'} to Homepage Featured Photos (index.html only)!`);
+                } else {
+                    if (statusEl) statusEl.textContent = "Saving featured photos to Cloud Firestore...";
+                    const newCloudEntries = batch.map((item, i) => ({
+                        id: `feat-cloud-${Date.now() + i}`,
+                        src: item.dataUrl,
+                        url: item.dataUrl,
+                        category,
+                        stage: "",
+                        caption,
+                        createdAt: new Date().toISOString()
+                    }));
+                    const updatedFeatured = [...newCloudEntries, ...currentList].slice(0, HOMEPAGE_HIGHLIGHT_LIMIT);
+                    await persistHomepageFeaturedList(updatedFeatured, "Add Homepage Featured photos");
+                    window.pendingFeaturedBatch = [];
+                    if (document.getElementById('featured-upload-caption')) {
+                        document.getElementById('featured-upload-caption').value = "";
+                    }
+                    renderPendingFeaturedBatch();
+                    alert(`Added ${newCloudEntries.length} photo${newCloudEntries.length === 1 ? '' : 's'} to Homepage Featured Photos!`);
+                }
+            } catch (e) {
+                alert("Featured upload error: " + (e.message || e));
+            } finally {
+                if (btn) btn.disabled = false;
+                if (statusEl) statusEl.style.display = 'none';
+            }
+        };
+
+        window.addGalleryPhotoToFeatured = async function(galleryIdx) {
+            const galleryList = getMergedGalleryPhotos();
+            const picked = galleryList[galleryIdx];
+            if (!picked) return;
+            const currentList = materializeFeaturedListForEdit();
+            if (currentList.length >= HOMEPAGE_HIGHLIGHT_LIMIT) {
+                return alert(`Homepage Featured is limited to ${HOMEPAGE_HIGHLIGHT_LIMIT} photos. Remove one first.`);
+            }
+            if (currentList.some((item) => item.src === picked.src)) {
+                return alert("That photo is already in Homepage Featured Photos.");
+            }
+            const nextList = [
+                ...currentList,
+                {
+                    id: `feat-pick-${Date.now()}`,
+                    src: picked.src,
+                    category: picked.category,
+                    stage: picked.stage || "",
+                    caption: picked.caption || "",
+                    createdAt: new Date().toISOString()
+                }
+            ];
+            try {
+                await persistHomepageFeaturedList(nextList, "Add gallery photo to Homepage Featured");
+            } catch (e) {
+                alert("Could not add featured photo: " + (e.message || e));
+            }
+        };
+
+        window.updateFeaturedPhotoCaption = async function(idx, newCaption) {
+            const list = materializeFeaturedListForEdit();
+            if (!list[idx]) return;
+            list[idx].caption = String(newCaption || "").trim();
+            try {
+                await persistHomepageFeaturedList(list, "Update Homepage Featured photo caption");
+            } catch (e) {
+                alert("Caption update error: " + (e.message || e));
+            }
+        };
+
+        window.updateFeaturedPhotoCategory = async function(idx, newCategory) {
+            if (!GALLERY_CATEGORIES.includes(newCategory)) return;
+            const list = materializeFeaturedListForEdit();
+            if (!list[idx]) return;
+            list[idx].category = newCategory;
+            try {
+                await persistHomepageFeaturedList(list, `Update Homepage Featured category to ${newCategory}`);
+            } catch (e) {
+                alert("Category update error: " + (e.message || e));
+            }
+        };
+
+        window.moveFeaturedPhoto = function(idx, delta) {
+            const list = materializeFeaturedListForEdit();
+            const targetIdx = idx + delta;
+            if (targetIdx < 0 || targetIdx >= list.length) return;
+            const tmp = list[idx];
+            list[idx] = list[targetIdx];
+            list[targetIdx] = tmp;
+            if (getGithubConfig().token) {
+                window.manifestFeaturedPhotos = list;
+            } else {
+                window.siteData.featuredPhotos = list;
+                window.manifestFeaturedPhotos = null;
+            }
+            window.featuredOrderDirty = true;
+            renderSite();
+        };
+
+        window.saveFeaturedOrderChanges = async function() {
+            const btn = document.getElementById('btn-save-featured-order');
+            if (btn) btn.disabled = true;
+            try {
+                const list = materializeFeaturedListForEdit();
+                await persistHomepageFeaturedList(list, "Reorder Homepage Featured photos");
+                alert("Homepage Featured photo order saved!");
+            } catch (e) {
+                alert("Could not save order: " + (e.message || e));
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+        };
+
+        window.removeFeaturedPhoto = async function(idx) {
+            if (!confirm("Remove this photo from Homepage Featured Highlights?\n\n(This only removes it from index.html and does NOT delete it from gallery.html.)")) return;
+            const list = materializeFeaturedListForEdit();
+            if (!list[idx]) return;
+            list.splice(idx, 1);
+            try {
+                await persistHomepageFeaturedList(list, "Remove photo from Homepage Featured");
+            } catch (e) {
+                alert("Remove error: " + (e.message || e));
+            }
+        };
+
+        /* =========================================================
+           MANAGER 2 — FULL PROJECT GALLERY (gallery.html ONLY)
+           ========================================================= */
         function renderPendingGalleryBatch() {
             const wrap = document.getElementById('pending-photo-preview-wrap');
             const grid = document.getElementById('pending-batch-grid');
@@ -2138,7 +3043,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             if (window.pendingGalleryBatch.length === 0) {
                 wrap.style.display = 'none';
                 grid.innerHTML = '';
-                if (labelText) labelText.textContent = "Tap to Select Photos from Phone (Multi-Select)";
+                if (labelText) labelText.textContent = "Tap to Select Gallery Photos from Phone (Multi-Select)";
                 return;
             }
 
@@ -2196,22 +3101,12 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             renderPendingGalleryBatch();
         };
 
-        function slugifyName(name) {
-            return String(name || 'photo')
-                .replace(/\.[^.]+$/, '')
-                .toLowerCase()
-                .replace(/[^a-z0-9]+/g, '-')
-                .replace(/^-+|-+$/g, '')
-                .slice(0, 36) || 'project';
-        }
-
         window.confirmAndSaveGalleryBatch = async function() {
             if (!window.pendingGalleryBatch.length) return alert("Select at least one photo first.");
 
             const category = document.getElementById('gallery-upload-category')?.value || "Interior";
             const stage = normalizeStage(document.getElementById('gallery-upload-stage')?.value || "", "");
             const caption = (document.getElementById('gallery-upload-caption')?.value || "").trim();
-            const featured = Boolean(document.getElementById('gallery-upload-featured')?.checked);
             const btn = document.getElementById('btn-publish-gallery-batch');
             const statusEl = document.getElementById('gallery-upload-status');
             const cfg = getGithubConfig();
@@ -2221,7 +3116,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
 
             try {
                 if (cfg.token) {
-                    // Publish compressed JPEGs to /images/gallery/ and update gallery.json via GitHub API
+                    // Publish compressed JPEGs to /images/gallery/ and update gallery.json photos[] via GitHub API
                     if (statusEl) statusEl.textContent = "Reading latest gallery.json from GitHub...";
                     const manifest = await fetchGithubManifestFile();
                     const newEntries = [];
@@ -2251,7 +3146,6 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                             category,
                             stage,
                             caption,
-                            featured,
                             createdAt: new Date().toISOString()
                         });
                     }
@@ -2259,9 +3153,9 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                     if (statusEl) statusEl.textContent = "Updating gallery.json manifest...";
                     const updatedPhotos = [...newEntries, ...manifest.photos];
                     await commitGithubManifest(
-                        updatedPhotos,
+                        { photos: updatedPhotos },
                         `Update gallery.json (+${newEntries.length} ${category} photo${newEntries.length === 1 ? '' : 's'})`,
-                        manifest.sha
+                        manifest
                     );
 
                     window.manifestPhotos = updatedPhotos;
@@ -2274,7 +3168,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                     }
                     renderPendingGalleryBatch();
                     renderSite();
-                    alert(`Published ${newEntries.length} photo${newEntries.length === 1 ? '' : 's'} to /images/gallery/ and gallery.json! GitHub Pages will refresh live in ~30–60 seconds.`);
+                    alert(`Published ${newEntries.length} photo${newEntries.length === 1 ? '' : 's'} to Full Project Gallery (gallery.html)! GitHub Pages will refresh live in ~30–60 seconds.`);
                 } else {
                     // Cloud Firestore fallback when GitHub Repo Sync is not yet configured
                     if (statusEl) statusEl.textContent = "Saving photos to Cloud Firestore...";
@@ -2292,7 +3186,6 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                             stage,
                             caption,
                             tag: stage || category,
-                            featured,
                             createdAt: new Date().toISOString()
                         });
                     }
@@ -2313,7 +3206,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                         document.getElementById('gallery-upload-stage').value = "";
                     }
                     renderPendingGalleryBatch();
-                    alert(`Published ${newCloudEntries.length} photo${newCloudEntries.length === 1 ? '' : 's'} to Cloud Gallery!`);
+                    alert(`Published ${newCloudEntries.length} photo${newCloudEntries.length === 1 ? '' : 's'} to Full Project Gallery!`);
                 }
             } catch (e) {
                 alert("Upload error: " + (e.message || e));
@@ -2350,7 +3243,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                     if (!cfg.token) {
                         throw new Error("Connect GitHub Repo Sync above to save ordering for gallery.json photos.");
                     }
-                    await commitGithubManifest(window.manifestPhotos, "Reorder gallery photos in gallery.json");
+                    await commitGithubManifest({ photos: window.manifestPhotos }, "Reorder gallery photos in gallery.json");
                 }
                 if (window.galleryDirtySources.cloud) {
                     await window.saveSiteDataToCloud(true);
@@ -2358,7 +3251,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                 window.galleryOrderDirty = false;
                 window.galleryDirtySources = { github: false, cloud: false };
                 renderSite();
-                alert("Gallery photo order saved!");
+                alert("Full Project Gallery photo order saved!");
             } catch (e) {
                 alert("Could not save order: " + (e.message || e));
             } finally {
@@ -2378,7 +3271,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                 if (!target) return;
                 mutator(target);
                 renderSite();
-                await commitGithubManifest(window.manifestPhotos, commitMessage);
+                await commitGithubManifest({ photos: window.manifestPhotos }, commitMessage);
             } else {
                 const target = window.siteData.photos[sourceIdx];
                 if (!target) return;
@@ -2386,21 +3279,6 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                 await window.saveSiteDataToCloud(true);
             }
         }
-
-        window.toggleGalleryFeatured = async function(source, sourceIdx) {
-            try {
-                await persistGalleryPhotoMutation(
-                    source,
-                    sourceIdx,
-                    (target) => {
-                        target.featured = target.featured === undefined ? false : !Boolean(target.featured);
-                    },
-                    "Update featured status in gallery.json"
-                );
-            } catch (e) {
-                alert("Update error: " + (e.message || e));
-            }
-        };
 
         window.toggleGalleryStage = async function(source, sourceIdx, stageValue) {
             if (!JOB_STAGES.includes(stageValue)) return;
@@ -2461,7 +3339,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
         };
 
         window.deleteGalleryPhoto = async function(source, sourceIdx) {
-            if (!confirm("Delete this photo from the gallery?")) return;
+            if (!confirm("Delete this photo from the Full Project Gallery (gallery.html)?")) return;
             try {
                 if (source === "github") {
                     const cfg = getGithubConfig();
@@ -2470,8 +3348,10 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                         return;
                     }
                     const [removed] = window.manifestPhotos.splice(sourceIdx, 1);
-                    await commitGithubManifest(window.manifestPhotos, `Remove photo from gallery.json`);
-                    if (removed && removed.src && removed.src.startsWith("images/gallery/")) {
+                    await commitGithubManifest({ photos: window.manifestPhotos }, `Remove photo from gallery.json`);
+                    // Only delete the underlying image file if it is NOT still referenced in Homepage Featured Photos
+                    const stillInFeatured = removed && removed.src && getHomepageFeaturedPhotos().some((fp) => fp.src === removed.src);
+                    if (removed && removed.src && removed.src.startsWith("images/gallery/") && !stillInFeatured) {
                         try {
                             const meta = await ghApiFetch(`${removed.src}?ref=${encodeURIComponent(cfg.branch)}`, { method: "GET" });
                             if (meta && meta.sha) {
