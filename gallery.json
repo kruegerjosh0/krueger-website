@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T00:00:00.000Z",
+  "updatedAt": "2026-12-06T14:36:44.469Z",
   "categories": [
     "Interior",
     "Cabinets",
@@ -7,5 +7,62 @@
     "Wood & Handrails",
     "Drywall & Repairs"
   ],
-  "photos": []
+  "photos": [
+    {
+      "id": "gh-1796567789727",
+      "src": "images/gallery/1796567789727-81fe2fa2-22a0-4718-a854-ce263cf021b2.jpg",
+      "category": "Drywall & Repairs",
+      "caption": "",
+      "featured": true,
+      "createdAt": "2026-12-06T14:36:31.673Z"
+    },
+    {
+      "id": "gh-1796567791674",
+      "src": "images/gallery/1796567791674-81fe2fa2-22a0-4718-a854-ce263cf021b2.jpg",
+      "category": "Drywall & Repairs",
+      "caption": "",
+      "featured": true,
+      "createdAt": "2026-12-06T14:36:34.224Z"
+    },
+    {
+      "id": "gh-1796567794226",
+      "src": "images/gallery/1796567794226-81fe2fa2-22a0-4718-a854-ce263cf021b2.jpg",
+      "category": "Drywall & Repairs",
+      "caption": "",
+      "featured": true,
+      "createdAt": "2026-12-06T14:36:36.277Z"
+    },
+    {
+      "id": "gh-1796567796280",
+      "src": "images/gallery/1796567796280-81fe2fa2-22a0-4718-a854-ce263cf021b2.jpg",
+      "category": "Drywall & Repairs",
+      "caption": "",
+      "featured": true,
+      "createdAt": "2026-12-06T14:36:38.224Z"
+    },
+    {
+      "id": "gh-1796567798228",
+      "src": "images/gallery/1796567798228-81fe2fa2-22a0-4718-a854-ce263cf021b2.jpg",
+      "category": "Drywall & Repairs",
+      "caption": "",
+      "featured": true,
+      "createdAt": "2026-12-06T14:36:40.272Z"
+    },
+    {
+      "id": "gh-1796567800277",
+      "src": "images/gallery/1796567800277-81fe2fa2-22a0-4718-a854-ce263cf021b2.jpg",
+      "category": "Drywall & Repairs",
+      "caption": "",
+      "featured": true,
+      "createdAt": "2026-12-06T14:36:42.420Z"
+    },
+    {
+      "id": "gh-1796567802426",
+      "src": "images/gallery/1796567802426-81fe2fa2-22a0-4718-a854-ce263cf021b2.jpg",
+      "category": "Drywall & Repairs",
+      "caption": "",
+      "featured": true,
+      "createdAt": "2026-12-06T14:36:44.467Z"
+    }
+  ]
 }
