@@ -962,6 +962,152 @@ header {
     }
 }
 
+/* GIFT CERTIFICATES SECTION */
+.gift-certs-section {
+    background: linear-gradient(180deg, #13161c 0%, #101216 100%);
+    border-top: 1px solid #262c34;
+    border-bottom: 1px solid #262c34;
+    padding: 34px 20px 38px 20px;
+}
+.gift-certs-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    text-align: center;
+}
+.gift-certs-header {
+    margin: 0 0 22px 0;
+}
+.gift-certs-eyebrow {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--accent-blue);
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+}
+.gift-certs-header h3 {
+    font-size: 1.4rem;
+    text-transform: uppercase;
+    margin: 0;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    color: var(--text);
+}
+.gift-certs-header .underline {
+    width: 52px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--accent-blue));
+    margin: 8px auto 12px auto;
+    border-radius: 2px;
+}
+.gift-certs-sub {
+    margin: 0 auto;
+    max-width: 560px;
+    color: #c7d0dc;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+.gift-certs-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    max-width: 860px;
+    margin: 0 auto;
+}
+.gift-cert-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 82px;
+    padding: 18px 20px;
+    background: var(--card-bg);
+    border: 2px solid var(--primary);
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--text);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    box-sizing: border-box;
+}
+.gift-cert-btn:hover,
+.gift-cert-btn:focus-visible {
+    transform: translateY(-2px);
+    border-color: var(--accent-blue);
+    background: #1d242e;
+    box-shadow: 0 6px 22px rgba(56, 189, 248, 0.25);
+    outline: none;
+}
+.gift-cert-btn-amount {
+    font-size: 1.65rem;
+    font-weight: 900;
+    color: var(--primary);
+    line-height: 1.1;
+    letter-spacing: -0.3px;
+}
+.gift-cert-btn-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    padding: 10px 14px;
+    margin-top: 4px;
+    border-radius: 6px;
+    background: var(--primary);
+    color: #000000;
+    font-size: 0.85rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.35px;
+    transition: background-color 0.18s ease;
+    box-sizing: border-box;
+}
+.gift-cert-btn:hover .gift-cert-btn-cta,
+.gift-cert-btn:focus-visible .gift-cert-btn-cta {
+    background: var(--accent-blue);
+    color: #000000;
+}
+.gift-cert-btn--featured {
+    border-color: var(--accent-blue);
+    background: linear-gradient(180deg, #1b222c 0%, #17191f 100%);
+    box-shadow: 0 6px 22px rgba(56, 189, 248, 0.16);
+}
+.gift-cert-btn--featured:hover,
+.gift-cert-btn--featured:focus-visible {
+    border-color: var(--primary);
+}
+.gift-certs-note {
+    margin: 20px auto 0 auto;
+    max-width: 780px;
+    padding: 14px 16px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-color);
+    border-left: 3px solid var(--accent-blue);
+    border-radius: 8px;
+    color: #cbd5e1;
+    font-size: 0.83rem;
+    line-height: 1.55;
+    text-align: left;
+}
+@media (min-width: 720px) {
+    .gift-certs-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+    }
+    .gift-certs-note {
+        text-align: center;
+        border-left: 1px solid var(--border-color);
+        border-top: 2px solid var(--accent-blue);
+    }
+}
+
 /* ESTIMATE FORM */
 .estimate-section { background-color: #151515; padding: 1px 0 44px 0; border-top: 1px solid #333; }
 .form-group { margin-bottom: 20px; position: relative; }
@@ -1848,6 +1994,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                 <a href="#services">Services</a>
                 <a href="gallery.html">Gallery</a>
                 <a href="#service-area">Service Area</a>
+                <a href="#gift-certificates">Gift Certificates</a>
                 <a href="#estimate">Free Estimate</a>
             </nav>
         </div>
@@ -2094,6 +2241,57 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             <div class="reviews-cta-row">
                 <a href="https://g.page/r/CWTldyeVglKDEBM/review" target="_blank" rel="noopener" class="reviews-google-btn">⭐ Leave a Review on Google</a>
             </div>
+        </div>
+    </section>
+
+    <!-- GIFT CERTIFICATES SECTION -->
+    <section id="gift-certificates" class="gift-certs-section" aria-label="Gift Certificates">
+        <div class="gift-certs-inner">
+            <div class="gift-certs-header">
+                <span class="gift-certs-eyebrow">Official Krueger Painting Gift</span>
+                <h3>Gift Certificates</h3>
+                <div class="underline"></div>
+                <p class="gift-certs-sub">Give the gift of a freshly painted home. Choose an amount below for fast, secure online checkout.</p>
+            </div>
+
+            <div class="gift-certs-grid">
+                <a
+                    href="https://buy.stripe.com/eVqfZi1yVade4Jnh2W0Fi01"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="gift-cert-btn"
+                    data-gift-cert-link="250"
+                >
+                    <span class="gift-cert-btn-amount">$250</span>
+                    <span class="gift-cert-btn-cta">Buy $250 Gift Certificate</span>
+                </a>
+
+                <a
+                    href="https://buy.stripe.com/3cI4gAgtPfxy0t7dQK0Fi02"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="gift-cert-btn gift-cert-btn--featured"
+                    data-gift-cert-link="500"
+                >
+                    <span class="gift-cert-btn-amount">$500</span>
+                    <span class="gift-cert-btn-cta">Buy $500 Gift Certificate</span>
+                </a>
+
+                <a
+                    href="https://buy.stripe.com/bJe28s7Xjclmgs5fYS0Fi03"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="gift-cert-btn"
+                    data-gift-cert-link="1000"
+                >
+                    <span class="gift-cert-btn-amount">$1,000</span>
+                    <span class="gift-cert-btn-cta">Buy $1,000 Gift Certificate</span>
+                </a>
+            </div>
+
+            <p class="gift-certs-note" id="gift-certs-terms-note">
+                Valid toward labor only (excludes paint and materials). Fully transferable as a gift. Valid for 5 years from purchase; non-refundable. Official numbered certificate sent via email or text after payment.
+            </p>
         </div>
     </section>
 
