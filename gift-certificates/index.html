@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gift Certificates | Krueger Painting</title>
+    <meta name="description" content="Purchase official Krueger Painting Gift Certificates ($250, $500, or $1,000) online. Valid toward painting labor across Washington County &amp; Southeast Wisconsin for 5 years.">
+    <meta property="og:title" content="Gift Certificates | Krueger Painting">
+    <meta property="og:description" content="Give the gift of a freshly painted home. Official $250, $500, and $1,000 Krueger Painting gift certificates with fast online Stripe checkout.">
+    <style>
+        :root {
+            --primary: #ffcc00;
+            --primary-hover: #ffe066;
+            --primary-soft: rgba(255, 204, 0, 0.12);
+            --bg: #0e0e0e;
+            --charcoal: #161616;
+            --card-bg: #1a1a1a;
+            --border-color: #2e2e2e;
+            --header-bg: #141414;
+            --footer-bg: #141414;
+            --text: #ffffff;
+            --text-muted: #d4d4d8;
+            --text-subtle: #a1a1aa;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* TWO-TIER STICKY HEADER (Pure Black / Charcoal / Gold / White) */
+        header {
+            background: var(--header-bg);
+            border-bottom: 1px solid #262626;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .header-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            gap: 12px;
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+
+        .logo-row {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-row a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-circle {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 2px solid var(--primary);
+            background: #1c1c1c;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 0 8px rgba(255, 204, 0, 0.24);
+        }
+
+        .logo-circle img.logo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            display: block;
+        }
+
+        .logo-circle img[hidden],
+        .logo-fallback[hidden] {
+            display: none;
+        }
+
+        .logo-fallback {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 30% 30%, #2a2a2a, #141414);
+        }
+
+        .logo-monogram {
+            font-size: 0.9rem;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .brand-title {
+            font-size: 1rem;
+            font-weight: 900;
+            color: var(--primary);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            line-height: 1.1;
+        }
+
+        .brand-sub {
+            font-size: 0.7rem;
+            color: var(--text-subtle);
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            display: block;
+        }
+
+        .header-center-banner {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            padding: 0 8px;
+        }
+
+        #header-announcement-banner {
+            display: none;
+            background: var(--primary);
+            color: #000000;
+            padding: 5px 12px;
+            font-weight: 900;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            border-radius: 4px;
+            letter-spacing: 0.3px;
+            text-align: center;
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-header-action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 6px;
+            text-decoration: none;
+            background: #1f1f1f;
+            border: 1px solid #353535;
+            color: var(--primary);
+            font-size: 1.05rem;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+            transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .btn-header-action:hover {
+            transform: translateY(-1px);
+            border-color: var(--primary);
+            background: #272727;
+        }
+
+        .btn-header-action svg {
+            width: 19px;
+            height: 19px;
+            fill: var(--primary);
+        }
+
+        .header-nav-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 16px;
+            background: rgba(0, 0, 0, 0.35);
+            border-top: 1px solid #222222;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px 20px;
+            font-size: 0.92rem;
+            font-weight: 700;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            transition: color 0.15s ease;
+            padding: 2px 4px;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+
+        /* FULL-WIDTH GIFT CERTIFICATES HERO BANNER (Editable Background Image + Dark Overlay) */
+        .gc-hero {
+            position: relative;
+            width: 100%;
+            padding: 54px 20px 56px;
+            text-align: center;
+            border-bottom: 1px solid #2b2b2b;
+            background-color: #121212;
+            background-image: radial-gradient(circle at top center, rgba(255, 204, 0, 0.11), transparent 62%), linear-gradient(180deg, #171717 0%, #0e0e0e 100%);
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            overflow: hidden;
+        }
+
+        .gc-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(10, 10, 10, var(--gc-hero-overlay-alpha, 0.78)) 0%,
+                rgba(8, 8, 8, calc(var(--gc-hero-overlay-alpha, 0.78) + 0.08)) 100%
+            );
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .gc-hero-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .gc-eyebrow {
+            display: inline-block;
+            font-size: 0.74rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.25px;
+            color: var(--primary);
+            background: rgba(14, 14, 14, 0.72);
+            border: 1px solid rgba(255, 204, 0, 0.55);
+            padding: 5px 14px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+            backdrop-filter: blur(4px);
+        }
+
+        .gc-hero h1 {
+            margin: 0;
+            font-size: clamp(1.9rem, 4.5vw, 2.75rem);
+            font-weight: 900;
+            line-height: 1.15;
+            letter-spacing: -0.01em;
+            text-transform: uppercase;
+            color: #ffffff;
+            text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+        }
+
+        .gc-hero h1 span {
+            color: var(--primary);
+        }
+
+        .gc-underline {
+            width: 58px;
+            height: 3px;
+            background: var(--primary);
+            margin: 12px auto 14px;
+            border-radius: 2px;
+        }
+
+        .gc-sub {
+            margin: 0 auto 28px;
+            max-width: 580px;
+            color: #e4e4e7;
+            font-size: 0.98rem;
+            line-height: 1.55;
+            text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85);
+        }
+
+        /* STRIPE AMOUNT CARDS INSIDE HERO */
+        .gift-certs-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        .gift-cert-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-height: 86px;
+            padding: 20px 20px;
+            background: rgba(20, 20, 20, 0.9);
+            border: 1.5px solid #3a3a3a;
+            border-top: 3px solid var(--primary);
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--text);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(6px);
+            transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+        }
+
+        .gift-cert-btn:hover,
+        .gift-cert-btn:focus-visible {
+            transform: translateY(-2px);
+            border-color: var(--primary);
+            background: rgba(30, 30, 30, 0.96);
+            box-shadow: 0 10px 28px rgba(255, 204, 0, 0.24);
+            outline: none;
+        }
+
+        .gift-cert-btn-amount {
+            font-size: 1.75rem;
+            font-weight: 900;
+            color: var(--primary);
+            line-height: 1.1;
+            letter-spacing: -0.3px;
+        }
+
+        .gift-cert-btn-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            width: 100%;
+            padding: 11px 14px;
+            margin-top: 6px;
+            border-radius: 6px;
+            background: var(--primary);
+            color: #000000;
+            font-size: 0.86rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.35px;
+            transition: background-color 0.18s ease, color 0.18s ease;
+        }
+
+        .gift-cert-btn:hover .gift-cert-btn-cta,
+        .gift-cert-btn:focus-visible .gift-cert-btn-cta {
+            background: #ffffff;
+            color: #000000;
+        }
+
+        .gift-cert-btn--featured {
+            border: 2px solid var(--primary);
+            background: rgba(28, 25, 16, 0.94);
+            box-shadow: 0 8px 26px rgba(255, 204, 0, 0.18);
+        }
+
+        .gift-cert-btn--featured:hover,
+        .gift-cert-btn--featured:focus-visible {
+            border-color: var(--primary-hover);
+            background: rgba(36, 33, 22, 0.98);
+        }
+
+        .gift-certs-note {
+            margin: 22px auto 0;
+            max-width: 780px;
+            padding: 14px 18px;
+            background: rgba(14, 14, 14, 0.84);
+            border: 1px solid #333333;
+            border-left: 3px solid var(--primary);
+            border-radius: 8px;
+            color: #e4e4e7;
+            font-size: 0.85rem;
+            line-height: 1.55;
+            text-align: left;
+            backdrop-filter: blur(6px);
+        }
+
+        @media (min-width: 720px) {
+            .gc-hero {
+                padding: 68px 24px 66px;
+            }
+            .gift-certs-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 16px;
+            }
+            .gift-certs-note {
+                text-align: center;
+                border-left: 1px solid #333333;
+                border-top: 2px solid var(--primary);
+            }
+        }
+
+        /* HOW IT WORKS & BOTTOM ACTIONS */
+        main.gc-main {
+            flex: 1;
+            max-width: 960px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 20px 56px;
+        }
+
+        .steps-heading {
+            text-align: center;
+            margin: 0 0 22px;
+        }
+
+        .steps-heading h2 {
+            margin: 0;
+            font-size: 1.25rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #ffffff;
+        }
+
+        .steps-heading .gc-underline {
+            width: 44px;
+            margin: 8px auto 0;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+            margin-bottom: 32px;
+        }
+
+        @media (min-width: 720px) {
+            .steps-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        .step-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-top: 2px solid var(--primary);
+            border-radius: 10px;
+            padding: 18px 18px 20px;
+        }
+
+        .step-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #000000;
+            font-size: 0.82rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .step-card h3 {
+            margin: 0 0 6px;
+            font-size: 0.98rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: var(--primary);
+        }
+
+        .step-card p {
+            margin: 0;
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .gc-bottom-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .btn-gold {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: var(--primary);
+            color: #000000;
+            font-weight: 900;
+            font-size: 0.88rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            padding: 12px 22px;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: background-color 0.15s ease, transform 0.15s ease;
+        }
+
+        .btn-gold:hover {
+            background: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: transparent;
+            color: var(--primary);
+            border: 1.5px solid var(--primary);
+            font-weight: 900;
+            font-size: 0.88rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            padding: 11px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: #000000;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--footer-bg);
+            border-top: 1px solid #262626;
+            text-align: center;
+            padding: 28px 16px;
+            font-size: 0.85rem;
+            color: var(--text-subtle);
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .footer-review-btn {
+            display: inline-block;
+            background: var(--primary);
+            color: #000000;
+            padding: 9px 18px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 900;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            margin: 10px 0 12px;
+            transition: background-color 0.15s ease, transform 0.15s ease;
+        }
+
+        .footer-review-btn:hover {
+            background: #ffffff;
+            color: #000000;
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 768px) {
+            .header-top-row {
+                flex-wrap: wrap;
+                padding: 10px 14px;
+                row-gap: 8px;
+            }
+            .logo-row {
+                order: 1;
+            }
+            .header-actions {
+                order: 2;
+                margin-left: auto;
+            }
+            .header-center-banner {
+                order: 3;
+                flex: 0 0 100%;
+                width: 100%;
+                padding: 0;
+                display: none;
+            }
+            .header-center-banner.has-banner {
+                display: flex;
+            }
+            #header-announcement-banner {
+                font-size: 0.72rem;
+                padding: 6px 10px;
+                line-height: 1.3;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .logo-circle {
+                width: 38px;
+                height: 38px;
+            }
+            .brand-title {
+                font-size: 0.86rem;
+            }
+            .brand-sub {
+                display: none;
+            }
+            .btn-header-action {
+                width: 34px;
+                height: 34px;
+            }
+            .gc-hero {
+                padding: 36px 14px 40px;
+            }
+            .gc-sub {
+                font-size: 0.9rem;
+                margin-bottom: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- STICKY HEADER -->
+    <header>
+        <div class="header-top-row">
+            <div class="logo-row">
+                <a href="../index.html" aria-label="Krueger Painting Home">
+                    <div class="logo-circle">
+                        <img src="" alt="Krueger Painting logo" class="logo-img" id="header-logo-img" hidden>
+                        <div class="logo-fallback" id="header-logo-fallback">
+                            <span class="logo-monogram">KP</span>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="brand-title" id="header-brand-title">Krueger Painting</span>
+                        <span class="brand-sub">Washington County &amp; SE Wisconsin</span>
+                    </div>
+                </a>
+            </div>
+            <div class="header-center-banner">
+                <div id="header-announcement-banner"></div>
+            </div>
+            <div class="header-actions">
+                <a href="tel:262-443-1199" class="btn-header-action" id="header-phone-link" aria-label="Call Now">📞</a>
+                <a href="sms:262-443-1199?body=Hi!%20I%20have%20a%20question%20about%20a%20Krueger%20Painting%20Gift%20Certificate." class="btn-header-action" id="header-sms-link" aria-label="Text Us">💬</a>
+                <a href="https://www.facebook.com/share/1EySXfm7FM/" target="_blank" rel="noopener" class="btn-header-action" aria-label="Facebook">
+                    <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                </a>
+            </div>
+        </div>
+        <div class="header-nav-row">
+            <nav class="nav-links" aria-label="Primary Navigation">
+                <a href="../index.html">Home</a>
+                <a href="../index.html#services">Services</a>
+                <a href="../gallery.html">Gallery</a>
+                <a href="../index.html#service-area">Service Area</a>
+                <a href="./" class="active" aria-current="page">Gift Certificates</a>
+                <a href="../index.html#estimate">Free Estimate</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- FULL-WIDTH GIFT CERTIFICATES HERO BANNER -->
+    <section class="gc-hero" id="gc-hero" aria-label="Krueger Painting Gift Certificates">
+        <div class="gc-hero-inner">
+            <span class="gc-eyebrow">Official Krueger Painting Gift</span>
+            <h1>Gift <span>Certificates</span></h1>
+            <div class="gc-underline"></div>
+            <p class="gc-sub">Give the gift of a freshly painted home. Choose an amount below for fast, secure online checkout.</p>
+
+            <div class="gift-certs-grid">
+                <a
+                    href="https://buy.stripe.com/eVqfZi1yVade4Jnh2W0Fi01"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="gift-cert-btn"
+                    data-gift-cert-link="250"
+                >
+                    <span class="gift-cert-btn-amount">$250</span>
+                    <span class="gift-cert-btn-cta">Buy $250 Gift Certificate</span>
+                </a>
+
+                <a
+                    href="https://buy.stripe.com/3cI4gAgtPfxy0t7dQK0Fi02"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="gift-cert-btn gift-cert-btn--featured"
+                    data-gift-cert-link="500"
+                >
+                    <span class="gift-cert-btn-amount">$500</span>
+                    <span class="gift-cert-btn-cta">Buy $500 Gift Certificate</span>
+                </a>
+
+                <a
+                    href="https://buy.stripe.com/bJe28s7Xjclmgs5fYS0Fi03"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="gift-cert-btn"
+                    data-gift-cert-link="1000"
+                >
+                    <span class="gift-cert-btn-amount">$1,000</span>
+                    <span class="gift-cert-btn-cta">Buy $1,000 Gift Certificate</span>
+                </a>
+            </div>
+
+            <p class="gift-certs-note" id="gift-certs-terms-note">
+                Valid toward labor only (excludes paint and materials). Fully transferable as a gift. Valid for 5 years from purchase; non-refundable. Official numbered certificate sent via email or text after payment.
+            </p>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <main class="gc-main">
+        <div class="steps-heading">
+            <h2>How It Works</h2>
+            <div class="gc-underline"></div>
+        </div>
+
+        <div class="steps-grid">
+            <div class="step-card">
+                <span class="step-num">1</span>
+                <h3>Choose Your Amount</h3>
+                <p>Select $250, $500, or $1,000 above and complete fast, encrypted checkout directly through Stripe.</p>
+            </div>
+            <div class="step-card">
+                <span class="step-num">2</span>
+                <h3>Official Numbered Certificate</h3>
+                <p>After payment, we send your official numbered Krueger Painting gift certificate by email or text — ready to print or forward.</p>
+            </div>
+            <div class="step-card">
+                <span class="step-num">3</span>
+                <h3>Redeem Anytime in 5 Years</h3>
+                <p>Your recipient contacts us for a free written estimate and applies their certificate directly toward painting or drywall labor.</p>
+            </div>
+        </div>
+
+        <div class="gc-bottom-actions">
+            <a href="../index.html#estimate" class="btn-gold">Request a Free Estimate</a>
+            <a href="../index.html" class="btn-outline">← Back to Home</a>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p style="margin: 0 0 6px;"><strong>Phone:</strong> <a href="tel:262-443-1199" id="footer-phone-text">262-443-1199</a> &nbsp;•&nbsp; N630 Moraine Dr., Campbellsport, WI 53010</p>
+        <p style="margin: 0;">
+            <a href="https://g.page/r/CWTldyeVglKDEBM/review" target="_blank" rel="noopener" class="footer-review-btn">⭐ Leave a Review on Google</a>
+        </p>
+        <p style="margin: 0;">&copy; <span id="year-copy"></span> Krueger Painting. All rights reserved.</p>
+    </footer>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBBFi6XGAsdENyNGzHlIAjxlcqwGA9f0Cc",
+            authDomain: "kpwebsite-83a6b.firebaseapp.com",
+            projectId: "kpwebsite-83a6b",
+            storageBucket: "kpwebsite-83a6b.firebasestorage.app",
+            messagingSenderId: "489955386353",
+            appId: "1:489955386353:web:57ff0a92fb9dc3bd189a50",
+            measurementId: "G-PV7PNYLMB4"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        function resolveAssetUrl(rawUrl) {
+            const url = String(rawUrl || "").trim();
+            if (!url) return "";
+            if (/^(https?:|data:|blob:|\/)/i.test(url)) return url;
+            return "../" + url.replace(/^\.?\//, "");
+        }
+
+        async function loadCloudSiteData() {
+            try {
+                const snap = await getDoc(doc(db, "content", "mainSite"));
+                return snap.exists() ? snap.data() : null;
+            } catch {
+                return null;
+            }
+        }
+
+        async function loadPagesCmsGiftConfig() {
+            try {
+                const res = await fetch(`../data/gift-certificates.json?t=${Date.now()}`, { cache: "no-store" });
+                if (!res.ok) return null;
+                return await res.json();
+            } catch {
+                return null;
+            }
+        }
+
+        function applyGiftHeroBackground(cloudSite, cmsConfig) {
+            const heroEl = document.getElementById("gc-hero");
+            if (!heroEl) return;
+
+            // Priority:
+            // 1) Custom Gift Certificate Hero Image from live Admin Portal (Firestore)
+            // 2) Custom Gift Certificate Hero Image from Pages CMS (data/gift-certificates.json)
+            // 3) Default Homepage Hero Image from live Admin Portal (Firestore)
+            // 4) Built-in solid dark charcoal fallback (CSS default)
+            const chosenRaw =
+                (cloudSite && String(cloudSite.giftCertHeroBg || "").trim()) ||
+                (cmsConfig && String(cmsConfig.hero_image || "").trim()) ||
+                (cloudSite && String(cloudSite.heroBg || "").trim()) ||
+                "";
+
+            const resolvedBg = resolveAssetUrl(chosenRaw);
+            if (resolvedBg) {
+                heroEl.style.backgroundImage = `url("${resolvedBg.replace(/"/g, '\\"')}")`;
+            }
+
+            // Overlay darkness (clamped between 40% and 95%)
+            const rawOpacity =
+                (cloudSite && cloudSite.giftCertHeroOpacity) ||
+                (cmsConfig && cmsConfig.overlay_darkness) ||
+                (cloudSite && cloudSite.heroOpacity) ||
+                78;
+            const pct = Math.max(40, Math.min(95, parseInt(rawOpacity, 10) || 78));
+            document.documentElement.style.setProperty("--gc-hero-overlay-alpha", String(pct / 100));
+        }
+
+        function applyBranding(siteData) {
+            if (!siteData) return;
+            if (siteData.bizName) {
+                document.getElementById("header-brand-title").textContent = siteData.bizName;
+                document.title = `Gift Certificates | ${siteData.bizName}`;
+            }
+            if (siteData.phone) {
+                document.getElementById("header-phone-link").href = "tel:" + siteData.phone;
+                document.getElementById("header-sms-link").href = `sms:${siteData.phone}?body=Hi!%20I%20have%20a%20question%20about%20a%20Krueger%20Painting%20Gift%20Certificate.`;
+                const fp = document.getElementById("footer-phone-text");
+                fp.textContent = siteData.phone;
+                fp.href = "tel:" + siteData.phone;
+            }
+            if (siteData.logoUrl) {
+                const img = document.getElementById("header-logo-img");
+                img.src = resolveAssetUrl(siteData.logoUrl);
+                img.hidden = false;
+                document.getElementById("header-logo-fallback").hidden = true;
+            }
+            const banner = document.getElementById("header-announcement-banner");
+            const bannerWrap = banner ? banner.closest(".header-center-banner") : null;
+            if (siteData.bannerActive && siteData.bannerText) {
+                banner.textContent = siteData.bannerText;
+                banner.style.display = "block";
+                if (bannerWrap) bannerWrap.classList.add("has-banner");
+            } else {
+                if (banner) banner.style.display = "none";
+                if (bannerWrap) bannerWrap.classList.remove("has-banner");
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", async () => {
+            document.getElementById("year-copy").textContent = new Date().getFullYear();
+            const [cloudSite, cmsConfig] = await Promise.all([
+                loadCloudSiteData(),
+                loadPagesCmsGiftConfig()
+            ]);
+            applyBranding(cloudSite);
+            applyGiftHeroBackground(cloudSite, cmsConfig);
+        });
+    </script>
+</body>
+</html>

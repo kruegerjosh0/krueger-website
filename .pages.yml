@@ -83,4 +83,20 @@ content:
         name: page_intro
         type: text
         required: false
-        
+
+  - name: gift_certificates
+    label: Gift Certificates Hero
+    description: Manage the background hero image and overlay darkness for the /gift-certificates/ page.
+    type: file
+    path: data/gift-certificates.json
+    format: json
+    fields:
+      - label: Gift Certificate Hero Background Image
+        name: hero_image
+        type: image
+        required: false
+      - label: Hero Overlay Darkness (40–95%)
+        name: overlay_darkness
+        type: number
+        required: false
+

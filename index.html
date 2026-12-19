@@ -964,12 +964,32 @@ header {
 
 /* GIFT CERTIFICATES SECTION */
 .gift-certs-section {
-    background: linear-gradient(180deg, #141414 0%, #0e0e0e 100%);
+    position: relative;
+    background-color: #121212;
+    background-image: linear-gradient(180deg, #141414 0%, #0e0e0e 100%);
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
     border-top: 1px solid #2b2b2b;
     border-bottom: 1px solid #2b2b2b;
-    padding: 34px 20px 38px 20px;
+    padding: 38px 20px 42px 20px;
+    overflow: hidden;
+}
+.gift-certs-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(10, 10, 10, var(--gc-hero-overlay-alpha, 0.78)) 0%,
+        rgba(8, 8, 8, calc(var(--gc-hero-overlay-alpha, 0.78) + 0.08)) 100%
+    );
+    pointer-events: none;
+    z-index: 1;
 }
 .gift-certs-inner {
+    position: relative;
+    z-index: 2;
     max-width: 960px;
     margin: 0 auto;
     text-align: center;
@@ -1996,7 +2016,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                 <a href="#services">Services</a>
                 <a href="gallery.html">Gallery</a>
                 <a href="#service-area">Service Area</a>
-                <a href="#gift-certificates">Gift Certificates</a>
+                <a href="gift-certificates/">Gift Certificates</a>
                 <a href="#estimate">Free Estimate</a>
             </nav>
         </div>
@@ -2470,6 +2490,47 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                         <input type="range" id="edit-hero-opacity" min="40" max="95" value="80" step="5" style="width: 100%; accent-color: var(--primary);" oninput="document.getElementById('opacity-val').textContent = this.value + '%'">
                     </div>
 
+                    <!-- GIFT CERTIFICATE HERO IMAGE CONTROLS -->
+                    <div class="form-group" style="background: #141414; padding: 15px; border-radius: 8px; border: 1px solid #2e2e2e; border-left: 4px solid var(--primary); margin-top: 16px;">
+                        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;">
+                            <strong style="color: var(--primary); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.04em;">🎁 Gift Certificates Hero Image</strong>
+                            <a href="gift-certificates/" target="_blank" rel="noopener" style="color: var(--primary); font-size: 0.78rem; font-weight: 800; text-decoration: none;">Open /gift-certificates/ ↗</a>
+                        </div>
+                        <p style="margin: 0 0 12px; font-size: 0.78rem; color: #a1a1aa; line-height: 1.45;">
+                            Controls the full-width hero background on <code>/gift-certificates/</code> (and the homepage Gift Certificates section). Leave blank to automatically fall back to your homepage hero image or solid charcoal.
+                        </p>
+
+                        <div id="gc-hero-preview-wrap" style="display: none; margin-bottom: 12px; position: relative; border-radius: 6px; overflow: hidden; border: 1px solid #353535; background: #0e0e0e;">
+                            <img id="gc-hero-preview-img" src="" alt="Gift Certificate Hero Preview" style="width: 100%; height: 120px; object-fit: cover; display: block;">
+                            <span style="position: absolute; bottom: 6px; left: 8px; background: rgba(0, 0, 0, 0.78); color: var(--primary); font-size: 0.68rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(255, 204, 0, 0.45);">Active Gift Cert Hero</span>
+                        </div>
+
+                        <label for="edit-gc-hero-bg">Gift Certificate Hero Image URL</label>
+                        <div style="display: flex; gap: 8px; margin-bottom: 10px;">
+                            <input type="text" id="edit-gc-hero-bg" class="form-control" placeholder="Leave blank for default fallback, or paste URL / upload below" style="flex: 1;">
+                            <button type="button" class="btn-toggle-manage" onclick="window.clearGiftCertHeroImage()" title="Reset to default fallback" style="white-space: nowrap;">✕ Reset</button>
+                        </div>
+
+                        <div class="upload-dropzone-box" onclick="document.getElementById('gc-hero-img-file').click()" style="margin-bottom: 10px;">
+                            <div style="font-weight: 800; color: #fff;">🎁 Tap to Upload Gift Certificate Hero Image</div>
+                            <div style="font-size: 0.74rem; color: #a1a1aa; margin-top: 4px;">Auto-compressed &amp; published live to /gift-certificates/</div>
+                            <input type="file" id="gc-hero-img-file" accept="image/*" style="display: none;" onchange="window.compressAndSaveImage(this, 'giftCertHero')">
+                        </div>
+
+                        <details class="gh-sync-box" id="gc-hero-picker-details" style="margin-bottom: 12px;">
+                            <summary class="gh-sync-summary">
+                                <span>🖼️ Or Pick From Your Gallery Photos</span>
+                                <span style="font-size: 0.72rem; color: var(--primary); font-weight: 800;">Expand Picker ▾</span>
+                            </summary>
+                            <div style="margin-top: 10px; border-top: 1px solid #262e39; padding-top: 10px;">
+                                <div id="gc-hero-picker-grid" class="featured-picker-grid"></div>
+                            </div>
+                        </details>
+
+                        <label for="edit-gc-hero-opacity">Gift Certificate Overlay Darkness: <span id="gc-opacity-val">78%</span></label>
+                        <input type="range" id="edit-gc-hero-opacity" min="40" max="95" value="78" step="1" style="width: 100%; accent-color: var(--primary);" oninput="document.getElementById('gc-opacity-val').textContent = this.value + '%'">
+                    </div>
+
                     <div class="form-group">
                         <label>Company Logo Image URL</label>
                         <input type="text" id="edit-logo-url" class="form-control" placeholder="https://...">
@@ -2835,6 +2896,8 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             heroDesc: "Professional interior and exterior painting, drywall repair, and pressure washing with quality craftsmanship and durable finishes.",
             heroBg: "",
             heroOpacity: "80%",
+            giftCertHeroBg: "",
+            giftCertHeroOpacity: "78%",
             logoUrl: "",
             bannerActive: false,
             bannerText: "",
@@ -3541,6 +3604,19 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             }
             document.documentElement.style.setProperty('--hero-overlay-alpha', parseInt(window.siteData.heroOpacity) / 100);
 
+            // Gift Certificates Hero Background (homepage section + admin preview)
+            const gcSectionEl = document.getElementById('gift-certificates');
+            const activeGcBg = String(window.siteData.giftCertHeroBg || '').trim() || String(window.siteData.heroBg || '').trim();
+            if (gcSectionEl) {
+                if (activeGcBg) {
+                    gcSectionEl.style.backgroundImage = `url("${activeGcBg.replace(/"/g, '\\"')}")`;
+                } else {
+                    gcSectionEl.style.backgroundImage = '';
+                }
+            }
+            const gcOpacityPct = Math.max(40, Math.min(95, parseInt(window.siteData.giftCertHeroOpacity, 10) || 78));
+            document.documentElement.style.setProperty('--gc-hero-overlay-alpha', String(gcOpacityPct / 100));
+
             if (window.siteData.logoUrl) {
                 document.getElementById('header-logo-img').src = window.siteData.logoUrl;
                 document.getElementById('header-logo-img').hidden = false;
@@ -3563,9 +3639,54 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             document.getElementById('edit-banner-active').checked = !!window.siteData.bannerActive;
             document.getElementById('edit-banner-text').value = window.siteData.bannerText || "";
 
+            const gcBgInput = document.getElementById('edit-gc-hero-bg');
+            if (gcBgInput) gcBgInput.value = window.siteData.giftCertHeroBg || "";
+            const gcOpInput = document.getElementById('edit-gc-hero-opacity');
+            if (gcOpInput) gcOpInput.value = gcOpacityPct;
+            const gcOpVal = document.getElementById('gc-opacity-val');
+            if (gcOpVal) gcOpVal.textContent = `${gcOpacityPct}%`;
+
+            const gcPreviewWrap = document.getElementById('gc-hero-preview-wrap');
+            const gcPreviewImg = document.getElementById('gc-hero-preview-img');
+            if (gcPreviewWrap && gcPreviewImg) {
+                if (window.siteData.giftCertHeroBg) {
+                    gcPreviewImg.src = window.localPhotoPreviewMap[window.siteData.giftCertHeroBg] || window.siteData.giftCertHeroBg;
+                    gcPreviewWrap.style.display = 'block';
+                } else {
+                    gcPreviewImg.src = '';
+                    gcPreviewWrap.style.display = 'none';
+                }
+            }
+
             // 1) Render Homepage Featured Highlight Photos (capped at up to 10)
             const grid = document.getElementById('photo-grid');
             const allGalleryPhotos = getMergedGalleryPhotos();
+
+            // Populate Gift Certificate Hero Gallery Photo Picker
+            const gcPickerGrid = document.getElementById('gc-hero-picker-grid');
+            if (gcPickerGrid) {
+                gcPickerGrid.innerHTML = "";
+                if (allGalleryPhotos.length === 0) {
+                    gcPickerGrid.innerHTML = '<p style="color:#a1a1aa; font-size:0.78rem; grid-column: 1/-1; margin: 4px 0;">Upload photos in Gallery &amp; Albums first to pick them here, or upload directly above.</p>';
+                } else {
+                    const currentGcSrc = String(window.siteData.giftCertHeroBg || '').trim();
+                    allGalleryPhotos.forEach((p) => {
+                        const isActiveGc = currentGcSrc && currentGcSrc === p.src;
+                        const item = document.createElement('div');
+                        item.className = `featured-picker-item${isActiveGc ? ' is-selected' : ''}`;
+                        const metaText = [p.category, p.album ? `📁 ${p.album}` : '', p.caption].filter(Boolean).join(' • ');
+                        item.innerHTML = `
+                            <img src="${escapeHtml(p.displaySrc)}" alt="${escapeHtml(p.caption || p.category)}" loading="lazy">
+                            <div class="featured-picker-meta">${escapeHtml(metaText)}</div>
+                            <button type="button" class="admin-mini-btn${isActiveGc ? ' gold' : ''}">
+                                ${isActiveGc ? '✓ Active Hero' : 'Use as Hero'}
+                            </button>
+                        `;
+                        item.querySelector('button')?.addEventListener('click', () => window.selectGiftCertHeroFromGallery(p.src));
+                        gcPickerGrid.appendChild(item);
+                    });
+                }
+            }
             const allAlbums = getMergedProjectAlbums(allGalleryPhotos);
             const populatedAlbums = allAlbums.filter((a) => a.photos.length > 0);
             const homepageHighlights = getHomepageFeaturedPhotos();
@@ -3993,10 +4114,28 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             window.siteData.heroDesc = document.getElementById('edit-hero-desc').value;
             window.siteData.heroBg = document.getElementById('edit-hero-bg').value;
             window.siteData.heroOpacity = document.getElementById('edit-hero-opacity').value + '%';
+            window.siteData.giftCertHeroBg = (document.getElementById('edit-gc-hero-bg')?.value || '').trim();
+            window.siteData.giftCertHeroOpacity = (document.getElementById('edit-gc-hero-opacity')?.value || '78') + '%';
             window.siteData.logoUrl = document.getElementById('edit-logo-url').value;
             window.siteData.bannerActive = document.getElementById('edit-banner-active').checked;
             window.siteData.bannerText = document.getElementById('edit-banner-text').value;
 
+            await window.saveSiteDataToCloud();
+        }
+
+        window.selectGiftCertHeroFromGallery = async function(src) {
+            const cleanSrc = String(src || '').trim();
+            if (!cleanSrc) return;
+            window.siteData.giftCertHeroBg = cleanSrc;
+            const inputEl = document.getElementById('edit-gc-hero-bg');
+            if (inputEl) inputEl.value = cleanSrc;
+            await window.saveSiteDataToCloud();
+        }
+
+        window.clearGiftCertHeroImage = async function() {
+            window.siteData.giftCertHeroBg = "";
+            const inputEl = document.getElementById('edit-gc-hero-bg');
+            if (inputEl) inputEl.value = "";
             await window.saveSiteDataToCloud();
         }
 
@@ -4007,8 +4146,8 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                     const img = new Image();
                     img.onload = async function() {
                         const canvas = document.createElement('canvas');
-                        const MAX_WIDTH = 800;
-                        const MAX_HEIGHT = 800;
+                        const MAX_WIDTH = type === 'giftCertHero' ? 1200 : 800;
+                        const MAX_HEIGHT = type === 'giftCertHero' ? 1200 : 800;
                         let width = img.width;
                         let height = img.height;
 
@@ -4023,11 +4162,17 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                         const ctx = canvas.getContext('2d');
                         ctx.drawImage(img, 0, 0, width, height);
 
-                        const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.65);
+                        const quality = type === 'giftCertHero' ? 0.72 : 0.65;
+                        const compressedDataUrl = canvas.toDataURL('image/jpeg', quality);
 
                         if (type === 'hero') {
                             window.siteData.heroBg = compressedDataUrl;
                             document.getElementById('edit-hero-bg').value = compressedDataUrl;
+                            await window.saveSiteDataToCloud();
+                        } else if (type === 'giftCertHero') {
+                            window.siteData.giftCertHeroBg = compressedDataUrl;
+                            const gcInput = document.getElementById('edit-gc-hero-bg');
+                            if (gcInput) gcInput.value = compressedDataUrl;
                             await window.saveSiteDataToCloud();
                         } else if (type === 'logo') {
                             window.siteData.logoUrl = compressedDataUrl;
