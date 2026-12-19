@@ -187,8 +187,10 @@ header {
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 28px;
-    font-size: 0.95rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    font-size: 0.92rem;
     font-weight: 700;
 }
 .nav-links a {
@@ -197,6 +199,7 @@ header {
     text-transform: capitalize;
     transition: color 0.15s;
     padding: 2px 4px;
+    white-space: nowrap;
 }
 .nav-links a:hover {
     color: var(--accent-blue);
@@ -454,174 +457,6 @@ header {
     font-size: 0.88rem;
     font-weight: 700;
 }
-.ba-dynamic-stack {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 20px;
-}
-.ba-dynamic-stack:empty {
-    display: none;
-}
-
-/* 3-STAGE PROGRESSION SLIDER (START -> MIDDLE -> END) */
-.stage3-stage-wrap {
-    background: #0b0d10;
-    display: flex;
-    justify-content: center;
-    padding: 0;
-}
-.stage3-stage {
-    position: relative;
-    width: 100%;
-    max-width: 560px;
-    aspect-ratio: 4 / 5;
-    max-height: 540px;
-    overflow: hidden;
-    background: #0d0f12;
-    user-select: none;
-    -webkit-user-select: none;
-    touch-action: pan-y;
-    cursor: ew-resize;
-}
-.stage3-img-portrait {
-    object-fit: cover;
-    object-position: center 45%;
-}
-.stage3-clip {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    clip-path: inset(0 100% 0 0);
-    pointer-events: none;
-}
-.stage3-middle-clip {
-    z-index: 2;
-}
-.stage3-end-clip {
-    z-index: 3;
-}
-.stage3-corner-left {
-    left: 12px;
-    right: auto;
-    z-index: 5;
-}
-.stage3-corner-right {
-    right: 12px;
-    left: auto;
-    z-index: 5;
-}
-.stage3-active-pill {
-    position: absolute;
-    bottom: 12px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: rgba(15, 17, 22, 0.9);
-    border: 1px solid rgba(255, 204, 0, 0.65);
-    color: var(--primary);
-    font-size: 0.75rem;
-    font-weight: 900;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    padding: 6px 14px;
-    border-radius: 999px;
-    white-space: nowrap;
-    max-width: calc(100% - 24px);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7);
-    pointer-events: none;
-    z-index: 6;
-}
-.stage3-divider[hidden],
-.stage3-handle[hidden],
-.stage3-corner-left[hidden],
-.stage3-corner-right[hidden] {
-    display: none !important;
-}
-.stage3-controls {
-    background: #14171c;
-    border-top: 1px solid #262c34;
-    padding: 14px 16px 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-.stage3-scrub-row {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-.stage3-range {
-    width: 100%;
-    height: 10px;
-    margin: 6px 0;
-    border-radius: 999px;
-    -webkit-appearance: none;
-    appearance: none;
-    background: linear-gradient(90deg, var(--primary) var(--scrub-pct, 0%), #2c3340 var(--scrub-pct, 0%));
-    outline: none;
-    cursor: ew-resize;
-    touch-action: pan-y;
-}
-.stage3-range::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    background: var(--primary);
-    border: 3px solid #111111;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
-    cursor: ew-resize;
-}
-.stage3-range::-moz-range-thumb {
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    background: var(--primary);
-    border: 3px solid #111111;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
-    cursor: ew-resize;
-}
-.stage3-ticks {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.68rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: #94a3b8;
-}
-.stage3-pills {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-}
-.stage3-pill {
-    appearance: none;
-    background: #1b2029;
-    border: 1px solid #313a49;
-    color: #e2e8f0;
-    border-radius: 999px;
-    padding: 9px 10px;
-    font-size: 0.78rem;
-    font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    cursor: pointer;
-    transition: all 0.16s ease;
-}
-.stage3-pill:hover {
-    border-color: rgba(255, 204, 0, 0.65);
-    color: #ffffff;
-}
-.stage3-pill.active {
-    background: var(--primary);
-    border-color: var(--primary);
-    color: #111111;
-    box-shadow: 0 4px 12px rgba(255, 204, 0, 0.28);
-}
-
 @media (max-width: 600px) {
     .ba-header { padding: 10px 14px; }
     .ba-header-title { font-size: 0.8rem; }
@@ -629,21 +464,240 @@ header {
     .ba-handle { width: 40px; height: 40px; font-size: 0.95rem; }
     .ba-footer { padding: 10px 14px; }
     .ba-caption-text { font-size: 0.82rem; }
-    .stage3-pill { font-size: 0.72rem; padding: 8px 6px; }
-    .stage3-active-pill { font-size: 0.68rem; padding: 5px 11px; }
 }
 
-/* GALLERY GRID */
-.photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
-.photo-tile { position: relative; margin: 0; cursor: zoom-in; border: 1px solid var(--border-color); background: #222; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 4px; transition: border-color 0.2s; }
-.photo-tile:hover { border-color: var(--accent-blue); }
-.photo-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.photo-tile .tag-badge { position: absolute; top: 8px; left: 8px; background: var(--accent-blue); color: #000; font-weight: 900; font-size: 0.7rem; padding: 4px 8px; border-radius: 3px; text-transform: uppercase; box-shadow: 0 2px 4px rgba(0,0,0,0.5); }
-.lightbox { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.92); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; z-index: 10000; }
+/* GALLERY GRID — MOBILE-FIRST 2-COL -> 3-COL -> 4/5-COL */
+#gallery.container { max-width: 960px; }
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+@media (min-width: 600px) {
+    .photo-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+    }
+}
+@media (min-width: 900px) {
+    .photo-grid {
+        grid-template-columns: repeat(auto-fit, minmax(172px, 215px));
+        justify-content: center;
+        gap: 12px;
+    }
+}
+.photo-tile {
+    position: relative;
+    margin: 0;
+    cursor: zoom-in;
+    border: 1px solid var(--border-color);
+    background: #181a1f;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: 8px;
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.photo-tile:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+}
+.photo-tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s ease; }
+.photo-tile:hover img { transform: scale(1.04); }
+.photo-tile .tag-badge {
+    position: absolute;
+    top: 7px;
+    left: 7px;
+    background: rgba(17, 17, 17, 0.86);
+    border: 1px solid rgba(56, 189, 248, 0.65);
+    color: var(--accent-blue);
+    font-weight: 900;
+    font-size: 0.62rem;
+    letter-spacing: 0.04em;
+    padding: 3px 7px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+    max-width: calc(100% - 14px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.gallery-cta-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 28px;
+}
+.btn-full-gallery {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 400px;
+    background: var(--primary);
+    color: #000000;
+    padding: 15px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 900;
+    font-size: 0.96rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    box-sizing: border-box;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(255, 204, 0, 0.25);
+    border: 2px solid var(--primary);
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+.btn-full-gallery:hover {
+    background: var(--accent-blue);
+    border-color: var(--accent-blue);
+    color: #000000;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(56, 189, 248, 0.35);
+}
+.gallery-cta-sub {
+    font-size: 0.8rem;
+    color: #9ca3af;
+    margin: -4px 0 2px;
+    text-align: center;
+}
+
+/* UPGRADED HOMEPAGE LIGHTBOX WITH SWIPE & NEXT/PREV */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(6, 8, 12, 0.95);
+    backdrop-filter: blur(8px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 64px 16px 24px;
+    z-index: 10000;
+    user-select: none;
+}
 .lightbox[hidden] { display: none; }
-.lightbox img { max-width: 100%; max-height: 80vh; object-fit: contain; }
-.lightbox p { color: #ccc; margin: 12px 0 0 0; text-align: center; }
-.lightbox button { position: absolute; top: 12px; right: 16px; background: none; border: none; color: #fff; font-size: 2rem; cursor: pointer; }
+.lightbox-topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 10010;
+    background: linear-gradient(180deg, rgba(6, 8, 12, 0.9), transparent);
+}
+.lightbox-counter {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: #cbd5e1;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+}
+.lightbox-close-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background: rgba(20, 23, 30, 0.88);
+    color: #ffffff;
+    font-size: 1.5rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.lightbox-close-btn:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #111111;
+}
+.lightbox-nav-btn {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 204, 0, 0.5);
+    background: rgba(17, 17, 17, 0.85);
+    color: var(--primary);
+    font-size: 1.6rem;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10010;
+    transition: background 0.15s, color 0.15s;
+}
+.lightbox-nav-btn:hover {
+    background: var(--primary);
+    color: #111111;
+}
+.lightbox-nav-btn.prev { left: 12px; }
+.lightbox-nav-btn.next { right: 12px; }
+.lightbox-nav-btn[hidden] { display: none; }
+.lightbox img {
+    max-width: 100%;
+    max-height: 74vh;
+    object-fit: contain;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+}
+.lightbox-meta {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    max-width: 680px;
+    text-align: center;
+}
+.lightbox-badges {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.lightbox-cat-pill {
+    background: var(--primary);
+    color: #111111;
+    font-size: 0.7rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 10px;
+    border-radius: 999px;
+}
+.lightbox-stage-pill {
+    font-size: 0.7rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 10px;
+    border-radius: 999px;
+}
+.lightbox-stage-pill[hidden] { display: none; }
+.lightbox-stage-pill.stage-before { background: rgba(234, 88, 12, 0.92); color: #fff; border: 1px solid rgba(251, 146, 60, 0.85); }
+.lightbox-stage-pill.stage-in-progress { background: rgba(2, 132, 199, 0.92); color: #fff; border: 1px solid rgba(56, 189, 248, 0.85); }
+.lightbox-stage-pill.stage-after { background: rgba(22, 163, 74, 0.92); color: #fff; border: 1px solid rgba(74, 222, 128, 0.85); }
+.lightbox p { color: #f1f5f9; font-weight: 700; font-size: 0.92rem; margin: 0; text-align: center; }
+
 
 /* LOCAL SERVICE AREA SECTION */
 .service-area-section {
@@ -1519,6 +1573,213 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
     accent-color: #ef4444;
     cursor: pointer;
 }
+/* PROJECT ALBUMS / GROUPING ADMIN UI */
+.admin-albums-panel {
+    background: #13171d;
+    border: 1px solid #2b3340;
+    border-left: 4px solid var(--accent-blue);
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 18px;
+}
+.admin-albums-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+.admin-albums-header h3 {
+    margin: 0;
+    font-size: 0.92rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: var(--accent-blue);
+    letter-spacing: 0.04em;
+}
+.admin-preset-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+.admin-preset-chip {
+    background: #1c222b;
+    border: 1px solid #303a49;
+    color: #cbd5e1;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+.admin-preset-chip:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: rgba(255, 204, 0, 0.08);
+}
+.admin-album-create-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+@media (max-width: 600px) {
+    .admin-album-create-grid {
+        grid-template-columns: 1fr;
+    }
+}
+.admin-albums-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+}
+.admin-album-card {
+    background: #0f1318;
+    border: 1px solid #2a3340;
+    border-radius: 8px;
+    padding: 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+.admin-album-card.is-active-filter {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 1px rgba(255, 204, 0, 0.3);
+}
+.admin-album-card-top {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+.admin-album-thumb {
+    width: 48px;
+    height: 48px;
+    border-radius: 6px;
+    object-fit: cover;
+    background: #181d25;
+    border: 1px solid #2f3948;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    font-size: 1.1rem;
+}
+.admin-album-info {
+    min-width: 0;
+    flex: 1;
+}
+.admin-album-title {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: #f8fafc;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.admin-album-meta {
+    font-size: 0.68rem;
+    color: #94a3b8;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 2px;
+}
+.admin-album-cat-pill {
+    color: var(--primary);
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 0.62rem;
+}
+.admin-album-filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin: 0 0 12px 0;
+}
+.admin-album-filter-pill {
+    background: #181d24;
+    border: 1px solid #2e3745;
+    color: #cbd5e1;
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+.admin-album-filter-pill:hover {
+    border-color: var(--accent-blue);
+    color: #fff;
+}
+.admin-album-filter-pill.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #111111;
+}
+.admin-photo-thumb-wrap {
+    position: relative;
+}
+.admin-cover-badge {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    background: var(--primary);
+    color: #111111;
+    font-size: 0.58rem;
+    font-weight: 900;
+    padding: 2px 6px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+.admin-album-select {
+    width: 100%;
+    box-sizing: border-box;
+    background: #141a22;
+    color: #7dd3fc;
+    border: 1px solid #2d3b4d;
+    border-radius: 4px;
+    padding: 4px 6px;
+    font-size: 0.68rem;
+    font-weight: 800;
+    outline: none;
+}
+.admin-album-select:focus {
+    border-color: var(--accent-blue);
+}
+.admin-bulk-group-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    width: 100%;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.btn-bulk-blue {
+    background: var(--accent-blue);
+    color: #000000;
+    border: none;
+    border-radius: 6px;
+    padding: 7px 12px;
+    font-size: 0.75rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+}
+.btn-bulk-blue:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
     </style>
 </head>
 <body>
@@ -1618,9 +1879,8 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
         </div>
         <p style="text-align: center; color: #aaa;" id="gallery-intro">Highlights from our recent interior, cabinet, exterior, and finish work.</p>
 
-        <!-- Permanent Locked Before & After / 3-Stage Progression Showcase(s) — Hardcoded & Immune to Admin Portal Overwrites -->
+        <!-- Permanent Locked 2-Stage Cedar Deck Before & After Showcase — Hardcoded & Immune to Admin Portal Overwrites -->
         <div id="homepage-ba-sliders" class="ba-sliders-grid" data-permanent-ba-grid="true">
-            <!-- 1) PERMANENT LOCKED 2-STAGE CEDAR DECK BEFORE & AFTER SLIDER -->
             <article id="deck-before-after-showcase" class="ba-card" data-permanent-deck-slider="true" data-ba-slider="true" aria-label="Cedar Deck Restoration Before and After Comparison">
                 <div class="ba-header">
                     <h4 class="ba-header-title">Cedar Deck Restoration • Before &amp; After</h4>
@@ -1650,60 +1910,6 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                     <span class="ba-caption-text">Cedar Deck Restoration — Full Prep &amp; Rich Cedar Stain Finish</span>
                 </div>
             </article>
-
-            <!-- 2) PERMANENT LOCKED 3-STAGE DRYWALL REPAIR PROGRESSION SHOWCASE (START -> MIDDLE -> END) -->
-            <article id="drywall-3stage-showcase" class="ba-card stage3-card" data-permanent-drywall-slider="true" data-stage3-slider="true" aria-label="Drywall Repair 3-Stage Start to Middle to End Progression">
-                <div class="ba-header">
-                    <h4 class="ba-header-title">Drywall Repair • Start → Middle → End</h4>
-                    <span class="ba-header-hint">◀ Scrub 3 stages or tap pills ▶</span>
-                </div>
-                <div class="stage3-stage-wrap">
-                    <div class="stage3-stage" id="drywall-stage3-stage">
-                        <img src="images/drywall-start.jpg" alt="Drywall repair stage 1 — Start: drywall square patch installed with screws visible" class="ba-img-layer stage3-img-portrait" id="drywall-start-img">
-                        <div class="stage3-clip stage3-middle-clip" id="drywall-middle-clip">
-                            <img src="images/drywall-middle.jpg" alt="Drywall repair stage 2 — Middle: skimmed and mudded drywall compound before final paint" class="ba-img-layer stage3-img-portrait" id="drywall-middle-img">
-                        </div>
-                        <div class="stage3-clip stage3-end-clip" id="drywall-end-clip">
-                            <img src="images/drywall-end.jpg" alt="Drywall repair stage 3 — End: finished, painted, texture-matched seamless wall" class="ba-img-layer stage3-img-portrait" id="drywall-end-img">
-                        </div>
-                        <span class="ba-label stage3-corner-left" id="drywall-corner-left" hidden></span>
-                        <span class="ba-label stage3-corner-right" id="drywall-corner-right" hidden></span>
-                        <span class="stage3-active-pill" id="drywall-stage-badge" data-label-start="1. Start • Patch Installed" data-label-middle="2. Middle • Mudded &amp; Smooth" data-label-end="3. End • Finished &amp; Painted">1. Start • Patch Installed</span>
-                        <div class="ba-divider stage3-divider" id="drywall-stage3-divider" aria-hidden="true" hidden></div>
-                        <div class="ba-handle stage3-handle" id="drywall-stage3-handle" aria-hidden="true" hidden>↔</div>
-                    </div>
-                </div>
-                <div class="stage3-controls">
-                    <div class="stage3-scrub-row">
-                        <input
-                            type="range"
-                            id="drywall-3stage-range"
-                            class="stage3-range"
-                            min="0"
-                            max="100"
-                            value="0"
-                            aria-label="Scrub drywall repair progression from Start (0%) to Middle (50%) to End (100%)"
-                        >
-                        <div class="stage3-ticks" aria-hidden="true">
-                            <span>0% Start</span>
-                            <span>50% Middle</span>
-                            <span>100% End</span>
-                        </div>
-                    </div>
-                    <div class="stage3-pills" role="group" aria-label="Jump to drywall repair stage">
-                        <button type="button" class="stage3-pill active" data-stage3-target="0" aria-pressed="true">1. Start</button>
-                        <button type="button" class="stage3-pill" data-stage3-target="50" aria-pressed="false">2. Middle</button>
-                        <button type="button" class="stage3-pill" data-stage3-target="100" aria-pressed="false">3. End</button>
-                    </div>
-                </div>
-                <div class="ba-footer">
-                    <span class="ba-cat-pill">Drywall &amp; Repairs</span>
-                    <span class="ba-caption-text">Bathroom Drywall Repair — Patch Installed → Mudded &amp; Smooth → Finished &amp; Painted</span>
-                </div>
-            </article>
-
-            <!-- 3) DYNAMIC 2-STAGE & 3-STAGE SLIDERS CREATED IN KRUEGER COMMAND PORTAL -->
-            <div id="dynamic-progression-sliders" class="ba-dynamic-stack"></div>
         </div>
         <script>
             (function () {
@@ -1770,146 +1976,9 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                     }, { passive: true });
                 }
 
-                function initThreeStageCard(card) {
-                    if (card.dataset.sliderBound === "true") return;
-                    card.dataset.sliderBound = "true";
-                    var stage = card.querySelector(".stage3-stage");
-                    var range = card.querySelector(".stage3-range");
-                    var middleClip = card.querySelector(".stage3-middle-clip");
-                    var endClip = card.querySelector(".stage3-end-clip");
-                    var divider = card.querySelector(".stage3-divider");
-                    var handle = card.querySelector(".stage3-handle");
-                    var activePill = card.querySelector(".stage3-active-pill");
-                    var leftCorner = card.querySelector(".stage3-corner-left");
-                    var rightCorner = card.querySelector(".stage3-corner-right");
-                    var pills = card.querySelectorAll(".stage3-pill[data-stage3-target]");
-                    if (!stage || !range || !middleClip || !endClip) return;
-
-                    var labelStart = (activePill && activePill.dataset.labelStart) || "1. Start";
-                    var labelMiddle = (activePill && activePill.dataset.labelMiddle) || "2. Middle";
-                    var labelEnd = (activePill && activePill.dataset.labelEnd) || "3. End";
-
-                    function applyThreeStage(val) {
-                        var p = Math.max(0, Math.min(100, Number(val)));
-                        var t1 = Math.max(0, Math.min(1, p / 50));
-                        var t2 = Math.max(0, Math.min(1, (p - 50) / 50));
-
-                        middleClip.style.clipPath = "inset(0 " + ((1 - t1) * 100).toFixed(2) + "% 0 0)";
-                        endClip.style.clipPath = "inset(0 " + ((1 - t2) * 100).toFixed(2) + "% 0 0)";
-                        range.style.setProperty("--scrub-pct", p + "%");
-
-                        var activeIdx = 0;
-                        if (p >= 75) activeIdx = 2;
-                        else if (p >= 25) activeIdx = 1;
-
-                        pills.forEach(function (btn, idx) {
-                            var isOn = idx === activeIdx;
-                            btn.classList.toggle("active", isOn);
-                            btn.setAttribute("aria-pressed", isOn ? "true" : "false");
-                        });
-
-                        if (p > 0.5 && p < 49.5) {
-                            var seam1 = (t1 * 100).toFixed(2) + "%";
-                            if (divider) { divider.hidden = false; divider.style.left = seam1; }
-                            if (handle) { handle.hidden = false; handle.style.left = seam1; }
-                            if (leftCorner) { leftCorner.hidden = false; leftCorner.textContent = "MIDDLE"; leftCorner.className = "ba-label ba-label-after stage3-corner-left"; }
-                            if (rightCorner) { rightCorner.hidden = false; rightCorner.textContent = "START"; rightCorner.className = "ba-label ba-label-before stage3-corner-right"; }
-                            if (activePill) activePill.textContent = "Start → Middle (" + Math.round(p) + "%)";
-                        } else if (p > 50.5 && p < 99.5) {
-                            var seam2 = (t2 * 100).toFixed(2) + "%";
-                            if (divider) { divider.hidden = false; divider.style.left = seam2; }
-                            if (handle) { handle.hidden = false; handle.style.left = seam2; }
-                            if (leftCorner) { leftCorner.hidden = false; leftCorner.textContent = "END"; leftCorner.className = "ba-label ba-label-after stage3-corner-left"; }
-                            if (rightCorner) { rightCorner.hidden = false; rightCorner.textContent = "MIDDLE"; rightCorner.className = "ba-label ba-label-before stage3-corner-right"; }
-                            if (activePill) activePill.textContent = "Middle → End (" + Math.round(p) + "%)";
-                        } else {
-                            if (divider) divider.hidden = true;
-                            if (handle) handle.hidden = true;
-                            if (leftCorner) leftCorner.hidden = true;
-                            if (rightCorner) rightCorner.hidden = true;
-                            if (activePill) {
-                                activePill.textContent = p <= 0.5 ? labelStart : (p < 99.5 ? labelMiddle : labelEnd);
-                            }
-                        }
-                    }
-
-                    applyThreeStage(range.value);
-                    range.addEventListener("input", function (e) { applyThreeStage(e.target.value); });
-                    range.addEventListener("change", function (e) { applyThreeStage(e.target.value); });
-
-                    pills.forEach(function (btn) {
-                        btn.addEventListener("click", function () {
-                            var target = Number(btn.getAttribute("data-stage3-target") || 0);
-                            range.value = String(target);
-                            applyThreeStage(target);
-                        });
-                    });
-
-                    // Allow horizontal drag/touch scrubbing directly across the photo stage (desktop & mobile)
-                    var dragging = false;
-                    var startX = 0;
-                    var startY = 0;
-                    var startVal = 0;
-                    var horizLocked = false;
-
-                    stage.addEventListener("touchstart", function (e) {
-                        if (!e.touches || !e.touches[0]) return;
-                        dragging = true;
-                        horizLocked = false;
-                        startX = e.touches[0].clientX;
-                        startY = e.touches[0].clientY;
-                        startVal = Number(range.value) || 0;
-                    }, { passive: true });
-
-                    stage.addEventListener("touchmove", function (e) {
-                        if (!dragging || !e.touches || !e.touches[0]) return;
-                        var dxRaw = e.touches[0].clientX - startX;
-                        var dyRaw = e.touches[0].clientY - startY;
-                        if (!horizLocked && Math.abs(dxRaw) > 6 && Math.abs(dxRaw) > Math.abs(dyRaw)) {
-                            horizLocked = true;
-                        }
-                        if (horizLocked) {
-                            e.preventDefault();
-                            var rect = stage.getBoundingClientRect();
-                            if (!rect.width) return;
-                            var deltaPct = (dxRaw / rect.width) * 100;
-                            var nextVal = Math.max(0, Math.min(100, Math.round((startVal + deltaPct) * 10) / 10));
-                            range.value = String(nextVal);
-                            applyThreeStage(nextVal);
-                        }
-                    }, { passive: false });
-
-                    stage.addEventListener("touchend", function () {
-                        dragging = false;
-                        horizLocked = false;
-                    }, { passive: true });
-
-                    var mouseDragging = false;
-                    stage.addEventListener("mousedown", function (e) {
-                        if (e.button !== 0) return;
-                        mouseDragging = true;
-                        startX = e.clientX;
-                        startVal = Number(range.value) || 0;
-                        e.preventDefault();
-                    });
-                    window.addEventListener("mousemove", function (e) {
-                        if (!mouseDragging) return;
-                        var rect = stage.getBoundingClientRect();
-                        if (!rect.width) return;
-                        var deltaPct = ((e.clientX - startX) / rect.width) * 100;
-                        var nextVal = Math.max(0, Math.min(100, Math.round((startVal + deltaPct) * 10) / 10));
-                        range.value = String(nextVal);
-                        applyThreeStage(nextVal);
-                    });
-                    window.addEventListener("mouseup", function () {
-                        mouseDragging = false;
-                    });
-                }
-
                 window.initInteractiveSliders = function (root) {
                     var scope = root || document;
                     scope.querySelectorAll("[data-ba-slider]").forEach(initTwoStageCard);
-                    scope.querySelectorAll("[data-stage3-slider]").forEach(initThreeStageCard);
                 };
 
                 window.initInteractiveSliders(document);
@@ -1922,9 +1991,10 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             </div>
         </div>
 
-        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin-top: 32px;">
-            <a href="gallery.html" data-view-full-gallery="true" class="btn-primary" style="margin: 0;">View Full Project Gallery →</a>
-            <a href="#estimate" class="btn-secondary" style="margin: 0;">Tap for Free Estimate</a>
+        <div class="gallery-cta-wrap">
+            <a href="gallery.html" data-view-full-gallery="true" class="btn-full-gallery">View Full Project Gallery →</a>
+            <p id="gallery-cta-sub" class="gallery-cta-sub">Browse all completed project albums &amp; Before / In Progress / After photos</p>
+            <a href="#estimate" class="btn-secondary" style="margin: 0; max-width: 280px;">Tap for Free Estimate</a>
         </div>
     </section>
 
@@ -2059,10 +2129,21 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
     </footer>
 
     <!-- LIGHTBOX MODAL -->
-    <div id="lightbox" class="lightbox" hidden onclick="if(event.target===this)this.hidden=true">
-        <button type="button" aria-label="Close" onclick="document.getElementById('lightbox').hidden=true">&times;</button>
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Featured photo viewer" hidden>
+        <div class="lightbox-topbar">
+            <span class="lightbox-counter" id="lightbox-counter">1 / 1</span>
+            <button type="button" class="lightbox-close-btn" id="lightbox-close" aria-label="Close photo viewer">&times;</button>
+        </div>
+        <button type="button" class="lightbox-nav-btn prev" id="lightbox-prev" aria-label="Previous photo">&#8249;</button>
         <img src="" alt="" id="lightbox-img">
-        <p id="lightbox-caption"></p>
+        <button type="button" class="lightbox-nav-btn next" id="lightbox-next" aria-label="Next photo">&#8250;</button>
+        <div class="lightbox-meta">
+            <div class="lightbox-badges">
+                <span class="lightbox-cat-pill" id="lightbox-cat-pill">Interior</span>
+                <span class="lightbox-stage-pill" id="lightbox-stage-pill" hidden></span>
+            </div>
+            <p id="lightbox-caption"></p>
+        </div>
     </div>
 
     <!-- SECURE ADMIN MODAL -->
@@ -2101,7 +2182,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             <div class="admin-tabs-nav">
                 <button type="button" class="admin-tab-btn active" data-admin-tab="tab-content" onclick="switchAdminTab('tab-content', event)">Website Editor</button>
                 <button type="button" class="admin-tab-btn" data-admin-tab="tab-featured" onclick="switchAdminTab('tab-featured', event)">★ Homepage Featured</button>
-                <button type="button" class="admin-tab-btn" data-admin-tab="tab-photos" onclick="switchAdminTab('tab-photos', event)">🖼️ Full Gallery</button>
+                <button type="button" class="admin-tab-btn" data-admin-tab="tab-photos" onclick="switchAdminTab('tab-photos', event)">🖼️ Gallery &amp; Albums</button>
                 <button type="button" class="admin-tab-btn" data-admin-tab="tab-export" onclick="switchAdminTab('tab-export', event)">Cloud Status</button>
                 <button type="button" class="admin-tab-btn" onclick="handleFirebaseLogout()" style="margin-left: auto; color: #ff6b6b;">Log Out</button>
             </div>
@@ -2182,12 +2263,12 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                         </div>
                     </div>
                     <p class="admin-card-desc">
-                        Controls <strong>ONLY</strong> the standalone highlight photos (up to 6) shown underneath the permanent Cedar Deck &amp; Drywall Repair showcases on the homepage. Changes here never affect <code>gallery.html</code> or the locked showcases.
+                        Controls <strong>ONLY</strong> the featured highlight showcase (up to 10 photos) shown on the main homepage so it stays fast and clean on mobile. Full project albums live on <code>gallery.html</code>.
                     </p>
 
                     <div class="featured-lock-banner">
                         <span>🔒</span>
-                        <span><strong>Cedar Deck Before/After</strong> &amp; <strong>Drywall Repair 3-Stage Progression</strong> are permanently locked at the top of Featured Projects on <code>index.html</code>.</span>
+                        <span><strong>Cedar Deck Before &amp; After</strong> stays locked above your featured showcase on <code>index.html</code>. Select up to <strong>10 featured photos</strong> below.</span>
                     </div>
 
                     <!-- UPLOAD NEW FEATURED PHOTO(S) DIRECTLY TO HOMEPAGE -->
@@ -2238,7 +2319,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                             <span style="font-size: 0.74rem; color: var(--primary); font-weight: 800;">Expand Picker ▾</span>
                         </summary>
                         <div style="margin-top: 12px; border-top: 1px solid #262e39; padding-top: 12px;">
-                            <p style="margin: 0 0 10px; font-size: 0.76rem; color: #94a3b8;">Tap any photo from your Full Project Gallery to copy it into Homepage Featured Highlights (editing or removing it here will NOT alter the original in <code>gallery.html</code>).</p>
+                            <p style="margin: 0 0 10px; font-size: 0.76rem; color: #94a3b8;">Tap any photo from your Full Project Gallery to feature it on the homepage (editing or removing it here will NOT alter the original in <code>gallery.html</code>).</p>
                             <div id="admin-featured-picker-grid" class="featured-picker-grid"></div>
                         </div>
                     </details>
@@ -2247,8 +2328,8 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                     <div id="admin-featured-busy-bar" class="admin-busy-bar" style="display: none;" role="status" aria-live="polite"></div>
                     <div class="gallery-manage-toolbar">
                         <div>
-                            <h3 style="color: var(--primary); font-size: 0.95rem; margin: 0; text-transform: uppercase;">Active Homepage Highlights (<span id="admin-featured-count">0 / 6</span>)</h3>
-                            <span style="font-size: 0.74rem; color: #94a3b8;">Edit captions, reorder with ◀ / ▶, or bulk-remove standalone photos from the homepage.</span>
+                            <h3 style="color: var(--primary); font-size: 0.95rem; margin: 0; text-transform: uppercase;">Active Homepage Highlights (<span id="admin-featured-count">0 / 10</span>)</h3>
+                            <span style="font-size: 0.74rem; color: #94a3b8;">Edit captions, reorder with ◀ / ▶, or bulk-remove featured photos from the homepage.</span>
                         </div>
                         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
                             <button type="button" id="btn-toggle-featured-bulk" class="btn-toggle-manage" onclick="window.toggleFeaturedBulkMode()">☑ Bulk Remove</button>
@@ -2265,16 +2346,16 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                     <div id="admin-featured-manager-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 10px;"></div>
                 </section>
 
-                <!-- MANAGER 2: FULL PROJECT GALLERY (gallery.html ONLY) -->
+                <!-- MANAGER 2: FULL PROJECT GALLERY & ALBUMS (gallery.html ONLY) -->
                 <section id="tab-photos" class="admin-card-box" data-manager-section="full-gallery">
                     <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px;">
                         <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                            <h2 class="admin-card-title" style="margin: 0;">Full Project Gallery</h2>
+                            <h2 class="admin-card-title" style="margin: 0;">Full Project Gallery &amp; Albums</h2>
                             <span class="manager-scope-pill gallery-scope">gallery.html Only</span>
                         </div>
                         <a href="gallery.html" target="_blank" rel="noopener" style="color: var(--primary); font-size: 0.82rem; font-weight: 800; text-decoration: none;">Open gallery.html ↗</a>
                     </div>
-                    <p class="admin-card-desc">Controls <strong>ONLY</strong> the main photo library on <code>gallery.html</code>. Batch upload from your phone (auto-resized to max 1600px, ~82% JPEG) to <code>/images/gallery/</code> &amp; root <code>gallery.json</code>.</p>
+                    <p class="admin-card-desc">Organize photos into named <strong>Project Albums</strong> (displayed as neat swipeable project cards on <code>gallery.html</code>) or upload standalone photos with automatic 1600px JPEG compression.</p>
 
                     <!-- GITHUB REPO SYNC SETTINGS (STORED ONLY IN THIS BROWSER) -->
                     <details class="gh-sync-box" id="gh-sync-details">
@@ -2307,8 +2388,49 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                         </div>
                     </details>
 
+                    <!-- PROJECT ALBUMS / GROUPING MANAGER -->
+                    <div class="admin-albums-panel" id="admin-albums-panel">
+                        <div class="admin-albums-header">
+                            <h3>📁 Project Albums (<span id="admin-album-count">0</span>)</h3>
+                            <span style="font-size: 0.72rem; color: #94a3b8;">Group photos by job or service into swipeable cards on <code>gallery.html</code></span>
+                        </div>
+
+                        <div class="admin-preset-chips" aria-label="Quick album name presets">
+                            <button type="button" class="admin-preset-chip" onclick="window.prefillAlbumPreset('Kitchen Cabinet Refinishing', 'Cabinets')">+ Kitchen Cabinet Refinishing</button>
+                            <button type="button" class="admin-preset-chip" onclick="window.prefillAlbumPreset('Exterior Painting', 'Exterior')">+ Exterior Painting</button>
+                            <button type="button" class="admin-preset-chip" onclick="window.prefillAlbumPreset('Drywall & Ceiling Repair', 'Drywall & Repairs')">+ Drywall &amp; Ceiling Repair</button>
+                            <button type="button" class="admin-preset-chip" onclick="window.prefillAlbumPreset('Deck Staining', 'Exterior')">+ Deck Staining</button>
+                        </div>
+
+                        <div class="admin-album-create-grid">
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label for="new-album-name">New Project Album Name</label>
+                                <input type="text" id="new-album-name" class="form-control" placeholder="e.g. Kitchen Cabinet Refinishing — West Bend">
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label for="new-album-category">Album Category Badge</label>
+                                <select id="new-album-category" class="form-control">
+                                    <option value="Interior">Interior</option>
+                                    <option value="Cabinets">Cabinets</option>
+                                    <option value="Exterior">Exterior</option>
+                                    <option value="Wood &amp; Handrails">Wood &amp; Handrails</option>
+                                    <option value="Drywall &amp; Repairs">Drywall &amp; Repairs</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+                            <input type="text" id="new-album-subtitle" class="form-control" placeholder="Optional city / short note (e.g. Hartford, WI • Full Repaint)" style="flex: 1 1 200px; padding: 9px 12px; font-size: 0.88rem;">
+                            <button type="button" class="btn-primary" onclick="window.createProjectAlbum()" style="width: auto; max-width: none; padding: 10px 18px; border: none; cursor: pointer; font-size: 0.82rem;">+ Create Project Album</button>
+                        </div>
+
+                        <div id="admin-albums-list" class="admin-albums-list"></div>
+                    </div>
+
                     <!-- BATCH UPLOAD FORM (FULL PROJECT GALLERY ONLY) -->
                     <div class="gallery-upload-card">
+                        <div style="margin-bottom: 10px;">
+                            <strong style="color: var(--primary); font-size: 0.86rem; text-transform: uppercase;">Batch Upload Photos to Gallery or Album</strong>
+                        </div>
                         <div class="gallery-upload-fields">
                             <div class="form-group" style="margin-bottom: 0;">
                                 <label for="gallery-upload-category">Category</label>
@@ -2321,26 +2443,33 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                                 </select>
                             </div>
                             <div class="form-group" style="margin-bottom: 0;">
-                                <label for="gallery-upload-stage">Job Stage (optional — pairs sliders)</label>
+                                <label for="gallery-upload-stage">Stage Label (optional)</label>
                                 <select id="gallery-upload-stage" class="form-control">
                                     <option value="">None</option>
-                                    <optgroup label="2-Stage Before / After">
-                                        <option value="Before">Before</option>
-                                        <option value="In Progress">In Progress</option>
-                                        <option value="After">After</option>
-                                    </optgroup>
-                                    <optgroup label="3-Stage Progression Slider">
-                                        <option value="Start">1. Start</option>
-                                        <option value="Middle">2. Middle</option>
-                                        <option value="End">3. End</option>
-                                    </optgroup>
+                                    <option value="Before">Before</option>
+                                    <option value="In Progress">In Progress</option>
+                                    <option value="After">After</option>
                                 </select>
                             </div>
                         </div>
 
-                        <div class="form-group" style="margin-bottom: 14px;">
-                            <label for="gallery-upload-caption">Project Title / Caption (match title + Start/Middle/End or Before/After for homepage slider)</label>
-                            <input type="text" id="gallery-upload-caption" class="form-control" placeholder="e.g. Kitchen Cabinets — West Bend, WI">
+                        <div class="gallery-upload-fields">
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label for="gallery-upload-album">Project Album / Group</label>
+                                <select id="gallery-upload-album" class="form-control" onchange="window.handleUploadAlbumSelectChange(this.value)">
+                                    <option value="">None (Standalone Photo)</option>
+                                    <option value="__new__">+ Create New Project Album...</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label for="gallery-upload-caption">Photo Caption (optional)</label>
+                                <input type="text" id="gallery-upload-caption" class="form-control" placeholder="e.g. Freshly sprayed upper cabinets">
+                            </div>
+                        </div>
+
+                        <div id="gallery-upload-new-album-wrap" class="form-group" style="display: none; margin-bottom: 12px;">
+                            <label for="gallery-upload-new-album-name">New Album Name (created on upload)</label>
+                            <input type="text" id="gallery-upload-new-album-name" class="form-control" placeholder="e.g. Kitchen Cabinet Refinishing — West Bend">
                         </div>
 
                         <div class="upload-dropzone-box" onclick="document.getElementById('gallery-img-file').click()" style="margin-bottom: 0;">
@@ -2361,25 +2490,37 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                         </div>
                     </div>
 
-                    <!-- CURRENT GALLERY PHOTOS + REORDER / BULK DELETE TOOLBAR -->
+                    <!-- CURRENT GALLERY PHOTOS + ALBUM FILTER / REORDER / BULK ACTIONS TOOLBAR -->
                     <div id="admin-gallery-busy-bar" class="admin-busy-bar" style="display: none;" role="status" aria-live="polite"></div>
                     <div class="gallery-manage-toolbar">
                         <div>
                             <h3 style="color: var(--primary); font-size: 0.95rem; margin: 0; text-transform: uppercase;">Full Gallery Photos (<span id="admin-photo-count">0</span>)</h3>
-                            <span style="font-size: 0.74rem; color: #94a3b8;">Tag <strong>Before/After</strong> or <strong>Start/Middle/End</strong> with matching Project Titles to build homepage sliders, or use <strong>Bulk Delete</strong> for one-commit cleanup.</span>
+                            <span style="font-size: 0.74rem; color: #94a3b8;">Assign photos to Project Albums, set Cover photos, tag <strong>Before / In Progress / After</strong>, or use <strong>Select / Bulk</strong> to group or delete in one commit.</span>
                         </div>
                         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                            <button type="button" id="btn-toggle-gallery-bulk" class="btn-toggle-manage" onclick="window.toggleGalleryBulkMode()">☑ Bulk Delete</button>
+                            <button type="button" id="btn-toggle-gallery-bulk" class="btn-toggle-manage" onclick="window.toggleGalleryBulkMode()">☑ Select / Bulk</button>
                             <button type="button" id="btn-toggle-reorder-mode" class="btn-toggle-manage" onclick="window.toggleGalleryReorderMode()">⇅ Reorder</button>
                             <button type="button" id="btn-save-gallery-order" class="btn-primary" onclick="window.saveGalleryOrderChanges()" style="display: none; padding: 7px 14px; font-size: 0.78rem; border: none; cursor: pointer; background: #22c55e; color: #fff;">💾 Save Order</button>
                         </div>
                     </div>
+                    <div id="admin-album-filter-bar" class="admin-album-filter-bar" aria-label="Filter gallery photos by project album"></div>
                     <div id="gallery-bulk-bar" class="admin-bulk-bar" style="display: none;">
-                        <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-                            <button type="button" class="btn-toggle-manage" onclick="window.selectAllGallery(true)" style="padding: 5px 10px; font-size: 0.72rem;">Select All</button>
-                            <button type="button" class="btn-toggle-manage" onclick="window.selectAllGallery(false)" style="padding: 5px 10px; font-size: 0.72rem;">Clear</button>
+                        <div style="display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 8px; flex-wrap: wrap;">
+                            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                                <button type="button" class="btn-toggle-manage" onclick="window.selectAllGallery(true)" style="padding: 5px 10px; font-size: 0.72rem;">Select All Shown</button>
+                                <button type="button" class="btn-toggle-manage" onclick="window.selectAllGallery(false)" style="padding: 5px 10px; font-size: 0.72rem;">Clear</button>
+                            </div>
+                            <button type="button" id="btn-bulk-delete-gallery" class="btn-bulk-danger" onclick="window.bulkDeleteGalleryPhotos()" disabled>🗑 Delete Selected (0)</button>
                         </div>
-                        <button type="button" id="btn-bulk-delete-gallery" class="btn-bulk-danger" onclick="window.bulkDeleteGalleryPhotos()" disabled>🗑 Delete Selected (0)</button>
+                        <div class="admin-bulk-group-row">
+                            <select id="bulk-album-select" class="admin-album-select" style="flex: 1 1 180px; width: auto; padding: 6px 8px; font-size: 0.76rem;" onchange="window.handleBulkAlbumSelectChange(this.value)">
+                                <option value="">Choose album to group into...</option>
+                                <option value="__new__">+ New Project Album...</option>
+                            </select>
+                            <input type="text" id="bulk-album-new-name" class="form-control" placeholder="New album name..." style="display: none; flex: 1 1 160px; width: auto; padding: 6px 8px; font-size: 0.78rem;">
+                            <button type="button" id="btn-bulk-group-album" class="btn-bulk-blue" onclick="window.bulkAssignPhotosToAlbum()" disabled>📁 Group into Album</button>
+                            <button type="button" id="btn-bulk-ungroup-album" class="btn-toggle-manage" onclick="window.bulkUngroupPhotos()" style="padding: 6px 10px; font-size: 0.72rem;" disabled>Ungroup</button>
+                        </div>
                     </div>
                     <div id="admin-gallery-manager-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 10px;"></div>
                 </section>
@@ -2425,7 +2566,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             "Wood & Handrails",
             "Drywall & Repairs"
         ];
-        const HOMEPAGE_HIGHLIGHT_LIMIT = 6;
+        const HOMEPAGE_HIGHLIGHT_LIMIT = 10;
         const GH_CONFIG_KEY = "kp_gh_gallery_config";
         const GALLERY_MANIFEST_PATH = "gallery.json";
 
@@ -2465,17 +2606,20 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             logoUrl: "",
             bannerActive: false,
             bannerText: "",
-            photos: []
+            photos: [],
+            albums: []
         };
 
-        // Manager 2 (Full Project Gallery — gallery.html only)
+        // Manager 2 (Full Project Gallery & Albums — gallery.html only)
         window.manifestPhotos = [];
+        window.manifestAlbums = [];
         window.pendingGalleryBatch = [];
         window.galleryReorderMode = false;
         window.galleryOrderDirty = false;
         window.galleryDirtySources = { github: false, cloud: false };
         window.galleryBulkMode = false;
         window.gallerySelectedSrcs = new Set();
+        window.adminAlbumFilter = "__all__";
 
         // Manager 1 (Homepage Featured Photos — index.html only)
         // null means not yet explicitly initialized in gallery.json; Array means explicitly managed
@@ -2485,11 +2629,13 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
         window.featuredBulkMode = false;
         window.featuredSelectedSrcs = new Set();
 
+        // Homepage lightbox state
+        window.homeLightboxPhotos = [];
+        window.homeLightboxIdx = 0;
+
         window.localPhotoPreviewMap = {};
 
-        const STAGE_2_LIST = ["Before", "In Progress", "After"];
-        const STAGE_3_LIST = ["Start", "Middle", "End"];
-        const JOB_STAGES = [...STAGE_2_LIST, ...STAGE_3_LIST];
+        const JOB_STAGES = ["Before", "In Progress", "After"];
 
         function setManagerBusy(manager, text) {
             const el = document.getElementById(manager === 'featured' ? 'admin-featured-busy-bar' : 'admin-gallery-busy-bar');
@@ -2507,20 +2653,14 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             if (rawStage === "") return "";
             const direct = String(rawStage || "").trim();
             if (direct) {
-                if (/^before$/i.test(direct)) return "Before";
-                if (/^in[\s_-]*progress$/i.test(direct)) return "In Progress";
-                if (/^after$/i.test(direct)) return "After";
-                if (/^start$/i.test(direct)) return "Start";
-                if (/^middle$/i.test(direct)) return "Middle";
-                if (/^end$/i.test(direct)) return "End";
+                if (/^(before|start)$/i.test(direct)) return "Before";
+                if (/^(in[\s_-]*progress|middle)$/i.test(direct)) return "In Progress";
+                if (/^(after|end)$/i.test(direct)) return "After";
             }
             const tagStr = String(rawTag || "").trim();
-            if (/\bin\s*progress\b/i.test(tagStr)) return "In Progress";
-            if (/\bbefore\b/i.test(tagStr)) return "Before";
-            if (/\bafter\b/i.test(tagStr)) return "After";
-            if (/\bstart\b/i.test(tagStr)) return "Start";
-            if (/\bmiddle\b/i.test(tagStr)) return "Middle";
-            if (/\bend\b/i.test(tagStr)) return "End";
+            if (/\b(in\s*progress|middle)\b/i.test(tagStr)) return "In Progress";
+            if (/\b(before|start)\b/i.test(tagStr)) return "Before";
+            if (/\b(after|end)\b/i.test(tagStr)) return "After";
             return "";
         }
 
@@ -2528,9 +2668,6 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             if (stage === "Before") return "before";
             if (stage === "In Progress") return "in-progress";
             if (stage === "After") return "after";
-            if (stage === "Start") return "start";
-            if (stage === "Middle") return "middle";
-            if (stage === "End") return "end";
             return "";
         }
 
@@ -2545,6 +2682,34 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             return "Interior";
         }
 
+        function normalizeAlbumName(name) {
+            return String(name || "").trim().replace(/\s+/g, " ");
+        }
+
+        function normalizeAlbumRecord(raw, idx) {
+            if (!raw || typeof raw !== "object") return null;
+            const name = normalizeAlbumName(raw.name || raw.title);
+            if (!name) return null;
+            return {
+                id: String(raw.id || `alb-${idx}-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`),
+                name,
+                category: normalizeCategory(raw.category, "", name),
+                subtitle: String(raw.subtitle || raw.description || "").trim(),
+                coverSrc: String(raw.coverSrc || "").trim()
+            };
+        }
+
+        function serializeAlbumRecord(a) {
+            const name = normalizeAlbumName(a.name || a.title);
+            return {
+                id: a.id || `alb-${Date.now()}`,
+                name,
+                category: normalizeCategory(a.category, "", name),
+                subtitle: String(a.subtitle || "").trim(),
+                coverSrc: String(a.coverSrc || "").trim()
+            };
+        }
+
         function normalizePhotoItem(raw, idx, source) {
             if (!raw || typeof raw !== "object") return null;
             const src = raw.src || raw.url || raw.image || "";
@@ -2552,6 +2717,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             const caption = (raw.caption || raw.title || (raw.tag && !/^(completed|before|after|in progress|start|middle|end)$/i.test(raw.tag) && !GALLERY_CATEGORIES.includes(raw.tag) ? raw.tag : "") || "").trim();
             const category = normalizeCategory(raw.category, raw.tag, caption);
             const stage = normalizeStage(raw.stage, raw.tag);
+            const album = normalizeAlbumName(raw.album || raw.projectGroup || "");
             return {
                 id: String(raw.id || `${source}-${idx}`),
                 src,
@@ -2560,6 +2726,8 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                 category,
                 stage,
                 caption,
+                album,
+                isAlbumCover: Boolean(raw.isAlbumCover),
                 tag: raw.tag || stage || category,
                 featured: raw.featured !== undefined ? Boolean(raw.featured) : true,
                 createdAt: raw.createdAt || "",
@@ -2588,15 +2756,72 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             return merged;
         }
 
+        function getMergedProjectAlbums(allGalleryPhotos) {
+            const photos = Array.isArray(allGalleryPhotos) ? allGalleryPhotos : getMergedGalleryPhotos();
+            const byKey = new Map();
+
+            const rawSources = [
+                ...(Array.isArray(window.manifestAlbums) ? window.manifestAlbums : []),
+                ...(Array.isArray(window.siteData.albums) ? window.siteData.albums : [])
+            ];
+
+            rawSources.forEach((raw, idx) => {
+                const norm = normalizeAlbumRecord(raw, idx);
+                if (!norm) return;
+                const key = norm.name.toLowerCase();
+                if (!byKey.has(key)) {
+                    byKey.set(key, { ...norm, photos: [] });
+                }
+            });
+
+            photos.forEach((p) => {
+                const albName = normalizeAlbumName(p.album);
+                if (!albName) return;
+                const key = albName.toLowerCase();
+                if (!byKey.has(key)) {
+                    byKey.set(key, {
+                        id: `alb-auto-${key.replace(/[^a-z0-9]+/g, '-')}`,
+                        name: albName,
+                        category: p.category || "Interior",
+                        subtitle: "",
+                        coverSrc: "",
+                        photos: []
+                    });
+                }
+                byKey.get(key).photos.push(p);
+            });
+
+            return Array.from(byKey.values()).map((alb) => {
+                let coverPhoto = null;
+                if (alb.coverSrc) {
+                    coverPhoto = alb.photos.find((p) => p.src === alb.coverSrc) || null;
+                }
+                if (!coverPhoto) {
+                    coverPhoto = alb.photos.find((p) => p.isAlbumCover) || null;
+                }
+                if (!coverPhoto) {
+                    coverPhoto = alb.photos.find((p) => p.stage === "After") || alb.photos[0] || null;
+                }
+                return {
+                    ...alb,
+                    coverDisplaySrc: coverPhoto ? coverPhoto.displaySrc : "",
+                    resolvedCoverSrc: coverPhoto ? coverPhoto.src : ""
+                };
+            });
+        }
+
         function serializePhotoRecord(p) {
-            return {
+            const rec = {
                 id: p.id || `photo-${Date.now()}`,
                 src: p.src || p.url || "",
                 category: normalizeCategory(p.category, p.tag, p.caption),
                 stage: normalizeStage(p.stage, p.tag),
                 caption: String(p.caption || "").trim(),
+                album: normalizeAlbumName(p.album || p.projectGroup || ""),
                 createdAt: p.createdAt || new Date().toISOString()
             };
+            if (p.isAlbumCover) rec.isAlbumCover = true;
+            return rec;
         }
 
         function getHomepageFeaturedPhotos() {
@@ -2784,11 +3009,12 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                     sha: file.sha,
                     updatedAt: parsed.updatedAt || "",
                     photos: Array.isArray(parsed.photos) ? parsed.photos : [],
+                    albums: Array.isArray(parsed.albums) ? parsed.albums : [],
                     featuredPhotos: Array.isArray(parsed.featuredPhotos) ? parsed.featuredPhotos : null
                 };
             } catch (e) {
                 if (e.status === 404 || String(e.message || "").toLowerCase().includes("not found")) {
-                    return { sha: null, updatedAt: "", photos: [], featuredPhotos: null };
+                    return { sha: null, updatedAt: "", photos: [], albums: [], featuredPhotos: null };
                 }
                 throw e;
             }
@@ -2802,6 +3028,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                 const latest = await fetchGithubManifestFile();
                 const patch = typeof patchOrBuilder === "function" ? (patchOrBuilder(latest) || {}) : (patchOrBuilder || {});
                 const nextPhotos = Array.isArray(patch.photos) ? patch.photos : latest.photos;
+                const nextAlbums = Array.isArray(patch.albums) ? patch.albums : latest.albums;
                 const nextFeatured = patch.featuredPhotos !== undefined
                     ? patch.featuredPhotos
                     : (Array.isArray(latest.featuredPhotos) ? latest.featuredPhotos : undefined);
@@ -2809,6 +3036,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                 const payloadObj = {
                     updatedAt: new Date().toISOString(),
                     categories: GALLERY_CATEGORIES,
+                    albums: nextAlbums.map(serializeAlbumRecord).filter((a) => a.name),
                     photos: nextPhotos.map(serializePhotoRecord)
                 };
                 if (Array.isArray(nextFeatured)) {
@@ -2830,6 +3058,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                     });
                     return {
                         photos: payloadObj.photos,
+                        albums: payloadObj.albums,
                         featuredPhotos: Array.isArray(payloadObj.featuredPhotos) ? payloadObj.featuredPhotos : null,
                         updatedAt: payloadObj.updatedAt
                     };
@@ -2855,11 +3084,12 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                         if (!res.ok) return null;
                         const data = await res.json();
                         if (Array.isArray(data)) {
-                            return { updatedAt: "", photos: data, featuredPhotos: null };
+                            return { updatedAt: "", photos: data, albums: [], featuredPhotos: null };
                         }
                         return {
                             updatedAt: data.updatedAt || "",
                             photos: Array.isArray(data.photos) ? data.photos : [],
+                            albums: Array.isArray(data.albums) ? data.albums : [],
                             featuredPhotos: Array.isArray(data.featuredPhotos) ? data.featuredPhotos : null
                         };
                     } catch {
@@ -2875,7 +3105,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                     return liveData;
                 }
             }
-            return staticData || { updatedAt: "", photos: [], featuredPhotos: null };
+            return staticData || { updatedAt: "", photos: [], albums: [], featuredPhotos: null };
         }
 
         async function fetchSiteData() {
@@ -2894,6 +3124,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                 })()
             ]);
             window.manifestPhotos = Array.isArray(manifestData?.photos) ? manifestData.photos : [];
+            window.manifestAlbums = Array.isArray(manifestData?.albums) ? manifestData.albums : [];
             window.manifestFeaturedPhotos = Array.isArray(manifestData?.featuredPhotos) ? manifestData.featuredPhotos : null;
             updateGithubConfigUI();
             renderSite();
@@ -2918,127 +3149,136 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                 .replace(/"/g, "&quot;");
         }
 
-        function renderDynamicProgressionSliders(allGalleryPhotos) {
-            const host = document.getElementById('dynamic-progression-sliders');
-            if (!host) return;
-            host.innerHTML = "";
-            if (!Array.isArray(allGalleryPhotos) || allGalleryPhotos.length < 2) return;
+        /* =========================================================
+           HOMEPAGE LIGHTBOX WITH NEXT / PREV & TOUCH SWIPE
+           ========================================================= */
+        function updateHomeLightboxView() {
+            const list = window.homeLightboxPhotos;
+            if (!list.length) return;
+            const photo = list[window.homeLightboxIdx];
+            if (!photo) return;
 
-            // Group gallery photos by non-empty Project Title / Caption (case-insensitive)
-            const groups = new Map();
-            allGalleryPhotos.forEach((p) => {
-                const title = String(p.caption || "").trim();
-                if (!title) return;
-                const key = title.toLowerCase();
-                if (!groups.has(key)) {
-                    groups.set(key, {
-                        title,
-                        category: p.category || "Interior",
-                        start: null,
-                        middle: null,
-                        end: null,
-                        before: null,
-                        after: null
-                    });
-                }
-                const g = groups.get(key);
-                if (p.stage === "Start" && !g.start) g.start = p;
-                else if (p.stage === "Middle" && !g.middle) g.middle = p;
-                else if (p.stage === "End" && !g.end) g.end = p;
-                else if (p.stage === "Before" && !g.before) g.before = p;
-                else if (p.stage === "After" && !g.after) g.after = p;
-            });
+            const cleanCap = String(photo.caption || "").trim();
+            const isRedundantCap = !cleanCap || cleanCap.toLowerCase() === String(photo.category || "").trim().toLowerCase();
 
-            let renderedAny = false;
-            groups.forEach((g) => {
-                if (g.start && g.middle && g.end) {
-                    // 3-Stage Start -> Middle -> End Interactive Progression Card
-                    const card = document.createElement('article');
-                    card.className = 'ba-card stage3-card';
-                    card.dataset.stage3Slider = 'true';
-                    card.dataset.dynamicSlider = '3stage';
-                    card.innerHTML = `
-                        <div class="ba-header">
-                            <h4 class="ba-header-title">${escapeHtml(g.title)} • Start → Middle → End</h4>
-                            <span class="ba-header-hint">◀ Scrub 3 stages or tap pills ▶</span>
-                        </div>
-                        <div class="stage3-stage-wrap">
-                            <div class="stage3-stage">
-                                <img src="${escapeHtml(g.start.displaySrc)}" alt="${escapeHtml(g.title)} — Start" class="ba-img-layer" loading="lazy">
-                                <div class="stage3-clip stage3-middle-clip">
-                                    <img src="${escapeHtml(g.middle.displaySrc)}" alt="${escapeHtml(g.title)} — Middle" class="ba-img-layer" loading="lazy">
-                                </div>
-                                <div class="stage3-clip stage3-end-clip">
-                                    <img src="${escapeHtml(g.end.displaySrc)}" alt="${escapeHtml(g.title)} — End" class="ba-img-layer" loading="lazy">
-                                </div>
-                                <span class="ba-label stage3-corner-left" hidden></span>
-                                <span class="ba-label stage3-corner-right" hidden></span>
-                                <span class="stage3-active-pill">1. Start</span>
-                                <div class="ba-divider stage3-divider" aria-hidden="true" hidden></div>
-                                <div class="ba-handle stage3-handle" aria-hidden="true" hidden>↔</div>
-                            </div>
-                        </div>
-                        <div class="stage3-controls">
-                            <div class="stage3-scrub-row">
-                                <input type="range" class="stage3-range" min="0" max="100" value="0" aria-label="Scrub ${escapeHtml(g.title)} from Start to Middle to End">
-                                <div class="stage3-ticks">
-                                    <span>0% Start</span>
-                                    <span>50% Middle</span>
-                                    <span>100% End</span>
-                                </div>
-                            </div>
-                            <div class="stage3-pills" role="group" aria-label="Select project stage">
-                                <button type="button" class="stage3-pill active" data-stage3-target="0">1. Start</button>
-                                <button type="button" class="stage3-pill" data-stage3-target="50">2. Middle</button>
-                                <button type="button" class="stage3-pill" data-stage3-target="100">3. End</button>
-                            </div>
-                        </div>
-                        <div class="ba-footer">
-                            <span class="ba-cat-pill">${escapeHtml(g.category)}</span>
-                            <span class="ba-caption-text">${escapeHtml(g.title)} — 3-Stage Progression</span>
-                        </div>
-                    `;
-                    host.appendChild(card);
-                    renderedAny = true;
+            document.getElementById("lightbox-img").src = photo.displaySrc;
+            document.getElementById("lightbox-img").alt = !isRedundantCap ? cleanCap : photo.category;
+            document.getElementById("lightbox-counter").textContent = `${window.homeLightboxIdx + 1} / ${list.length}`;
+            document.getElementById("lightbox-cat-pill").textContent = photo.category;
+
+            const stageEl = document.getElementById("lightbox-stage-pill");
+            if (stageEl) {
+                if (photo.stage) {
+                    stageEl.textContent = photo.stage;
+                    stageEl.className = `lightbox-stage-pill stage-${stageCssSlug(photo.stage)}`;
+                    stageEl.hidden = false;
                 } else {
-                    const beforeImg = g.before || g.start;
-                    const afterImg = g.after || g.end;
-                    if (beforeImg && afterImg) {
-                        // 2-Stage Before / After Interactive Comparison Card
-                        const card = document.createElement('article');
-                        card.className = 'ba-card';
-                        card.dataset.baSlider = 'true';
-                        card.dataset.dynamicSlider = '2stage';
-                        card.innerHTML = `
-                            <div class="ba-header">
-                                <h4 class="ba-header-title">${escapeHtml(g.title)} • Before &amp; After</h4>
-                                <span class="ba-header-hint">◀ Drag slider to compare ▶</span>
-                            </div>
-                            <div class="ba-stage">
-                                <img src="${escapeHtml(afterImg.displaySrc)}" alt="${escapeHtml(g.title)} — After" class="ba-img-layer" loading="lazy">
-                                <div class="ba-before-clip">
-                                    <img src="${escapeHtml(beforeImg.displaySrc)}" alt="${escapeHtml(g.title)} — Before" class="ba-img-layer" loading="lazy">
-                                </div>
-                                <span class="ba-label ba-label-before">Before</span>
-                                <span class="ba-label ba-label-after">After</span>
-                                <div class="ba-divider" aria-hidden="true"></div>
-                                <div class="ba-handle" aria-hidden="true">↔</div>
-                                <input type="range" class="ba-range-input" min="0" max="100" value="50" aria-label="Compare before and after ${escapeHtml(g.title)}">
-                            </div>
-                            <div class="ba-footer">
-                                <span class="ba-cat-pill">${escapeHtml(g.category)}</span>
-                                <span class="ba-caption-text">${escapeHtml(g.title)}</span>
-                            </div>
-                        `;
-                        host.appendChild(card);
-                        renderedAny = true;
-                    }
+                    stageEl.textContent = "";
+                    stageEl.className = "lightbox-stage-pill";
+                    stageEl.hidden = true;
                 }
+            }
+
+            const capText = !isRedundantCap ? cleanCap : (photo.album || "");
+            document.getElementById("lightbox-caption").textContent = capText;
+
+            const showArrows = list.length > 1;
+            document.getElementById("lightbox-prev").hidden = !showArrows;
+            document.getElementById("lightbox-next").hidden = !showArrows;
+        }
+
+        window.openHomeLightbox = function(idx) {
+            if (!window.homeLightboxPhotos.length) return;
+            window.homeLightboxIdx = ((idx % window.homeLightboxPhotos.length) + window.homeLightboxPhotos.length) % window.homeLightboxPhotos.length;
+            updateHomeLightboxView();
+            document.getElementById("lightbox").hidden = false;
+            document.body.style.overflow = "hidden";
+        };
+
+        window.closeHomeLightbox = function() {
+            document.getElementById("lightbox").hidden = true;
+            document.body.style.overflow = "";
+        };
+
+        window.stepHomeLightbox = function(delta) {
+            if (window.homeLightboxPhotos.length <= 1) return;
+            window.homeLightboxIdx = (window.homeLightboxIdx + delta + window.homeLightboxPhotos.length) % window.homeLightboxPhotos.length;
+            updateHomeLightboxView();
+        };
+
+        function setupHomeLightboxControls() {
+            const lb = document.getElementById("lightbox");
+            if (!lb || lb.dataset.bound === "true") return;
+            lb.dataset.bound = "true";
+
+            document.getElementById("lightbox-close")?.addEventListener("click", window.closeHomeLightbox);
+            document.getElementById("lightbox-prev")?.addEventListener("click", (e) => {
+                e.stopPropagation();
+                window.stepHomeLightbox(-1);
+            });
+            document.getElementById("lightbox-next")?.addEventListener("click", (e) => {
+                e.stopPropagation();
+                window.stepHomeLightbox(1);
+            });
+            lb.addEventListener("click", (e) => {
+                if (e.target === lb) window.closeHomeLightbox();
             });
 
-            if (renderedAny && typeof window.initInteractiveSliders === "function") {
-                window.initInteractiveSliders(host);
+            document.addEventListener("keydown", (e) => {
+                if (lb.hidden) return;
+                if (e.key === "Escape") window.closeHomeLightbox();
+                else if (e.key === "ArrowLeft") window.stepHomeLightbox(-1);
+                else if (e.key === "ArrowRight") window.stepHomeLightbox(1);
+            });
+
+            let sx = 0;
+            let sy = 0;
+            lb.addEventListener("touchstart", (e) => {
+                if (!e.touches || !e.touches[0]) return;
+                sx = e.touches[0].clientX;
+                sy = e.touches[0].clientY;
+            }, { passive: true });
+            lb.addEventListener("touchend", (e) => {
+                if (!e.changedTouches || !e.changedTouches[0]) return;
+                const dx = e.changedTouches[0].clientX - sx;
+                const dy = e.changedTouches[0].clientY - sy;
+                if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+                    if (dx < 0) window.stepHomeLightbox(1);
+                    else window.stepHomeLightbox(-1);
+                }
+            }, { passive: true });
+        }
+
+        function syncAlbumDropdownOptions(albums) {
+            const uploadSel = document.getElementById("gallery-upload-album");
+            if (uploadSel) {
+                const prevVal = uploadSel.value;
+                uploadSel.innerHTML = `<option value="">None (Standalone Photo)</option>`
+                    + albums.map((a) => `<option value="${escapeHtml(a.name)}">📁 ${escapeHtml(a.name)} (${a.photos.length})</option>`).join("")
+                    + `<option value="__new__">+ Create New Project Album...</option>`;
+                if (prevVal && (prevVal === "__new__" || albums.some((a) => a.name === prevVal))) {
+                    uploadSel.value = prevVal;
+                }
             }
+
+            const bulkSel = document.getElementById("bulk-album-select");
+            if (bulkSel) {
+                const prevBulk = bulkSel.value;
+                bulkSel.innerHTML = `<option value="">Choose album to group into...</option>`
+                    + albums.map((a) => `<option value="${escapeHtml(a.name)}">📁 ${escapeHtml(a.name)} (${a.photos.length})</option>`).join("")
+                    + `<option value="__new__">+ New Project Album...</option>`;
+                if (prevBulk && (prevBulk === "__new__" || albums.some((a) => a.name === prevBulk))) {
+                    bulkSel.value = prevBulk;
+                }
+            }
+        }
+
+        function getFilteredAdminGalleryPhotos(allGalleryPhotos) {
+            const filter = window.adminAlbumFilter || "__all__";
+            if (filter === "__all__") return allGalleryPhotos;
+            if (filter === "__ungrouped__") return allGalleryPhotos.filter((p) => !p.album);
+            const targetKey = filter.toLowerCase();
+            return allGalleryPhotos.filter((p) => String(p.album || "").toLowerCase() === targetKey);
         }
 
         window.renderSite = function() {
@@ -3091,12 +3331,13 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             document.getElementById('edit-banner-active').checked = !!window.siteData.bannerActive;
             document.getElementById('edit-banner-text').value = window.siteData.bannerText || "";
 
-            // 1) Render Dynamic 2-Stage & 3-Stage Progression Sliders + Homepage Featured Highlight Photos
+            // 1) Render Homepage Featured Highlight Photos (capped at up to 10)
             const grid = document.getElementById('photo-grid');
             const allGalleryPhotos = getMergedGalleryPhotos();
+            const allAlbums = getMergedProjectAlbums(allGalleryPhotos);
+            const populatedAlbums = allAlbums.filter((a) => a.photos.length > 0);
             const homepageHighlights = getHomepageFeaturedPhotos();
-
-            renderDynamicProgressionSliders(allGalleryPhotos);
+            window.homeLightboxPhotos = homepageHighlights;
 
             const fullGalleryBtn = document.querySelector('[data-view-full-gallery="true"]');
             if (fullGalleryBtn) {
@@ -3104,19 +3345,31 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                     ? `View Full Project Gallery (${allGalleryPhotos.length}) →`
                     : "View Full Project Gallery →";
             }
+            const ctaSub = document.getElementById('gallery-cta-sub');
+            if (ctaSub) {
+                if (populatedAlbums.length > 0) {
+                    ctaSub.textContent = `${populatedAlbums.length} Project ${populatedAlbums.length === 1 ? 'Album' : 'Albums'} • ${allGalleryPhotos.length} Total ${allGalleryPhotos.length === 1 ? 'Photo' : 'Photos'} on our dedicated Gallery page`;
+                } else if (allGalleryPhotos.length > 0) {
+                    ctaSub.textContent = `See all ${allGalleryPhotos.length} project photos organized by category & project album`;
+                }
+            }
 
             if (homepageHighlights.length > 0) {
                 grid.innerHTML = "";
-                homepageHighlights.forEach((p) => {
+                homepageHighlights.forEach((p, idx) => {
                     const cleanCap = String(p.caption || '').trim();
                     const isRedundantCap = !cleanCap || cleanCap.toLowerCase() === String(p.category || '').trim().toLowerCase();
                     const fig = document.createElement('figure');
                     fig.className = 'photo-tile';
-                    fig.onclick = () => {
-                        document.getElementById('lightbox-img').src = p.displaySrc;
-                        const labelParts = [p.category, p.stage, isRedundantCap ? '' : cleanCap].filter(Boolean);
-                        document.getElementById('lightbox-caption').textContent = labelParts.join(' • ');
-                        document.getElementById('lightbox').hidden = false;
+                    fig.setAttribute('tabindex', '0');
+                    fig.setAttribute('role', 'button');
+                    fig.setAttribute('aria-label', `View ${!isRedundantCap ? cleanCap : p.category} photo`);
+                    fig.onclick = () => window.openHomeLightbox(idx);
+                    fig.onkeydown = (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            window.openHomeLightbox(idx);
+                        }
                     };
 
                     const badge = document.createElement('span');
@@ -3148,10 +3401,10 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                     grid.appendChild(fig);
                 });
             } else {
-                grid.innerHTML = '<div style="grid-column: 1 / -1; text-align: center; padding: 30px; color: #777; border: 1px dashed #444;">Add featured highlight photos in Krueger Command Portal → Homepage Featured.</div>';
+                grid.innerHTML = '<div style="grid-column: 1 / -1; text-align: center; padding: 30px; color: #777; border: 1px dashed #444;">Add up to 10 featured highlight photos in Krueger Command Portal → Homepage Featured.</div>';
             }
 
-            // 2) Render Admin Manager 1 — "Homepage Featured Photos" (index.html only)
+            // 2) Render Admin Manager 1 — "Homepage Featured Photos" (index.html only, up to 10)
             const featuredCountEl = document.getElementById('admin-featured-count');
             if (featuredCountEl) featuredCountEl.textContent = `${homepageHighlights.length} / ${HOMEPAGE_HIGHLIGHT_LIMIT}`;
 
@@ -3160,7 +3413,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             if (featuredSlotsEl) {
                 featuredSlotsEl.textContent = slotsLeft > 0
                     ? `${slotsLeft} slot${slotsLeft === 1 ? '' : 's'} available`
-                    : "6 / 6 slots full — remove one to add another";
+                    : `${HOMEPAGE_HIGHLIGHT_LIMIT} / ${HOMEPAGE_HIGHLIGHT_LIMIT} slots full — remove one to add another`;
             }
 
             const saveFeaturedOrderBtn = document.getElementById('btn-save-featured-order');
@@ -3189,7 +3442,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             if (adminFeaturedGrid) {
                 adminFeaturedGrid.innerHTML = "";
                 if (homepageHighlights.length === 0) {
-                    adminFeaturedGrid.innerHTML = '<p style="color:#8893a2; font-size:0.86rem; grid-column: 1/-1; margin: 8px 0;">No standalone featured photos selected yet. Upload new photos above or pick from your Full Project Gallery.</p>';
+                    adminFeaturedGrid.innerHTML = '<p style="color:#8893a2; font-size:0.86rem; grid-column: 1/-1; margin: 8px 0;">No featured photos selected yet. Upload new photos above or pick up to 10 from your Full Project Gallery.</p>';
                 } else {
                     homepageHighlights.forEach((p, idx) => {
                         const canMoveLeft = idx > 0;
@@ -3234,18 +3487,19 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                 pickerGrid.innerHTML = "";
                 const activeFeaturedSrcs = new Set(homepageHighlights.map((p) => p.src));
                 if (allGalleryPhotos.length === 0) {
-                    pickerGrid.innerHTML = '<p style="color:#8893a2; font-size:0.8rem; grid-column: 1/-1; margin: 4px 0;">Upload photos in Full Project Gallery first to pick them here.</p>';
+                    pickerGrid.innerHTML = '<p style="color:#8893a2; font-size:0.8rem; grid-column: 1/-1; margin: 4px 0;">Upload photos in Gallery &amp; Albums first to pick them here.</p>';
                 } else {
                     allGalleryPhotos.forEach((p, gIdx) => {
                         const alreadyFeatured = activeFeaturedSrcs.has(p.src);
                         const atLimit = homepageHighlights.length >= HOMEPAGE_HIGHLIGHT_LIMIT;
                         const item = document.createElement('div');
                         item.className = `featured-picker-item${alreadyFeatured ? ' is-selected' : ''}`;
+                        const metaText = [p.category, p.album ? `📁 ${p.album}` : '', p.caption].filter(Boolean).join(' • ');
                         item.innerHTML = `
                             <img src="${escapeHtml(p.displaySrc)}" alt="${escapeHtml(p.caption || p.category)}" loading="lazy">
-                            <div class="featured-picker-meta">${escapeHtml(p.category)}${p.caption ? ` • ${escapeHtml(p.caption)}` : ''}</div>
+                            <div class="featured-picker-meta">${escapeHtml(metaText)}</div>
                             <button type="button" class="admin-mini-btn${alreadyFeatured ? ' gold' : ''}" data-pick-gallery-idx="${gIdx}" ${alreadyFeatured || atLimit ? 'disabled style="opacity:0.55;cursor:not-allowed;"' : ''}>
-                                ${alreadyFeatured ? '✓ On Homepage' : (atLimit ? '6/6 Full' : '+ Add to Homepage')}
+                                ${alreadyFeatured ? '✓ On Homepage' : (atLimit ? `${HOMEPAGE_HIGHLIGHT_LIMIT}/${HOMEPAGE_HIGHLIGHT_LIMIT} Full` : '+ Add to Homepage')}
                             </button>
                         `;
                         const btn = item.querySelector('button');
@@ -3257,9 +3511,93 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                 }
             }
 
-            // 3) Render Admin Manager 2 — "Full Project Gallery" (gallery.html only)
+            // 3) Render Admin Manager 2 — "Full Project Gallery & Albums" (gallery.html only)
+            const albumCountEl = document.getElementById('admin-album-count');
+            if (albumCountEl) albumCountEl.textContent = String(allAlbums.length);
+
+            syncAlbumDropdownOptions(allAlbums);
+
+            const albumsListEl = document.getElementById('admin-albums-list');
+            if (albumsListEl) {
+                albumsListEl.innerHTML = "";
+                if (allAlbums.length === 0) {
+                    albumsListEl.innerHTML = '<p style="color:#8893a2; font-size:0.78rem; grid-column:1/-1; margin:4px 0 0;">No project albums yet. Tap a preset above or type a job name to group photos into swipeable album cards on gallery.html.</p>';
+                } else {
+                    allAlbums.forEach((alb) => {
+                        const isFiltered = String(window.adminAlbumFilter || "").toLowerCase() === alb.name.toLowerCase();
+                        const card = document.createElement('div');
+                        card.className = `admin-album-card${isFiltered ? ' is-active-filter' : ''}`;
+                        card.dataset.adminAlbumCard = alb.name;
+                        const thumbHtml = alb.coverDisplaySrc
+                            ? `<img src="${escapeHtml(alb.coverDisplaySrc)}" alt="${escapeHtml(alb.name)}" class="admin-album-thumb" loading="lazy">`
+                            : `<div class="admin-album-thumb">📁</div>`;
+                        card.innerHTML = `
+                            <div class="admin-album-card-top">
+                                ${thumbHtml}
+                                <div class="admin-album-info">
+                                    <div class="admin-album-title" title="${escapeHtml(alb.name)}">${escapeHtml(alb.name)}</div>
+                                    <div class="admin-album-meta">
+                                        <span class="admin-album-cat-pill">${escapeHtml(alb.category)}</span>
+                                        <span>•</span>
+                                        <span>${alb.photos.length} ${alb.photos.length === 1 ? 'Photo' : 'Photos'}</span>
+                                    </div>
+                                    ${alb.subtitle ? `<div style="font-size:0.65rem; color:#94a3b8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(alb.subtitle)}</div>` : ''}
+                                </div>
+                            </div>
+                            <div class="admin-photo-actions">
+                                <button type="button" class="admin-mini-btn${isFiltered ? ' gold' : ''}" data-album-filter-btn="true">${isFiltered ? '✓ Filtered' : 'View Photos'}</button>
+                                <button type="button" class="admin-mini-btn" data-album-edit-btn="true">✎ Edit</button>
+                                <button type="button" class="admin-mini-btn danger" data-album-dissolve-btn="true" title="Remove album grouping (keeps photos)">Ungroup</button>
+                            </div>
+                        `;
+                        card.querySelector('[data-album-filter-btn]')?.addEventListener('click', () => {
+                            window.setAdminAlbumFilter(isFiltered ? '__all__' : alb.name);
+                        });
+                        card.querySelector('[data-album-edit-btn]')?.addEventListener('click', () => {
+                            window.editProjectAlbum(alb.name);
+                        });
+                        card.querySelector('[data-album-dissolve-btn]')?.addEventListener('click', () => {
+                            window.dissolveProjectAlbum(alb.name);
+                        });
+                        albumsListEl.appendChild(card);
+                    });
+                }
+            }
+
+            // Album Filter Pills bar above the admin photo grid
+            if (window.adminAlbumFilter !== "__all__" && window.adminAlbumFilter !== "__ungrouped__") {
+                const stillExists = allAlbums.some((a) => a.name.toLowerCase() === String(window.adminAlbumFilter).toLowerCase());
+                if (!stillExists) window.adminAlbumFilter = "__all__";
+            }
+
+            const filterBar = document.getElementById('admin-album-filter-bar');
+            const ungroupedCount = allGalleryPhotos.filter((p) => !p.album).length;
+            if (filterBar) {
+                filterBar.innerHTML = "";
+                const pills = [
+                    { key: "__all__", label: `All (${allGalleryPhotos.length})` },
+                    { key: "__ungrouped__", label: `Ungrouped (${ungroupedCount})` },
+                    ...allAlbums.map((a) => ({ key: a.name, label: `📁 ${a.name} (${a.photos.length})` }))
+                ];
+                pills.forEach((pill) => {
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    const isActive = String(window.adminAlbumFilter).toLowerCase() === String(pill.key).toLowerCase();
+                    btn.className = `admin-album-filter-pill${isActive ? " active" : ""}`;
+                    btn.textContent = pill.label;
+                    btn.addEventListener("click", () => window.setAdminAlbumFilter(pill.key));
+                    filterBar.appendChild(btn);
+                });
+            }
+
+            const visibleAdminPhotos = getFilteredAdminGalleryPhotos(allGalleryPhotos);
+
             const adminCountEl = document.getElementById('admin-photo-count');
-            if (adminCountEl) adminCountEl.textContent = String(allGalleryPhotos.length);
+            if (adminCountEl) {
+                adminCountEl.textContent = window.adminAlbumFilter === "__all__"
+                    ? String(allGalleryPhotos.length)
+                    : `${visibleAdminPhotos.length} / ${allGalleryPhotos.length}`;
+            }
 
             const toggleBtn = document.getElementById('btn-toggle-reorder-mode');
             if (toggleBtn) {
@@ -3270,7 +3608,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             const bulkBtnToggle = document.getElementById('btn-toggle-gallery-bulk');
             if (bulkBtnToggle) {
                 bulkBtnToggle.classList.toggle('active', window.galleryBulkMode);
-                bulkBtnToggle.textContent = window.galleryBulkMode ? "✓ Done Selecting" : "☑ Bulk Delete";
+                bulkBtnToggle.textContent = window.galleryBulkMode ? "✓ Done Selecting" : "☑ Select / Bulk";
             }
 
             const galleryBulkBar = document.getElementById('gallery-bulk-bar');
@@ -3283,30 +3621,50 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                 galleryBulkDeleteBtn.disabled = galleryBulkCount === 0;
                 galleryBulkDeleteBtn.textContent = `🗑 Delete Selected (${galleryBulkCount})`;
             }
+            const galleryBulkGroupBtn = document.getElementById('btn-bulk-group-album');
+            if (galleryBulkGroupBtn) {
+                galleryBulkGroupBtn.disabled = galleryBulkCount === 0;
+                galleryBulkGroupBtn.textContent = galleryBulkCount > 0 ? `📁 Group ${galleryBulkCount} into Album` : "📁 Group into Album";
+            }
+            const galleryBulkUngroupBtn = document.getElementById('btn-bulk-ungroup-album');
+            if (galleryBulkUngroupBtn) {
+                galleryBulkUngroupBtn.disabled = galleryBulkCount === 0;
+            }
 
             const saveOrderBtn = document.getElementById('btn-save-gallery-order');
             if (saveOrderBtn) {
                 saveOrderBtn.style.display = window.galleryOrderDirty ? "inline-flex" : "none";
             }
 
+            // Map resolved cover per album for quick Cover badge lookup
+            const albumCoverByKey = new Map();
+            allAlbums.forEach((a) => {
+                albumCoverByKey.set(a.name.toLowerCase(), a.resolvedCoverSrc);
+            });
+
             const adminGrid = document.getElementById('admin-gallery-manager-grid');
             if (adminGrid) {
                 adminGrid.innerHTML = "";
-                if (allGalleryPhotos.length === 0) {
-                    adminGrid.innerHTML = '<p style="color:#8893a2; font-size:0.86rem; grid-column: 1/-1; margin: 8px 0;">No gallery photos published yet. Tap above to upload photos from your phone.</p>';
+                if (visibleAdminPhotos.length === 0) {
+                    adminGrid.innerHTML = `<p style="color:#8893a2; font-size:0.86rem; grid-column: 1/-1; margin: 8px 0;">${
+                        allGalleryPhotos.length === 0
+                            ? "No gallery photos published yet. Tap above to upload photos from your phone."
+                            : "No photos in this album filter yet. Select photos via Batch Upload or assign existing photos to this album."
+                    }</p>`;
                 } else {
-                    allGalleryPhotos.forEach((p, listIdx) => {
+                    visibleAdminPhotos.forEach((p, listIdx) => {
                         const sourceArr = p.source === "github" ? window.manifestPhotos : window.siteData.photos;
                         const canMoveLeft = p.sourceIdx > 0;
                         const canMoveRight = p.sourceIdx < sourceArr.length - 1;
                         const isChecked = window.gallerySelectedSrcs.has(p.src);
+                        const isCover = Boolean(p.album && albumCoverByKey.get(p.album.toLowerCase()) === p.src);
                         const card = document.createElement('div');
                         card.className = `admin-photo-card${window.galleryReorderMode ? ' reorder-active' : ''}${isChecked ? ' is-bulk-selected' : ''}`;
                         card.dataset.adminPhotoCard = p.id;
 
-                        const renderStageRow = (list, label) => `
-                            <div class="admin-stage-row" role="group" aria-label="${label}">
-                                ${list.map((st) => {
+                        const stagePillsHtml = `
+                            <div class="admin-stage-row" role="group" aria-label="Job stage labels">
+                                ${JOB_STAGES.map((st) => {
                                     const slug = stageCssSlug(st);
                                     const isActive = p.stage === st;
                                     return `<button type="button" data-stage-pill="${escapeHtml(st)}" aria-pressed="${isActive ? 'true' : 'false'}" class="admin-stage-pill${isActive ? ` active-${slug}` : ''}" onclick="window.toggleGalleryStage('${p.source}', ${p.sourceIdx}, '${st}')">${escapeHtml(st)}</button>`;
@@ -3314,9 +3672,9 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                             </div>
                         `;
 
-                        const stagePillsHtml =
-                            renderStageRow(STAGE_2_LIST, "2-stage job tags") +
-                            renderStageRow(STAGE_3_LIST, "3-stage progression tags");
+                        const coverBtnHtml = p.album && !isCover
+                            ? `<button type="button" class="admin-mini-btn gold" onclick="window.setGalleryPhotoAsAlbumCover('${p.source}', ${p.sourceIdx})" title="Use as cover photo for ${escapeHtml(p.album)}">★ Cover</button>`
+                            : '';
 
                         const actionHtml = window.galleryReorderMode
                             ? `
@@ -3325,6 +3683,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                                 <button type="button" class="admin-mini-btn danger" onclick="window.deleteGalleryPhoto('${p.source}', ${p.sourceIdx}, this)">Delete</button>
                               `
                             : `
+                                ${coverBtnHtml}
                                 <button type="button" class="admin-mini-btn danger" onclick="window.deleteGalleryPhoto('${p.source}', ${p.sourceIdx}, this)">🗑 Delete</button>
                               `;
 
@@ -3332,23 +3691,44 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                             `<option value="${escapeHtml(c)}"${c === p.category ? ' selected' : ''}>${escapeHtml(c)}</option>`
                         ).join('');
 
+                        const albumOptionsHtml = `<option value=""${!p.album ? ' selected' : ''}>No Album (Standalone)</option>`
+                            + allAlbums.map((a) => {
+                                const sel = p.album && a.name.toLowerCase() === p.album.toLowerCase() ? ' selected' : '';
+                                return `<option value="${escapeHtml(a.name)}"${sel}>📁 ${escapeHtml(a.name)}</option>`;
+                            }).join('')
+                            + `<option value="__new__">+ New Project Album...</option>`;
+
                         const bulkCheckHtml = window.galleryBulkMode
-                            ? `<label class="admin-bulk-check-wrap" title="Select for bulk delete"><input type="checkbox" data-gallery-bulk-check="${listIdx}" ${isChecked ? 'checked' : ''}><span>Select</span></label>`
+                            ? `<label class="admin-bulk-check-wrap" title="Select for bulk action"><input type="checkbox" data-gallery-bulk-check="${listIdx}" ${isChecked ? 'checked' : ''}><span>Select</span></label>`
                             : '';
 
                         card.innerHTML = `
                             ${bulkCheckHtml}
-                            <img src="${escapeHtml(p.displaySrc)}" alt="${escapeHtml(p.caption || p.category)}" class="admin-photo-thumb" loading="lazy">
+                            <div class="admin-photo-thumb-wrap">
+                                <img src="${escapeHtml(p.displaySrc)}" alt="${escapeHtml(p.caption || p.category)}" class="admin-photo-thumb" loading="lazy">
+                                ${isCover ? '<span class="admin-cover-badge">★ Cover</span>' : ''}
+                            </div>
                             <div style="display:flex; align-items:center; justify-content:space-between; gap:4px;">
                                 <select aria-label="Photo category" onchange="window.updateGalleryPhotoCategory('${p.source}', ${p.sourceIdx}, this.value)" style="flex:1; min-width:0; background:#181e26; color:var(--primary); border:1px solid #303946; border-radius:4px; padding:2px 4px; font-size:0.66rem; font-weight:800; text-transform:uppercase;">
                                     ${catOptionsHtml}
                                 </select>
                                 <span style="font-size:0.58rem; color:#94a3b8; font-weight:700; flex-shrink:0;">${p.source === 'github' ? 'REPO' : 'CLOUD'}</span>
                             </div>
-                            <input type="text" class="admin-caption-input" value="${escapeHtml(p.caption || '')}" placeholder="Project title / caption..." aria-label="Gallery photo caption" onchange="window.updateGalleryPhotoCaption('${p.source}', ${p.sourceIdx}, this.value)">
+                            <select class="admin-album-select" aria-label="Project album" data-photo-album-select="true">
+                                ${albumOptionsHtml}
+                            </select>
+                            <input type="text" class="admin-caption-input" value="${escapeHtml(p.caption || '')}" placeholder="Photo caption (optional)..." aria-label="Gallery photo caption" onchange="window.updateGalleryPhotoCaption('${p.source}', ${p.sourceIdx}, this.value)">
                             ${stagePillsHtml}
                             <div class="admin-photo-actions">${actionHtml}</div>
                         `;
+
+                        const albSelectEl = card.querySelector('[data-photo-album-select]');
+                        if (albSelectEl) {
+                            albSelectEl.addEventListener('change', (e) => {
+                                window.updateGalleryPhotoAlbum(p.source, p.sourceIdx, e.target.value);
+                            });
+                        }
+
                         if (window.galleryBulkMode) {
                             const chk = card.querySelector(`[data-gallery-bulk-check="${listIdx}"]`);
                             if (chk) {
@@ -3916,12 +4296,45 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             renderPendingGalleryBatch();
         };
 
+        function upsertAlbumInArray(albumsArr, name, category, subtitle = "", coverSrc = "") {
+            const cleanName = normalizeAlbumName(name);
+            if (!cleanName) return Array.isArray(albumsArr) ? [...albumsArr] : [];
+            const list = (Array.isArray(albumsArr) ? albumsArr : []).map((a) => ({ ...a }));
+            const key = cleanName.toLowerCase();
+            const existing = list.find((a) => normalizeAlbumName(a.name || a.title).toLowerCase() === key);
+            if (existing) {
+                if (category && !existing.category) existing.category = normalizeCategory(category, "", cleanName);
+                if (subtitle && !existing.subtitle) existing.subtitle = subtitle;
+                if (coverSrc) existing.coverSrc = coverSrc;
+            } else {
+                list.unshift(serializeAlbumRecord({
+                    id: `alb-${Date.now()}`,
+                    name: cleanName,
+                    category: normalizeCategory(category, "", cleanName),
+                    subtitle,
+                    coverSrc
+                }));
+            }
+            return list;
+        }
+
         window.confirmAndSaveGalleryBatch = async function() {
             if (!window.pendingGalleryBatch.length) return alert("Select at least one photo first.");
 
             const category = document.getElementById('gallery-upload-category')?.value || "Interior";
             const stage = normalizeStage(document.getElementById('gallery-upload-stage')?.value || "", "");
             const caption = (document.getElementById('gallery-upload-caption')?.value || "").trim();
+            const albumSelVal = document.getElementById('gallery-upload-album')?.value || "";
+            let albumName = "";
+            if (albumSelVal === "__new__") {
+                albumName = normalizeAlbumName(document.getElementById('gallery-upload-new-album-name')?.value || "");
+                if (!albumName) {
+                    return alert("Please enter a name for the new Project Album, or choose 'None (Standalone Photo)'.");
+                }
+            } else {
+                albumName = normalizeAlbumName(albumSelVal);
+            }
+
             const btn = document.getElementById('btn-publish-gallery-batch');
             const statusEl = document.getElementById('gallery-upload-status');
             const cfg = getGithubConfig();
@@ -3940,7 +4353,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                             statusEl.textContent = `Uploading photo ${i + 1} of ${window.pendingGalleryBatch.length} to /images/gallery/...`;
                         }
                         const ts = Date.now() + i;
-                        const slug = slugifyName(caption || item.name);
+                        const slug = slugifyName(caption || albumName || item.name);
                         const repoPath = `images/gallery/${ts}-${slug}.jpg`;
 
                         await ghApiFetch(repoPath, {
@@ -3959,17 +4372,27 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                             category,
                             stage,
                             caption,
+                            album: albumName,
                             createdAt: new Date().toISOString()
                         });
                     }
 
                     if (statusEl) statusEl.textContent = "Fetching live gallery.json SHA and committing...";
                     const committed = await commitGithubManifest(
-                        (live) => ({ photos: [...newEntries, ...live.photos] }),
-                        `Update gallery.json (+${newEntries.length} ${category} photo${newEntries.length === 1 ? '' : 's'})`
+                        (live) => {
+                            const patch = { photos: [...newEntries, ...live.photos] };
+                            if (albumName) {
+                                patch.albums = upsertAlbumInArray(live.albums, albumName, category);
+                            }
+                            return patch;
+                        },
+                        albumName
+                            ? `Update gallery.json (+${newEntries.length} photo${newEntries.length === 1 ? '' : 's'} to album "${albumName}")`
+                            : `Update gallery.json (+${newEntries.length} ${category} photo${newEntries.length === 1 ? '' : 's'})`
                     );
 
                     window.manifestPhotos = committed.photos;
+                    window.manifestAlbums = committed.albums;
                     window.pendingGalleryBatch = [];
                     if (document.getElementById('gallery-upload-caption')) {
                         document.getElementById('gallery-upload-caption').value = "";
@@ -3977,13 +4400,22 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                     if (document.getElementById('gallery-upload-stage')) {
                         document.getElementById('gallery-upload-stage').value = "";
                     }
+                    if (document.getElementById('gallery-upload-new-album-name')) {
+                        document.getElementById('gallery-upload-new-album-name').value = "";
+                    }
+                    const newAlbWrap = document.getElementById('gallery-upload-new-album-wrap');
+                    if (newAlbWrap) newAlbWrap.style.display = "none";
                     renderPendingGalleryBatch();
                     renderSite();
-                    alert(`Published ${newEntries.length} photo${newEntries.length === 1 ? '' : 's'} to Full Project Gallery (gallery.html)!`);
+                    if (albumName && document.getElementById('gallery-upload-album')) {
+                        document.getElementById('gallery-upload-album').value = albumName;
+                    }
+                    alert(`Published ${newEntries.length} photo${newEntries.length === 1 ? '' : 's'}${albumName ? ` to Project Album "${albumName}"` : ' to Full Project Gallery (gallery.html)'}!`);
                 } else {
                     // Cloud Firestore fallback when GitHub Repo Sync is not yet configured
                     if (statusEl) statusEl.textContent = "Saving photos to Cloud Firestore...";
                     if (!Array.isArray(window.siteData.photos)) window.siteData.photos = [];
+                    if (!Array.isArray(window.siteData.albums)) window.siteData.albums = [];
 
                     const newCloudEntries = [];
                     for (let i = 0; i < window.pendingGalleryBatch.length; i++) {
@@ -3996,6 +4428,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                             category,
                             stage,
                             caption,
+                            album: albumName,
                             tag: stage || category,
                             createdAt: new Date().toISOString()
                         });
@@ -4008,6 +4441,9 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                     }
 
                     window.siteData.photos = candidate;
+                    if (albumName) {
+                        window.siteData.albums = upsertAlbumInArray(window.siteData.albums, albumName, category);
+                    }
                     await window.saveSiteDataToCloud(true);
                     window.pendingGalleryBatch = [];
                     if (document.getElementById('gallery-upload-caption')) {
@@ -4016,8 +4452,16 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                     if (document.getElementById('gallery-upload-stage')) {
                         document.getElementById('gallery-upload-stage').value = "";
                     }
+                    if (document.getElementById('gallery-upload-new-album-name')) {
+                        document.getElementById('gallery-upload-new-album-name').value = "";
+                    }
+                    const newAlbWrap = document.getElementById('gallery-upload-new-album-wrap');
+                    if (newAlbWrap) newAlbWrap.style.display = "none";
                     renderPendingGalleryBatch();
-                    alert(`Published ${newCloudEntries.length} photo${newCloudEntries.length === 1 ? '' : 's'} to Full Project Gallery!`);
+                    if (albumName && document.getElementById('gallery-upload-album')) {
+                        document.getElementById('gallery-upload-album').value = albumName;
+                    }
+                    alert(`Published ${newCloudEntries.length} photo${newCloudEntries.length === 1 ? '' : 's'}${albumName ? ` to Project Album "${albumName}"` : ' to Full Project Gallery'}!`);
                 }
             } catch (e) {
                 alert("Upload error: " + (e.message || e));
@@ -4059,7 +4503,8 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
         window.selectAllGallery = function(selectAll) {
             window.gallerySelectedSrcs.clear();
             if (selectAll) {
-                getMergedGalleryPhotos().forEach((p) => window.gallerySelectedSrcs.add(p.src));
+                const visible = getFilteredAdminGalleryPhotos(getMergedGalleryPhotos());
+                visible.forEach((p) => window.gallerySelectedSrcs.add(p.src));
             }
             renderSite();
         };
@@ -4214,6 +4659,470 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                 );
             } catch (e) {
                 alert("Category update error: " + (e.message || e));
+            }
+        };
+
+        /* =========================================================
+           PROJECT ALBUMS / GROUPING MANAGEMENT (FULL GALLERY)
+           ========================================================= */
+        window.prefillAlbumPreset = function(name, category) {
+            const nameEl = document.getElementById('new-album-name');
+            const catEl = document.getElementById('new-album-category');
+            if (nameEl) {
+                nameEl.value = name;
+                nameEl.focus();
+            }
+            if (catEl && GALLERY_CATEGORIES.includes(category)) {
+                catEl.value = category;
+            }
+        };
+
+        window.handleUploadAlbumSelectChange = function(val) {
+            const wrap = document.getElementById('gallery-upload-new-album-wrap');
+            if (wrap) {
+                wrap.style.display = val === "__new__" ? "block" : "none";
+                if (val === "__new__") {
+                    document.getElementById('gallery-upload-new-album-name')?.focus();
+                }
+            }
+            if (val && val !== "__new__") {
+                const match = getMergedProjectAlbums().find((a) => a.name.toLowerCase() === val.toLowerCase());
+                const catEl = document.getElementById('gallery-upload-category');
+                if (match && catEl && GALLERY_CATEGORIES.includes(match.category)) {
+                    catEl.value = match.category;
+                }
+            }
+        };
+
+        window.handleBulkAlbumSelectChange = function(val) {
+            const input = document.getElementById('bulk-album-new-name');
+            if (input) {
+                input.style.display = val === "__new__" ? "inline-block" : "none";
+                if (val === "__new__") input.focus();
+            }
+        };
+
+        window.setAdminAlbumFilter = function(filterKey) {
+            window.adminAlbumFilter = filterKey || "__all__";
+            renderSite();
+        };
+
+        window.createProjectAlbum = async function() {
+            const nameEl = document.getElementById('new-album-name');
+            const catEl = document.getElementById('new-album-category');
+            const subEl = document.getElementById('new-album-subtitle');
+            const name = normalizeAlbumName(nameEl?.value || "");
+            const category = catEl?.value || "Interior";
+            const subtitle = String(subEl?.value || "").trim();
+
+            if (!name) {
+                alert("Please enter a Project Album name (e.g. Kitchen Cabinet Refinishing).");
+                nameEl?.focus();
+                return;
+            }
+
+            const existing = getMergedProjectAlbums().find((a) => a.name.toLowerCase() === name.toLowerCase());
+            if (existing) {
+                alert(`Project Album "${existing.name}" already exists! Selecting it in the upload form.`);
+                const uploadSel = document.getElementById('gallery-upload-album');
+                if (uploadSel) uploadSel.value = existing.name;
+                return;
+            }
+
+            setManagerBusy('gallery', `Creating Project Album "${name}"...`);
+            try {
+                const cfg = getGithubConfig();
+                if (cfg.token) {
+                    const committed = await commitGithubManifest(
+                        (live) => ({
+                            albums: upsertAlbumInArray(live.albums, name, category, subtitle)
+                        }),
+                        `Create Project Album "${name}" in gallery.json`
+                    );
+                    window.manifestAlbums = committed.albums;
+                } else {
+                    if (!Array.isArray(window.siteData.albums)) window.siteData.albums = [];
+                    window.siteData.albums = upsertAlbumInArray(window.siteData.albums, name, category, subtitle);
+                    await window.saveSiteDataToCloud(true);
+                }
+
+                if (nameEl) nameEl.value = "";
+                if (subEl) subEl.value = "";
+                renderSite();
+
+                // Pre-select the new album in the batch uploader so the user can upload photos immediately
+                const uploadSel = document.getElementById('gallery-upload-album');
+                if (uploadSel) uploadSel.value = name;
+                const uploadCat = document.getElementById('gallery-upload-category');
+                if (uploadCat && GALLERY_CATEGORIES.includes(category)) uploadCat.value = category;
+            } catch (e) {
+                alert("Could not create album: " + (e.message || e));
+            } finally {
+                setManagerBusy('gallery', '');
+            }
+        };
+
+        window.editProjectAlbum = async function(albumName) {
+            const albums = getMergedProjectAlbums();
+            const current = albums.find((a) => a.name.toLowerCase() === String(albumName || "").toLowerCase());
+            if (!current) return;
+
+            const nextNameRaw = prompt("Project Album Name:", current.name);
+            if (nextNameRaw === null) return;
+            const nextName = normalizeAlbumName(nextNameRaw);
+            if (!nextName) return alert("Album name cannot be empty.");
+
+            const nextSubRaw = prompt("Optional City / Subtitle (leave blank for none):", current.subtitle || "");
+            if (nextSubRaw === null) return;
+            const nextSub = String(nextSubRaw || "").trim();
+
+            const oldKey = current.name.toLowerCase();
+            const renameMap = (item) => {
+                const copy = { ...item };
+                if (normalizeAlbumName(copy.album || copy.projectGroup).toLowerCase() === oldKey) {
+                    copy.album = nextName;
+                }
+                return copy;
+            };
+
+            setManagerBusy('gallery', `Updating Project Album "${nextName}"...`);
+            try {
+                const cfg = getGithubConfig();
+                if (cfg.token) {
+                    const committed = await commitGithubManifest((live) => {
+                        const updatedAlbums = (Array.isArray(live.albums) ? live.albums : [])
+                            .map((a) => {
+                                if (normalizeAlbumName(a.name || a.title).toLowerCase() === oldKey) {
+                                    return { ...a, name: nextName, subtitle: nextSub };
+                                }
+                                return a;
+                            });
+                        const finalAlbums = upsertAlbumInArray(updatedAlbums, nextName, current.category, nextSub, current.coverSrc);
+                        return {
+                            albums: finalAlbums,
+                            photos: live.photos.map(renameMap)
+                        };
+                    }, `Update Project Album "${current.name}" -> "${nextName}"`);
+                    window.manifestPhotos = committed.photos;
+                    window.manifestAlbums = committed.albums;
+                }
+
+                // Also sync cloud fallback albums/photos if present
+                const hasCloudMatches = (Array.isArray(window.siteData.photos) ? window.siteData.photos : []).some(
+                    (p) => normalizeAlbumName(p.album || p.projectGroup).toLowerCase() === oldKey
+                ) || (Array.isArray(window.siteData.albums) ? window.siteData.albums : []).some(
+                    (a) => normalizeAlbumName(a.name || a.title).toLowerCase() === oldKey
+                );
+                if (!cfg.token || hasCloudMatches) {
+                    const nextCloudAlbums = (Array.isArray(window.siteData.albums) ? window.siteData.albums : [])
+                        .map((a) => normalizeAlbumName(a.name || a.title).toLowerCase() === oldKey ? { ...a, name: nextName, subtitle: nextSub } : a);
+                    window.siteData.albums = upsertAlbumInArray(nextCloudAlbums, nextName, current.category, nextSub, current.coverSrc);
+                    if (Array.isArray(window.siteData.photos)) {
+                        window.siteData.photos = window.siteData.photos.map(renameMap);
+                    }
+                    await window.saveSiteDataToCloud(true);
+                }
+
+                if (String(window.adminAlbumFilter).toLowerCase() === oldKey) {
+                    window.adminAlbumFilter = nextName;
+                }
+                renderSite();
+            } catch (e) {
+                alert("Could not update album: " + (e.message || e));
+            } finally {
+                setManagerBusy('gallery', '');
+            }
+        };
+
+        window.dissolveProjectAlbum = async function(albumName) {
+            const cleanName = normalizeAlbumName(albumName);
+            if (!cleanName) return;
+            if (!confirm(`Ungroup Project Album "${cleanName}"?\n\nYour photos will NOT be deleted — they will simply become standalone photos in the gallery.`)) return;
+
+            const targetKey = cleanName.toLowerCase();
+            const clearPhotoAlbum = (item) => {
+                if (normalizeAlbumName(item.album || item.projectGroup).toLowerCase() !== targetKey) return item;
+                const copy = { ...item, album: "" };
+                delete copy.isAlbumCover;
+                return copy;
+            };
+
+            setManagerBusy('gallery', `Ungrouping Project Album "${cleanName}"...`);
+            try {
+                const cfg = getGithubConfig();
+                if (cfg.token) {
+                    const committed = await commitGithubManifest((live) => ({
+                        albums: (Array.isArray(live.albums) ? live.albums : []).filter(
+                            (a) => normalizeAlbumName(a.name || a.title).toLowerCase() !== targetKey
+                        ),
+                        photos: live.photos.map(clearPhotoAlbum)
+                    }), `Ungroup Project Album "${cleanName}"`);
+                    window.manifestPhotos = committed.photos;
+                    window.manifestAlbums = committed.albums;
+                }
+
+                const hasCloud = (Array.isArray(window.siteData.albums) && window.siteData.albums.some((a) => normalizeAlbumName(a.name || a.title).toLowerCase() === targetKey))
+                    || (Array.isArray(window.siteData.photos) && window.siteData.photos.some((p) => normalizeAlbumName(p.album || p.projectGroup).toLowerCase() === targetKey));
+                if (!cfg.token || hasCloud) {
+                    if (Array.isArray(window.siteData.albums)) {
+                        window.siteData.albums = window.siteData.albums.filter(
+                            (a) => normalizeAlbumName(a.name || a.title).toLowerCase() !== targetKey
+                        );
+                    }
+                    if (Array.isArray(window.siteData.photos)) {
+                        window.siteData.photos = window.siteData.photos.map(clearPhotoAlbum);
+                    }
+                    await window.saveSiteDataToCloud(true);
+                }
+
+                if (String(window.adminAlbumFilter).toLowerCase() === targetKey) {
+                    window.adminAlbumFilter = "__all__";
+                }
+                renderSite();
+            } catch (e) {
+                alert("Could not ungroup album: " + (e.message || e));
+            } finally {
+                setManagerBusy('gallery', '');
+            }
+        };
+
+        window.updateGalleryPhotoAlbum = async function(source, sourceIdx, selectedVal) {
+            let nextAlbum = "";
+            if (selectedVal === "__new__") {
+                const entered = prompt("Enter a new Project Album name (e.g. Kitchen Cabinet Refinishing):");
+                if (!entered || !normalizeAlbumName(entered)) {
+                    renderSite();
+                    return;
+                }
+                nextAlbum = normalizeAlbumName(entered);
+            } else {
+                nextAlbum = normalizeAlbumName(selectedVal);
+            }
+
+            setManagerBusy('gallery', nextAlbum ? `Assigning photo to "${nextAlbum}"...` : "Removing photo from album...");
+            try {
+                if (source === "github") {
+                    const cfg = getGithubConfig();
+                    if (!cfg.token) {
+                        alert("Connect GitHub Repo Sync above to update repo photos in gallery.json.");
+                        renderSite();
+                        return;
+                    }
+                    const targetRef = window.manifestPhotos[sourceIdx];
+                    if (!targetRef) return;
+                    const targetSrc = targetRef.src;
+                    const targetCategory = normalizeCategory(targetRef.category, targetRef.tag, targetRef.caption);
+
+                    const committed = await commitGithubManifest((live) => {
+                        const nextPhotos = live.photos.map((item) => {
+                            if (item.src !== targetSrc) return item;
+                            const copy = { ...item, album: nextAlbum };
+                            delete copy.isAlbumCover;
+                            return copy;
+                        });
+                        const nextAlbums = nextAlbum
+                            ? upsertAlbumInArray(live.albums, nextAlbum, targetCategory)
+                            : live.albums;
+                        return { photos: nextPhotos, albums: nextAlbums };
+                    }, nextAlbum ? `Assign photo to Project Album "${nextAlbum}"` : "Remove photo from Project Album");
+
+                    window.manifestPhotos = committed.photos;
+                    window.manifestAlbums = committed.albums;
+                    renderSite();
+                } else {
+                    const target = window.siteData.photos[sourceIdx];
+                    if (!target) return;
+                    const targetCategory = normalizeCategory(target.category, target.tag, target.caption);
+                    const prevPhotos = window.siteData.photos;
+                    const prevAlbums = window.siteData.albums;
+                    window.siteData.photos = prevPhotos.map((item, i) => {
+                        if (i !== sourceIdx) return item;
+                        const copy = { ...item, album: nextAlbum };
+                        delete copy.isAlbumCover;
+                        return copy;
+                    });
+                    if (nextAlbum) {
+                        window.siteData.albums = upsertAlbumInArray(window.siteData.albums, nextAlbum, targetCategory);
+                    }
+                    try {
+                        await window.saveSiteDataToCloud(true);
+                    } catch (err) {
+                        window.siteData.photos = prevPhotos;
+                        window.siteData.albums = prevAlbums;
+                        renderSite();
+                        throw err;
+                    }
+                }
+            } catch (e) {
+                alert("Album update error: " + (e.message || e));
+                renderSite();
+            } finally {
+                setManagerBusy('gallery', '');
+            }
+        };
+
+        window.setGalleryPhotoAsAlbumCover = async function(source, sourceIdx) {
+            const arr = source === "github" ? window.manifestPhotos : window.siteData.photos;
+            const target = Array.isArray(arr) ? arr[sourceIdx] : null;
+            if (!target) return;
+            const albumName = normalizeAlbumName(target.album || target.projectGroup);
+            if (!albumName) return;
+            const targetSrc = target.src || target.url || "";
+            const albumKey = albumName.toLowerCase();
+            const targetCat = normalizeCategory(target.category, target.tag, target.caption);
+
+            setManagerBusy('gallery', `Setting cover photo for "${albumName}"...`);
+            try {
+                const cfg = getGithubConfig();
+                if (source === "github") {
+                    if (!cfg.token) {
+                        alert("Connect GitHub Repo Sync above to set album cover in gallery.json.");
+                        return;
+                    }
+                    const committed = await commitGithubManifest((live) => {
+                        const nextPhotos = live.photos.map((item) => {
+                            if (normalizeAlbumName(item.album || item.projectGroup).toLowerCase() !== albumKey) return item;
+                            const copy = { ...item };
+                            if (item.src === targetSrc) copy.isAlbumCover = true;
+                            else delete copy.isAlbumCover;
+                            return copy;
+                        });
+                        const nextAlbums = upsertAlbumInArray(live.albums, albumName, targetCat, "", targetSrc);
+                        return { photos: nextPhotos, albums: nextAlbums };
+                    }, `Set cover photo for Project Album "${albumName}"`);
+                    window.manifestPhotos = committed.photos;
+                    window.manifestAlbums = committed.albums;
+                    renderSite();
+                } else {
+                    window.siteData.photos = (window.siteData.photos || []).map((item) => {
+                        if (normalizeAlbumName(item.album || item.projectGroup).toLowerCase() !== albumKey) return item;
+                        const copy = { ...item };
+                        if ((item.src || item.url) === targetSrc) copy.isAlbumCover = true;
+                        else delete copy.isAlbumCover;
+                        return copy;
+                    });
+                    window.siteData.albums = upsertAlbumInArray(window.siteData.albums, albumName, targetCat, "", targetSrc);
+                    await window.saveSiteDataToCloud(true);
+                }
+            } catch (e) {
+                alert("Could not set cover photo: " + (e.message || e));
+            } finally {
+                setManagerBusy('gallery', '');
+            }
+        };
+
+        window.bulkAssignPhotosToAlbum = async function() {
+            const count = window.gallerySelectedSrcs.size;
+            if (!count) return alert("Select at least one photo first.");
+
+            const selVal = document.getElementById('bulk-album-select')?.value || "";
+            let albumName = "";
+            if (selVal === "__new__") {
+                albumName = normalizeAlbumName(document.getElementById('bulk-album-new-name')?.value || "");
+            } else {
+                albumName = normalizeAlbumName(selVal);
+            }
+            if (!albumName) {
+                return alert("Choose an existing Project Album or select '+ New Project Album...' and type a name.");
+            }
+
+            const selected = new Set(window.gallerySelectedSrcs);
+            const allPhotos = getMergedGalleryPhotos();
+            const firstSelected = allPhotos.find((p) => selected.has(p.src));
+            const inferredCat = firstSelected ? firstSelected.category : "Interior";
+
+            const hasGithubSelected = window.manifestPhotos.some((p) => selected.has(p.src));
+            const hasCloudSelected = (Array.isArray(window.siteData.photos) ? window.siteData.photos : []).some(
+                (p) => selected.has(p.src || p.url || p.image || "")
+            );
+
+            setManagerBusy('gallery', `Grouping ${count} photo${count === 1 ? '' : 's'} into "${albumName}" in one commit...`);
+            try {
+                if (hasGithubSelected) {
+                    const cfg = getGithubConfig();
+                    if (!cfg.token) {
+                        throw new Error("Connect GitHub Repo Sync above to group repo photos in gallery.json.");
+                    }
+                    const committed = await commitGithubManifest((live) => ({
+                        albums: upsertAlbumInArray(live.albums, albumName, inferredCat),
+                        photos: live.photos.map((item) => selected.has(item.src) ? { ...item, album: albumName } : item)
+                    }), `Group ${count} photo${count === 1 ? '' : 's'} into Project Album "${albumName}"`);
+                    window.manifestPhotos = committed.photos;
+                    window.manifestAlbums = committed.albums;
+                }
+
+                if (hasCloudSelected) {
+                    window.siteData.photos = (window.siteData.photos || []).map((item) => {
+                        const s = item.src || item.url || item.image || "";
+                        return selected.has(s) ? { ...item, album: albumName } : item;
+                    });
+                    window.siteData.albums = upsertAlbumInArray(window.siteData.albums, albumName, inferredCat);
+                    await window.saveSiteDataToCloud(true);
+                }
+
+                window.gallerySelectedSrcs.clear();
+                window.galleryBulkMode = false;
+                const newNameEl = document.getElementById('bulk-album-new-name');
+                if (newNameEl) {
+                    newNameEl.value = "";
+                    newNameEl.style.display = "none";
+                }
+                renderSite();
+                alert(`Grouped ${count} photo${count === 1 ? '' : 's'} into Project Album "${albumName}"!`);
+            } catch (e) {
+                alert("Bulk group failed: " + (e.message || e));
+            } finally {
+                setManagerBusy('gallery', '');
+            }
+        };
+
+        window.bulkUngroupPhotos = async function() {
+            const count = window.gallerySelectedSrcs.size;
+            if (!count) return alert("Select at least one photo first.");
+            if (!confirm(`Remove ${count} selected photo${count === 1 ? '' : 's'} from their Project Albums? (Photos will stay in your gallery.)`)) return;
+
+            const selected = new Set(window.gallerySelectedSrcs);
+            const hasGithubSelected = window.manifestPhotos.some((p) => selected.has(p.src));
+            const hasCloudSelected = (Array.isArray(window.siteData.photos) ? window.siteData.photos : []).some(
+                (p) => selected.has(p.src || p.url || p.image || "")
+            );
+
+            setManagerBusy('gallery', `Ungrouping ${count} photo${count === 1 ? '' : 's'}...`);
+            try {
+                if (hasGithubSelected) {
+                    const cfg = getGithubConfig();
+                    if (!cfg.token) {
+                        throw new Error("Connect GitHub Repo Sync above to ungroup repo photos in gallery.json.");
+                    }
+                    const committed = await commitGithubManifest((live) => ({
+                        photos: live.photos.map((item) => {
+                            if (!selected.has(item.src)) return item;
+                            const copy = { ...item, album: "" };
+                            delete copy.isAlbumCover;
+                            return copy;
+                        })
+                    }), `Ungroup ${count} photo${count === 1 ? '' : 's'} from Project Albums`);
+                    window.manifestPhotos = committed.photos;
+                }
+
+                if (hasCloudSelected) {
+                    window.siteData.photos = (window.siteData.photos || []).map((item) => {
+                        const s = item.src || item.url || item.image || "";
+                        if (!selected.has(s)) return item;
+                        const copy = { ...item, album: "" };
+                        delete copy.isAlbumCover;
+                        return copy;
+                    });
+                    await window.saveSiteDataToCloud(true);
+                }
+
+                window.gallerySelectedSrcs.clear();
+                window.galleryBulkMode = false;
+                renderSite();
+            } catch (e) {
+                alert("Bulk ungroup failed: " + (e.message || e));
+            } finally {
+                setManagerBusy('gallery', '');
             }
         };
 
@@ -4607,18 +5516,12 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                 copyrightEl.addEventListener('touchmove', cancelPress);
             }
 
-            // Close lightbox cleanly on Escape key
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape') {
-                    const lb = document.getElementById('lightbox');
-                    if (lb && !lb.hidden) lb.hidden = true;
-                }
-            });
         }
 
         document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('year-copy').textContent = new Date().getFullYear();
             initReviewsShowcase();
+            setupHomeLightboxControls();
             setupHiddenAdminTriggers();
 
             // Keep .is-selected synced on service pill checkboxes for universal browser support
