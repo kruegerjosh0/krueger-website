@@ -7,226 +7,8 @@
     <meta name="description" content="Explore completed interior painting, cabinet refinishing, exterior painting, wood &amp; handrail finishes, and drywall repair projects by Krueger Painting across Washington County &amp; Southeast Wisconsin.">
     <meta property="og:title" content="Project Photo Gallery | Krueger Painting">
     <meta property="og:description" content="Completed residential painting, cabinet refinishing, exterior, wood &amp; handrails, and drywall repair projects across Southeast Wisconsin.">
+    <link rel="stylesheet" href="/styles.css">
     <style>
-        :root {
-            --primary: #ffcc00;
-            --primary-soft: rgba(255, 204, 0, 0.14);
-            --accent-blue: #38bdf8;
-            --bg: #111111;
-            --surface: #181a1f;
-            --card-bg: #1c1f26;
-            --border-color: #2c313b;
-            --header-bg: #181c20;
-            --footer-bg: #181c20;
-            --text: #ffffff;
-            --text-muted: #9ca3af;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.5;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        /* TWO-TIER STACKED HEADER (Matches kruegerpaintingwi.com) */
-        header {
-            background: var(--header-bg);
-            border-bottom: 1px solid #282828;
-            position: sticky;
-            top: 0;
-            z-index: 50;
-        }
-
-        .header-top-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 12px 16px;
-            gap: 12px;
-            max-width: 1180px;
-            margin: 0 auto;
-        }
-
-        .logo-row {
-            display: flex;
-            align-items: center;
-        }
-
-        .logo-row a {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-        }
-
-        .logo-circle {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            border: 2px solid var(--primary);
-            background: #1c1c1c;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            box-shadow: 0 0 8px rgba(255, 204, 0, 0.25);
-        }
-
-        .logo-circle img.logo-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 50%;
-            display: block;
-        }
-
-        .logo-circle img[hidden],
-        .logo-fallback[hidden] {
-            display: none;
-        }
-
-        .logo-fallback {
-            width: 100%;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: radial-gradient(circle at 30% 30%, #2a2a2a, #141414);
-        }
-
-        .logo-monogram {
-            font-size: 0.9rem;
-            font-weight: 900;
-            letter-spacing: 0.5px;
-            color: var(--primary);
-            line-height: 1;
-        }
-
-        .brand-title {
-            font-size: 1rem;
-            font-weight: 900;
-            color: var(--primary);
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-            line-height: 1.1;
-        }
-
-        .brand-sub {
-            font-size: 0.7rem;
-            color: var(--text-muted);
-            font-weight: 600;
-            letter-spacing: 0.4px;
-            display: block;
-        }
-
-        .header-center-banner {
-            flex: 1;
-            display: flex;
-            justify-content: center;
-            padding: 0 8px;
-        }
-
-        #header-announcement-banner {
-            display: none;
-            background: var(--primary);
-            color: #000000;
-            padding: 5px 12px;
-            font-weight: 900;
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            border-radius: 4px;
-            letter-spacing: 0.3px;
-            text-align: center;
-            width: 100%;
-        }
-
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .btn-header-action {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 38px;
-            height: 38px;
-            border-radius: 6px;
-            text-decoration: none;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
-            transition: transform 0.15s ease;
-        }
-
-        .btn-header-action:hover {
-            transform: translateY(-1px);
-        }
-
-        .btn-header-phone {
-            background: linear-gradient(135deg, #22c55e, #16a34a);
-            font-size: 1.15rem;
-        }
-
-        .btn-header-sms {
-            background: linear-gradient(135deg, #38bdf8, #0284c7);
-            font-size: 1.15rem;
-        }
-
-        .btn-header-fb {
-            background: linear-gradient(135deg, #1877f2, #0d65d9);
-        }
-
-        .btn-header-fb svg {
-            width: 20px;
-            height: 20px;
-            fill: #ffffff;
-        }
-
-        .header-nav-row {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 10px 16px;
-            background: rgba(0, 0, 0, 0.28);
-            border-top: 1px solid #222;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 20px;
-            font-size: 0.92rem;
-            font-weight: 700;
-        }
-
-        .nav-links a {
-            color: var(--text);
-            text-decoration: none;
-            transition: color 0.15s;
-            padding: 2px 4px;
-        }
-
-        .nav-links a:hover {
-            color: var(--primary);
-        }
-
-        .nav-links a.active {
-            color: var(--primary);
-            border-bottom: 2px solid var(--primary);
-        }
-
         /* HERO BANNER */
         .gallery-hero {
             background: radial-gradient(circle at top center, rgba(255, 204, 0, 0.11), transparent 62%), #13151a;
@@ -1160,58 +942,7 @@
             font-weight: 700;
         }
 
-        @media (max-width: 768px) {
-            .header-top-row {
-                flex-wrap: wrap;
-                padding: 10px 14px;
-                row-gap: 8px;
-            }
-            .logo-row {
-                order: 1;
-            }
-            .header-actions {
-                order: 2;
-                margin-left: auto;
-            }
-            .header-center-banner {
-                order: 3;
-                flex: 0 0 100%;
-                width: 100%;
-                padding: 0;
-                display: none;
-            }
-            .header-center-banner.has-banner {
-                display: flex;
-            }
-            #header-announcement-banner {
-                font-size: 0.72rem;
-                padding: 6px 10px;
-                line-height: 1.3;
-            }
-        }
-
         @media (max-width: 600px) {
-            .logo-circle {
-                width: 38px;
-                height: 38px;
-            }
-            .logo-row a {
-                gap: 7px;
-            }
-            .brand-title {
-                font-size: 0.84rem;
-                letter-spacing: 0.3px;
-            }
-            .brand-sub {
-                display: none;
-            }
-            .header-actions {
-                gap: 6px;
-            }
-            .btn-header-action {
-                width: 34px;
-                height: 34px;
-            }
             .filter-bar-wrap {
                 top: var(--header-h, 114px);
             }
@@ -1231,28 +962,30 @@
 </head>
 <body>
     <!-- STICKY HEADER -->
+    <!-- TWO-TIER STACKED HEADER -->
     <header>
         <div class="header-top-row">
             <div class="logo-row">
-                <a href="index.html" aria-label="Krueger Painting Home">
-                    <div class="logo-circle">
+                <a href="/" id="header-logo-link" aria-label="Krueger Painting Home">
+                    <div class="logo-circle" id="header-logo-circle">
                         <img src="" alt="Krueger Painting logo" class="logo-img" id="header-logo-img" hidden>
                         <div class="logo-fallback" id="header-logo-fallback">
-                            <span class="logo-monogram">KP</span>
+                            <span class="logo-monogram" id="header-logo-monogram">KP</span>
                         </div>
                     </div>
-                    <div>
-                        <span class="brand-title" id="header-brand-title">Krueger Painting</span>
-                        <span class="brand-sub">Washington County &amp; SE Wisconsin</span>
-                    </div>
+                    <span class="logo-brand-text">KRUEGER PAINTING</span>
                 </a>
             </div>
             <div class="header-center-banner">
-                <div id="header-announcement-banner"></div>
+                <a id="header-announcement-banner" href="/gift-certificates/"></a>
             </div>
             <div class="header-actions">
-                <a href="tel:262-443-1199" class="btn-header-action btn-header-phone" id="header-phone-link" aria-label="Call Now">📞</a>
-                <a href="sms:262-443-1199?body=Hi!%20I'm%20interested%20in%20getting%20a%20free%20estimate%20for%20a%20painting%20project." class="btn-header-action btn-header-sms" id="header-sms-link" aria-label="Text Us">💬</a>
+                <a href="tel:262-443-1199" class="btn-header-action btn-header-phone" id="header-phone-link" aria-label="Call Now">
+                    📞
+                </a>
+                <a href="sms:262-443-1199?body=Hi!%20I'm%20interested%20in%20getting%20a%20free%20estimate%20for%20a%20painting%20project." class="btn-header-action btn-header-sms" id="header-sms-link" aria-label="Text Us">
+                    💬
+                </a>
                 <a href="https://www.facebook.com/share/1EySXfm7FM/" target="_blank" rel="noopener" class="btn-header-action btn-header-fb" aria-label="Facebook">
                     <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
                 </a>
@@ -1260,12 +993,11 @@
         </div>
         <div class="header-nav-row">
             <nav class="nav-links" aria-label="Primary Navigation">
-                <a href="index.html">Home</a>
-                <a href="index.html#services">Services</a>
-                <a href="gallery.html" class="active" aria-current="page">Gallery</a>
-                <a href="index.html#service-area">Service Area</a>
-                <a href="gift-certificates/">Gift Certificates</a>
-                <a href="index.html#estimate">Free Estimate</a>
+                <a href="/#services">Services</a>
+                <a href="/gallery.html" class="active" aria-current="page">Gallery</a>
+                <a href="/#service-area">Service Area</a>
+                <a href="/gift-certificates/">Gift Certificates</a>
+                <a href="/estimate.html" class="nav-pill-cta">Free Estimate</a>
             </nav>
         </div>
     </header>
