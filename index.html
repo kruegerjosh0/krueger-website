@@ -218,6 +218,185 @@ header {
     color: var(--accent-blue);
 }
 
+/* SEASONAL PROMO CAROUSEL (25%-30% Desktop Viewport Height) */
+.promo-carousel {
+    position: relative;
+    width: 100%;
+    height: clamp(200px, 27vh, 270px);
+    background: #111111;
+    border-bottom: 2px solid var(--primary);
+    overflow: hidden;
+    user-select: none;
+}
+.promo-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.8s ease-in-out;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.promo-slide.is-active {
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 1;
+}
+.promo-slide::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(14, 17, 21, 0.90) 0%,
+        rgba(17, 17, 17, 0.78) 50%,
+        rgba(10, 12, 16, 0.90) 100%
+    );
+    z-index: 0;
+}
+.promo-content {
+    position: relative;
+    z-index: 2;
+    max-width: 820px;
+    width: 100%;
+    padding: 16px 56px 28px 56px;
+    text-align: center;
+}
+.promo-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-blue);
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+}
+.promo-headline {
+    margin: 0 0 6px 0;
+    font-size: clamp(1.08rem, 2.3vw, 1.72rem);
+    font-weight: 900;
+    line-height: 1.2;
+    color: #ffffff;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+}
+.promo-headline span {
+    color: var(--primary);
+}
+.promo-subtext {
+    margin: 0 auto 12px auto;
+    max-width: 580px;
+    font-size: clamp(0.8rem, 1.2vw, 0.94rem);
+    color: #d4d8de;
+    line-height: 1.4;
+}
+.promo-cta {
+    display: inline-block;
+    padding: 9px 20px;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 900;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #111111;
+    background: var(--primary);
+    border: 2px solid var(--primary);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.promo-cta:hover,
+.promo-cta:focus-visible {
+    background: var(--accent-blue);
+    border-color: var(--accent-blue);
+    color: #0b111a;
+    transform: translateY(-1px);
+    outline: none;
+}
+.promo-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+    background: rgba(24, 28, 32, 0.82);
+    color: #ffffff;
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+.promo-arrow:hover {
+    border-color: var(--accent-blue);
+    color: var(--primary);
+    background: #181c20;
+}
+.promo-prev { left: 12px; }
+.promo-next { right: 12px; }
+.promo-dots {
+    position: absolute;
+    bottom: 9px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    display: flex;
+    gap: 8px;
+}
+.promo-dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    background: rgba(255, 255, 255, 0.35);
+    cursor: pointer;
+    transition: width 0.25s ease, background 0.25s ease;
+}
+.promo-dot.is-active {
+    width: 22px;
+    background: var(--primary);
+    border-color: var(--primary);
+}
+@media (max-width: 640px) {
+    .promo-carousel {
+        height: 192px;
+    }
+    .promo-content {
+        padding: 12px 42px 26px 42px;
+    }
+    .promo-subtext {
+        font-size: 0.78rem;
+        margin-bottom: 10px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    .promo-cta {
+        padding: 7px 14px;
+        font-size: 0.76rem;
+    }
+    .promo-arrow {
+        width: 28px;
+        height: 28px;
+        font-size: 0.85rem;
+    }
+    .promo-prev { left: 6px; }
+    .promo-next { right: 6px; }
+}
+
 /* HERO */
 .hero {
     position: relative;
@@ -1866,6 +2045,14 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             </nav>
         </div>
     </header>
+
+    <!-- ROTATING SEASONAL PROMO BANNER -->
+    <section class="promo-carousel" id="seasonal-promo-carousel" aria-label="Seasonal Promotions">
+        <div id="promo-slides-mount"></div>
+        <button type="button" class="promo-arrow promo-prev" id="promo-prev-btn" aria-label="Previous promotion">&#10094;</button>
+        <button type="button" class="promo-arrow promo-next" id="promo-next-btn" aria-label="Next promotion">&#10095;</button>
+        <div class="promo-dots" id="promo-dots-mount" role="tablist" aria-label="Promotion slides"></div>
+    </section>
 
     <!-- HERO SECTION -->
     <section class="hero" id="top">
@@ -5696,6 +5883,110 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
 
             fetchSiteData();
         });
+    </script>
+
+    <script>
+    (function () {
+        /* =====================================================================
+           SEASONAL PROMO SLIDE CONFIG — Swap images, copy, or links here anytime
+           ===================================================================== */
+        const SEASONAL_SLIDES = [
+            {
+                badge: "Winter Interior Special",
+                headlineHtml: "Now Booking <span>Winter Interior &amp; Cabinet</span> Painting",
+                subtext: "Refresh your kitchen cabinets, trim, and living spaces this winter with crisp, durable finishes.",
+                ctaLabel: "Get a Free Written Estimate",
+                ctaHref: "#estimate",
+                imageUrl: "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=1600&q=80"
+            },
+            {
+                badge: "Gift Certificates Available",
+                headlineHtml: "Give a Fresh Coat — <span>Official Gift Certificates</span>",
+                subtext: "Perfect for new homeowners, holidays, and housewarmings. Valid for 5 years toward painting labor.",
+                ctaLabel: "Shop Gift Certificates",
+                ctaHref: "/gift-certificates/",
+                imageUrl: "https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=1600&q=80"
+            }
+        ];
+
+        const ROTATE_INTERVAL_MS = 5500; // 5.5 seconds per slide
+
+        const carousel = document.getElementById("seasonal-promo-carousel");
+        const slidesMount = document.getElementById("promo-slides-mount");
+        const dotsMount = document.getElementById("promo-dots-mount");
+        const prevBtn = document.getElementById("promo-prev-btn");
+        const nextBtn = document.getElementById("promo-next-btn");
+
+        if (!carousel || !slidesMount || !dotsMount || SEASONAL_SLIDES.length === 0) return;
+
+        let currentIndex = 0;
+        let timerId = null;
+
+        SEASONAL_SLIDES.forEach((slide, idx) => {
+            const slideEl = document.createElement("div");
+            slideEl.className = "promo-slide" + (idx === 0 ? " is-active" : "");
+            slideEl.style.backgroundImage = `url('${slide.imageUrl}')`;
+            slideEl.setAttribute("role", "tabpanel");
+            slideEl.innerHTML = `
+                <div class="promo-content">
+                    <span class="promo-badge">${slide.badge}</span>
+                    <h2 class="promo-headline">${slide.headlineHtml}</h2>
+                    <p class="promo-subtext">${slide.subtext}</p>
+                    <a class="promo-cta" href="${slide.ctaHref}">${slide.ctaLabel}</a>
+                </div>
+            `;
+            slidesMount.appendChild(slideEl);
+
+            const dotBtn = document.createElement("button");
+            dotBtn.type = "button";
+            dotBtn.className = "promo-dot" + (idx === 0 ? " is-active" : "");
+            dotBtn.setAttribute("aria-label", `Show slide ${idx + 1}`);
+            dotBtn.addEventListener("click", () => {
+                goToSlide(idx);
+                startTimer();
+            });
+            dotsMount.appendChild(dotBtn);
+        });
+
+        const slideEls = slidesMount.querySelectorAll(".promo-slide");
+        const dotEls = dotsMount.querySelectorAll(".promo-dot");
+
+        function goToSlide(index) {
+            currentIndex = (index + slideEls.length) % slideEls.length;
+            slideEls.forEach((el, i) => el.classList.toggle("is-active", i === currentIndex));
+            dotEls.forEach((dot, i) => dot.classList.toggle("is-active", i === currentIndex));
+        }
+
+        function stopTimer() {
+            if (timerId !== null) {
+                window.clearInterval(timerId);
+                timerId = null;
+            }
+        }
+
+        function startTimer() {
+            stopTimer();
+            timerId = window.setInterval(() => goToSlide(currentIndex + 1), ROTATE_INTERVAL_MS);
+        }
+
+        prevBtn.addEventListener("click", () => {
+            goToSlide(currentIndex - 1);
+            startTimer();
+        });
+
+        nextBtn.addEventListener("click", () => {
+            goToSlide(currentIndex + 1);
+            startTimer();
+        });
+
+        // Pause auto-rotation on hover (desktop) and touch (mobile)
+        carousel.addEventListener("mouseenter", stopTimer);
+        carousel.addEventListener("mouseleave", startTimer);
+        carousel.addEventListener("touchstart", stopTimer, { passive: true });
+        carousel.addEventListener("touchend", startTimer, { passive: true });
+
+        startTimer();
+    })();
     </script>
 </body>
 </html>
