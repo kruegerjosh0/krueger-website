@@ -1,6 +1,6 @@
 // Krueger Cleaning OS Service Worker (scoped to /cleaning/)
 const CACHE_PREFIX = 'krueger-os-cleaning-cache-';
-const CACHE_NAME = `${CACHE_PREFIX}v2`;
+const CACHE_NAME = `${CACHE_PREFIX}v3`;
 const PRECACHE_ASSETS = [
   '/cleaning/',
   '/cleaning/index.html',
