@@ -341,9 +341,9 @@ header::after {
     inset: 0;
     background: linear-gradient(
         90deg,
-        rgba(14, 17, 21, 0.90) 0%,
-        rgba(17, 17, 17, 0.78) 50%,
-        rgba(10, 12, 16, 0.90) 100%
+        rgba(14, 17, 21, var(--promo-overlay-alpha, 0.82)) 0%,
+        rgba(17, 17, 17, calc(var(--promo-overlay-alpha, 0.82) * 0.92)) 50%,
+        rgba(10, 12, 16, var(--promo-overlay-alpha, 0.82)) 100%
     );
     z-index: 0;
 }
@@ -2549,6 +2549,138 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                         <input type="range" id="edit-gc-hero-opacity" min="40" max="95" value="78" step="1" style="width: 100%; accent-color: var(--primary);" oninput="document.getElementById('gc-opacity-val').textContent = this.value + '%'">
                     </div>
 
+                    <!-- SEASONAL PROMO SLIDER (HOMEPAGE) CONTROLS -->
+                    <div class="form-group" style="background: #141414; padding: 15px; border-radius: 8px; border: 1px solid #2e2e2e; border-left: 4px solid var(--primary); margin-top: 16px;">
+                        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
+                            <strong style="color: var(--primary); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.04em;">🎞️ Seasonal Promo Slider (Homepage)</strong>
+                            <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer; margin: 0; font-size: 0.8rem; font-weight: 800; color: #ffffff; text-transform: none;">
+                                <input type="checkbox" id="edit-promo-slider-enabled" checked style="width: 18px; height: 18px; accent-color: var(--primary);">
+                                <span>Enable Promo Slider</span>
+                            </label>
+                        </div>
+                        <p style="margin: 0 0 12px; font-size: 0.78rem; color: #a1a1aa; line-height: 1.45;">
+                            Controls the 2-slide rotating promo banner above the main homepage hero. Leave any field blank to use the built-in seasonal default.
+                        </p>
+
+                        <!-- SLIDE 1 -->
+                        <details class="gh-sync-box" open style="margin-bottom: 12px;">
+                            <summary class="gh-sync-summary">
+                                <span>❄️ Slide 1 — Seasonal / Winter Promo</span>
+                                <span style="font-size: 0.72rem; color: var(--primary); font-weight: 800;">Edit Slide 1 ▾</span>
+                            </summary>
+                            <div style="margin-top: 12px; border-top: 1px solid #262e39; padding-top: 12px;">
+                                <label for="edit-promo-s1-badge">Badge Text</label>
+                                <input type="text" id="edit-promo-s1-badge" class="form-control" placeholder="Winter Interior Special" style="margin-bottom: 10px;">
+
+                                <label for="edit-promo-s1-headline">Headline</label>
+                                <input type="text" id="edit-promo-s1-headline" class="form-control" placeholder="Now Booking Winter Interior & Cabinet Painting" style="margin-bottom: 10px;">
+
+                                <label for="edit-promo-s1-subtext">Subtext / Description</label>
+                                <textarea id="edit-promo-s1-subtext" class="form-control" style="height: 68px; margin-bottom: 10px;" placeholder="Refresh your kitchen cabinets, trim, and living spaces this winter with crisp, durable finishes."></textarea>
+
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;">
+                                    <div>
+                                        <label for="edit-promo-s1-cta-label">Button Label</label>
+                                        <input type="text" id="edit-promo-s1-cta-label" class="form-control" placeholder="Get a Free Written Estimate">
+                                    </div>
+                                    <div>
+                                        <label for="edit-promo-s1-cta-href">Button Link URL</label>
+                                        <input type="text" id="edit-promo-s1-cta-href" class="form-control" placeholder="estimate.html">
+                                    </div>
+                                </div>
+
+                                <div id="promo-s1-preview-wrap" style="display: none; margin-bottom: 10px; position: relative; border-radius: 6px; overflow: hidden; border: 1px solid #353535; background: #0e0e0e;">
+                                    <img id="promo-s1-preview-img" src="" alt="Slide 1 Preview" style="width: 100%; height: 100px; object-fit: cover; display: block;">
+                                    <span style="position: absolute; bottom: 6px; left: 8px; background: rgba(0, 0, 0, 0.78); color: var(--primary); font-size: 0.68rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(255, 204, 0, 0.45);">Slide 1 Image</span>
+                                </div>
+
+                                <label for="edit-promo-s1-bg">Slide 1 Image URL</label>
+                                <div style="display: flex; gap: 8px; margin-bottom: 10px;">
+                                    <input type="text" id="edit-promo-s1-bg" class="form-control" placeholder="Leave blank for default, or paste URL / upload below" style="flex: 1;">
+                                    <button type="button" class="btn-toggle-manage" onclick="window.clearPromoSlideImage('promoSlide1')" title="Reset to default fallback" style="white-space: nowrap;">✕ Reset</button>
+                                </div>
+
+                                <div class="upload-dropzone-box" onclick="document.getElementById('promo-s1-img-file').click()" style="margin-bottom: 10px;">
+                                    <div style="font-weight: 800; color: #fff;">📸 Tap to Upload Image</div>
+                                    <div style="font-size: 0.74rem; color: #a1a1aa; margin-top: 4px;">Auto-compressed &amp; saved to cloud for Slide 1</div>
+                                    <input type="file" id="promo-s1-img-file" accept="image/*" style="display: none;" onchange="window.compressAndSaveImage(this, 'promoSlide1')">
+                                </div>
+
+                                <details class="gh-sync-box" id="promo-s1-picker-details" style="margin-bottom: 10px;">
+                                    <summary class="gh-sync-summary">
+                                        <span>🖼️ Pick From Gallery</span>
+                                        <span style="font-size: 0.72rem; color: var(--primary); font-weight: 800;">Expand Picker ▾</span>
+                                    </summary>
+                                    <div style="margin-top: 10px; border-top: 1px solid #262e39; padding-top: 10px;">
+                                        <div id="promo-s1-picker-grid" class="featured-picker-grid"></div>
+                                    </div>
+                                </details>
+
+                                <label for="edit-promo-s1-opacity">Overlay Darkness: <span id="promo-s1-opacity-val">82%</span></label>
+                                <input type="range" id="edit-promo-s1-opacity" min="0" max="100" value="82" step="1" style="width: 100%; accent-color: var(--primary);" oninput="document.getElementById('promo-s1-opacity-val').textContent = this.value + '%'">
+                            </div>
+                        </details>
+
+                        <!-- SLIDE 2 -->
+                        <details class="gh-sync-box" style="margin-bottom: 4px;">
+                            <summary class="gh-sync-summary">
+                                <span>🎁 Slide 2 — Gift Certificates / Secondary Promo</span>
+                                <span style="font-size: 0.72rem; color: var(--primary); font-weight: 800;">Edit Slide 2 ▾</span>
+                            </summary>
+                            <div style="margin-top: 12px; border-top: 1px solid #262e39; padding-top: 12px;">
+                                <label for="edit-promo-s2-badge">Badge Text</label>
+                                <input type="text" id="edit-promo-s2-badge" class="form-control" placeholder="Gift Certificates Available" style="margin-bottom: 10px;">
+
+                                <label for="edit-promo-s2-headline">Headline</label>
+                                <input type="text" id="edit-promo-s2-headline" class="form-control" placeholder="Give a Fresh Coat — Official Gift Certificates" style="margin-bottom: 10px;">
+
+                                <label for="edit-promo-s2-subtext">Subtext / Description</label>
+                                <textarea id="edit-promo-s2-subtext" class="form-control" style="height: 68px; margin-bottom: 10px;" placeholder="Perfect for new homeowners, holidays, and housewarmings. Valid for 5 years toward painting labor."></textarea>
+
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;">
+                                    <div>
+                                        <label for="edit-promo-s2-cta-label">Button Label</label>
+                                        <input type="text" id="edit-promo-s2-cta-label" class="form-control" placeholder="Shop Gift Certificates">
+                                    </div>
+                                    <div>
+                                        <label for="edit-promo-s2-cta-href">Button Link URL</label>
+                                        <input type="text" id="edit-promo-s2-cta-href" class="form-control" placeholder="/gift-certificates/">
+                                    </div>
+                                </div>
+
+                                <div id="promo-s2-preview-wrap" style="display: none; margin-bottom: 10px; position: relative; border-radius: 6px; overflow: hidden; border: 1px solid #353535; background: #0e0e0e;">
+                                    <img id="promo-s2-preview-img" src="" alt="Slide 2 Preview" style="width: 100%; height: 100px; object-fit: cover; display: block;">
+                                    <span style="position: absolute; bottom: 6px; left: 8px; background: rgba(0, 0, 0, 0.78); color: var(--primary); font-size: 0.68rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(255, 204, 0, 0.45);">Slide 2 Image</span>
+                                </div>
+
+                                <label for="edit-promo-s2-bg">Slide 2 Image URL</label>
+                                <div style="display: flex; gap: 8px; margin-bottom: 10px;">
+                                    <input type="text" id="edit-promo-s2-bg" class="form-control" placeholder="Leave blank for default, or paste URL / upload below" style="flex: 1;">
+                                    <button type="button" class="btn-toggle-manage" onclick="window.clearPromoSlideImage('promoSlide2')" title="Reset to default fallback" style="white-space: nowrap;">✕ Reset</button>
+                                </div>
+
+                                <div class="upload-dropzone-box" onclick="document.getElementById('promo-s2-img-file').click()" style="margin-bottom: 10px;">
+                                    <div style="font-weight: 800; color: #fff;">📸 Tap to Upload Image</div>
+                                    <div style="font-size: 0.74rem; color: #a1a1aa; margin-top: 4px;">Auto-compressed &amp; saved to cloud for Slide 2</div>
+                                    <input type="file" id="promo-s2-img-file" accept="image/*" style="display: none;" onchange="window.compressAndSaveImage(this, 'promoSlide2')">
+                                </div>
+
+                                <details class="gh-sync-box" id="promo-s2-picker-details" style="margin-bottom: 10px;">
+                                    <summary class="gh-sync-summary">
+                                        <span>🖼️ Pick From Gallery</span>
+                                        <span style="font-size: 0.72rem; color: var(--primary); font-weight: 800;">Expand Picker ▾</span>
+                                    </summary>
+                                    <div style="margin-top: 10px; border-top: 1px solid #262e39; padding-top: 10px;">
+                                        <div id="promo-s2-picker-grid" class="featured-picker-grid"></div>
+                                    </div>
+                                </details>
+
+                                <label for="edit-promo-s2-opacity">Overlay Darkness: <span id="promo-s2-opacity-val">82%</span></label>
+                                <input type="range" id="edit-promo-s2-opacity" min="0" max="100" value="82" step="1" style="width: 100%; accent-color: var(--primary);" oninput="document.getElementById('promo-s2-opacity-val').textContent = this.value + '%'">
+                            </div>
+                        </details>
+                    </div>
+
                     <div class="form-group">
                         <label>Company Logo Image URL</label>
                         <input type="text" id="edit-logo-url" class="form-control" placeholder="https://...">
@@ -3695,6 +3827,73 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                     });
                 }
             }
+
+            // Populate Seasonal Promo Slider Editor Fields & Render Homepage Slider
+            const promoEnabledEl = document.getElementById('edit-promo-slider-enabled');
+            if (promoEnabledEl) promoEnabledEl.checked = window.siteData.promoSliderEnabled !== false;
+
+            const populatePromoSlideEditor = (prefix, slideKey, slideObj) => {
+                const s = (slideObj && typeof slideObj === 'object') ? slideObj : {};
+                const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val || ''; };
+                setVal(`edit-promo-${prefix}-badge`, s.badge || '');
+                setVal(`edit-promo-${prefix}-headline`, s.headline || '');
+                setVal(`edit-promo-${prefix}-subtext`, s.subtext || '');
+                setVal(`edit-promo-${prefix}-cta-label`, s.ctaLabel || '');
+                setVal(`edit-promo-${prefix}-cta-href`, s.ctaHref || '');
+                setVal(`edit-promo-${prefix}-bg`, s.imageUrl || '');
+
+                const opNum = (s.overlayOpacity !== undefined && s.overlayOpacity !== null && s.overlayOpacity !== '')
+                    ? Math.max(0, Math.min(100, parseInt(s.overlayOpacity, 10) || 0))
+                    : 82;
+                setVal(`edit-promo-${prefix}-opacity`, String(opNum));
+                const opValEl = document.getElementById(`promo-${prefix}-opacity-val`);
+                if (opValEl) opValEl.textContent = `${opNum}%`;
+
+                const pWrap = document.getElementById(`promo-${prefix}-preview-wrap`);
+                const pImg = document.getElementById(`promo-${prefix}-preview-img`);
+                if (pWrap && pImg) {
+                    if (s.imageUrl) {
+                        pImg.src = window.localPhotoPreviewMap[s.imageUrl] || s.imageUrl;
+                        pWrap.style.display = 'block';
+                    } else {
+                        pImg.src = '';
+                        pWrap.style.display = 'none';
+                    }
+                }
+
+                const pickerGrid = document.getElementById(`promo-${prefix}-picker-grid`);
+                if (pickerGrid) {
+                    pickerGrid.innerHTML = '';
+                    if (allGalleryPhotos.length === 0) {
+                        pickerGrid.innerHTML = '<p style="color:#a1a1aa; font-size:0.78rem; grid-column: 1/-1; margin: 4px 0;">Upload photos in Gallery &amp; Albums first to pick them here, or upload directly above.</p>';
+                    } else {
+                        const currentSrc = String(s.imageUrl || '').trim();
+                        allGalleryPhotos.forEach((p) => {
+                            const isActive = currentSrc && currentSrc === p.src;
+                            const item = document.createElement('div');
+                            item.className = `featured-picker-item${isActive ? ' is-selected' : ''}`;
+                            const metaText = [p.category, p.album ? `📁 ${p.album}` : '', p.caption].filter(Boolean).join(' • ');
+                            item.innerHTML = `
+                                <img src="${escapeHtml(p.displaySrc)}" alt="${escapeHtml(p.caption || p.category)}" loading="lazy">
+                                <div class="featured-picker-meta">${escapeHtml(metaText)}</div>
+                                <button type="button" class="admin-mini-btn${isActive ? ' gold' : ''}">
+                                    ${isActive ? '✓ Active Slide' : 'Use Photo'}
+                                </button>
+                            `;
+                            item.querySelector('button')?.addEventListener('click', () => window.selectPromoSlideFromGallery(slideKey, p.src));
+                            pickerGrid.appendChild(item);
+                        });
+                    }
+                }
+            };
+
+            populatePromoSlideEditor('s1', 'promoSlide1', window.siteData.promoSlide1);
+            populatePromoSlideEditor('s2', 'promoSlide2', window.siteData.promoSlide2);
+
+            if (typeof window.renderSeasonalPromoSlider === 'function') {
+                window.renderSeasonalPromoSlider(window.siteData);
+            }
+
             const allAlbums = getMergedProjectAlbums(allGalleryPhotos);
             const populatedAlbums = allAlbums.filter((a) => a.photos.length > 0);
             const homepageHighlights = getHomepageFeaturedPhotos();
@@ -4128,6 +4327,54 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             window.siteData.bannerActive = document.getElementById('edit-banner-active').checked;
             window.siteData.bannerText = document.getElementById('edit-banner-text').value;
 
+            const readPromoSlideForm = (prefix) => ({
+                badge: (document.getElementById(`edit-promo-${prefix}-badge`)?.value || '').trim(),
+                headline: (document.getElementById(`edit-promo-${prefix}-headline`)?.value || '').trim(),
+                subtext: (document.getElementById(`edit-promo-${prefix}-subtext`)?.value || '').trim(),
+                ctaLabel: (document.getElementById(`edit-promo-${prefix}-cta-label`)?.value || '').trim(),
+                ctaHref: (document.getElementById(`edit-promo-${prefix}-cta-href`)?.value || '').trim(),
+                imageUrl: (document.getElementById(`edit-promo-${prefix}-bg`)?.value || '').trim(),
+                overlayOpacity: Math.max(0, Math.min(100, parseInt(document.getElementById(`edit-promo-${prefix}-opacity`)?.value || '82', 10) || 0)),
+            });
+
+            window.siteData.promoSliderEnabled = document.getElementById('edit-promo-slider-enabled')?.checked !== false;
+            window.siteData.promoSlide1 = readPromoSlideForm('s1');
+            window.siteData.promoSlide2 = readPromoSlideForm('s2');
+
+            if (typeof window.renderSeasonalPromoSlider === 'function') {
+                window.renderSeasonalPromoSlider(window.siteData);
+            }
+
+            await window.saveSiteDataToCloud();
+        }
+
+        window.selectPromoSlideFromGallery = async function(slideKey, src) {
+            const cleanSrc = String(src || '').trim();
+            if (!cleanSrc) return;
+            const prefix = slideKey === 'promoSlide2' ? 's2' : 's1';
+            if (!window.siteData[slideKey] || typeof window.siteData[slideKey] !== 'object') {
+                window.siteData[slideKey] = {};
+            }
+            window.siteData[slideKey].imageUrl = cleanSrc;
+            const inputEl = document.getElementById(`edit-promo-${prefix}-bg`);
+            if (inputEl) inputEl.value = cleanSrc;
+            if (typeof window.renderSeasonalPromoSlider === 'function') {
+                window.renderSeasonalPromoSlider(window.siteData);
+            }
+            await window.saveSiteDataToCloud();
+        }
+
+        window.clearPromoSlideImage = async function(slideKey) {
+            const prefix = slideKey === 'promoSlide2' ? 's2' : 's1';
+            if (!window.siteData[slideKey] || typeof window.siteData[slideKey] !== 'object') {
+                window.siteData[slideKey] = {};
+            }
+            window.siteData[slideKey].imageUrl = "";
+            const inputEl = document.getElementById(`edit-promo-${prefix}-bg`);
+            if (inputEl) inputEl.value = "";
+            if (typeof window.renderSeasonalPromoSlider === 'function') {
+                window.renderSeasonalPromoSlider(window.siteData);
+            }
             await window.saveSiteDataToCloud();
         }
 
@@ -4154,8 +4401,9 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                     const img = new Image();
                     img.onload = async function() {
                         const canvas = document.createElement('canvas');
-                        const MAX_WIDTH = type === 'giftCertHero' ? 1200 : 800;
-                        const MAX_HEIGHT = type === 'giftCertHero' ? 1200 : 800;
+                        const isWideBanner = type === 'giftCertHero' || type === 'promoSlide1' || type === 'promoSlide2';
+                        const MAX_WIDTH = isWideBanner ? 1200 : 800;
+                        const MAX_HEIGHT = isWideBanner ? 1200 : 800;
                         let width = img.width;
                         let height = img.height;
 
@@ -4170,7 +4418,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                         const ctx = canvas.getContext('2d');
                         ctx.drawImage(img, 0, 0, width, height);
 
-                        const quality = type === 'giftCertHero' ? 0.72 : 0.65;
+                        const quality = isWideBanner ? 0.72 : 0.65;
                         const compressedDataUrl = canvas.toDataURL('image/jpeg', quality);
 
                         if (type === 'hero') {
@@ -4181,6 +4429,18 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                             window.siteData.giftCertHeroBg = compressedDataUrl;
                             const gcInput = document.getElementById('edit-gc-hero-bg');
                             if (gcInput) gcInput.value = compressedDataUrl;
+                            await window.saveSiteDataToCloud();
+                        } else if (type === 'promoSlide1' || type === 'promoSlide2') {
+                            const prefix = type === 'promoSlide2' ? 's2' : 's1';
+                            if (!window.siteData[type] || typeof window.siteData[type] !== 'object') {
+                                window.siteData[type] = {};
+                            }
+                            window.siteData[type].imageUrl = compressedDataUrl;
+                            const slideInput = document.getElementById(`edit-promo-${prefix}-bg`);
+                            if (slideInput) slideInput.value = compressedDataUrl;
+                            if (typeof window.renderSeasonalPromoSlider === 'function') {
+                                window.renderSeasonalPromoSlider(window.siteData);
+                            }
                             await window.saveSiteDataToCloud();
                         } else if (type === 'logo') {
                             window.siteData.logoUrl = compressedDataUrl;
@@ -5925,24 +6185,26 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
     <script>
     (function () {
         /* =====================================================================
-           SEASONAL PROMO SLIDE CONFIG — Swap images, copy, or links here anytime
+           DEFAULT SEASONAL PROMO SLIDES (Fallbacks if cloud fields are unset)
            ===================================================================== */
-        const SEASONAL_SLIDES = [
+        const DEFAULT_SEASONAL_SLIDES = [
             {
                 badge: "Winter Interior Special",
-                headlineHtml: "Now Booking <span>Winter Interior &amp; Cabinet</span> Painting",
+                headline: "Now Booking Winter Interior & Cabinet Painting",
                 subtext: "Refresh your kitchen cabinets, trim, and living spaces this winter with crisp, durable finishes.",
                 ctaLabel: "Get a Free Written Estimate",
                 ctaHref: "estimate.html",
-                imageUrl: "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=1600&q=80"
+                imageUrl: "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=1600&q=80",
+                overlayOpacity: 82
             },
             {
                 badge: "Gift Certificates Available",
-                headlineHtml: "Give a Fresh Coat — <span>Official Gift Certificates</span>",
+                headline: "Give a Fresh Coat — Official Gift Certificates",
                 subtext: "Perfect for new homeowners, holidays, and housewarmings. Valid for 5 years toward painting labor.",
                 ctaLabel: "Shop Gift Certificates",
                 ctaHref: "/gift-certificates/",
-                imageUrl: "https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=1600&q=80"
+                imageUrl: "https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=1600&q=80",
+                overlayOpacity: 82
             }
         ];
 
@@ -5954,44 +6216,19 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
         const prevBtn = document.getElementById("promo-prev-btn");
         const nextBtn = document.getElementById("promo-next-btn");
 
-        if (!carousel || !slidesMount || !dotsMount || SEASONAL_SLIDES.length === 0) return;
+        if (!carousel || !slidesMount || !dotsMount) return;
 
         let currentIndex = 0;
         let timerId = null;
+        let slideEls = [];
+        let dotEls = [];
 
-        SEASONAL_SLIDES.forEach((slide, idx) => {
-            const slideEl = document.createElement("div");
-            slideEl.className = "promo-slide" + (idx === 0 ? " is-active" : "");
-            slideEl.style.backgroundImage = `url('${slide.imageUrl}')`;
-            slideEl.setAttribute("role", "tabpanel");
-            slideEl.innerHTML = `
-                <div class="promo-content">
-                    <span class="promo-badge">${slide.badge}</span>
-                    <h2 class="promo-headline">${slide.headlineHtml}</h2>
-                    <p class="promo-subtext">${slide.subtext}</p>
-                    <a class="promo-cta" href="${slide.ctaHref}">${slide.ctaLabel}</a>
-                </div>
-            `;
-            slidesMount.appendChild(slideEl);
-
-            const dotBtn = document.createElement("button");
-            dotBtn.type = "button";
-            dotBtn.className = "promo-dot" + (idx === 0 ? " is-active" : "");
-            dotBtn.setAttribute("aria-label", `Show slide ${idx + 1}`);
-            dotBtn.addEventListener("click", () => {
-                goToSlide(idx);
-                startTimer();
-            });
-            dotsMount.appendChild(dotBtn);
-        });
-
-        const slideEls = slidesMount.querySelectorAll(".promo-slide");
-        const dotEls = dotsMount.querySelectorAll(".promo-dot");
-
-        function goToSlide(index) {
-            currentIndex = (index + slideEls.length) % slideEls.length;
-            slideEls.forEach((el, i) => el.classList.toggle("is-active", i === currentIndex));
-            dotEls.forEach((dot, i) => dot.classList.toggle("is-active", i === currentIndex));
+        function escapeText(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
         }
 
         function stopTimer() {
@@ -6001,10 +6238,91 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             }
         }
 
+        function goToSlide(index) {
+            if (slideEls.length === 0) return;
+            currentIndex = (index + slideEls.length) % slideEls.length;
+            slideEls.forEach((el, i) => el.classList.toggle("is-active", i === currentIndex));
+            dotEls.forEach((dot, i) => dot.classList.toggle("is-active", i === currentIndex));
+        }
+
         function startTimer() {
             stopTimer();
-            timerId = window.setInterval(() => goToSlide(currentIndex + 1), ROTATE_INTERVAL_MS);
+            if (slideEls.length > 1 && carousel.style.display !== "none") {
+                timerId = window.setInterval(() => goToSlide(currentIndex + 1), ROTATE_INTERVAL_MS);
+            }
         }
+
+        function resolveSlide(cloudSlide, fallback) {
+            const c = (cloudSlide && typeof cloudSlide === "object") ? cloudSlide : {};
+            const rawImg = String(c.imageUrl || "").trim() || fallback.imageUrl;
+            const resolvedImg = (window.localPhotoPreviewMap && window.localPhotoPreviewMap[rawImg]) || rawImg;
+            const rawOp = (c.overlayOpacity !== undefined && c.overlayOpacity !== null && c.overlayOpacity !== "")
+                ? parseInt(c.overlayOpacity, 10)
+                : fallback.overlayOpacity;
+            const safeOp = Number.isFinite(rawOp) ? Math.max(0, Math.min(100, rawOp)) : fallback.overlayOpacity;
+
+            return {
+                badge: String(c.badge || "").trim() || fallback.badge,
+                headline: String(c.headline || "").trim() || fallback.headline,
+                subtext: String(c.subtext || "").trim() || fallback.subtext,
+                ctaLabel: String(c.ctaLabel || "").trim() || fallback.ctaLabel,
+                ctaHref: String(c.ctaHref || "").trim() || fallback.ctaHref,
+                imageUrl: resolvedImg,
+                overlayAlpha: (safeOp / 100).toFixed(2)
+            };
+        }
+
+        window.renderSeasonalPromoSlider = function (siteData) {
+            const data = (siteData && typeof siteData === "object") ? siteData : {};
+            const enabled = data.promoSliderEnabled !== false;
+
+            if (!enabled) {
+                stopTimer();
+                carousel.style.display = "none";
+                return;
+            }
+            carousel.style.display = "";
+
+            const slides = [
+                resolveSlide(data.promoSlide1, DEFAULT_SEASONAL_SLIDES[0]),
+                resolveSlide(data.promoSlide2, DEFAULT_SEASONAL_SLIDES[1])
+            ];
+
+            slidesMount.innerHTML = "";
+            dotsMount.innerHTML = "";
+
+            slides.forEach((slide, idx) => {
+                const slideEl = document.createElement("div");
+                slideEl.className = "promo-slide" + (idx === 0 ? " is-active" : "");
+                slideEl.style.backgroundImage = `url('${slide.imageUrl.replace(/'/g, "%27")}')`;
+                slideEl.style.setProperty("--promo-overlay-alpha", slide.overlayAlpha);
+                slideEl.setAttribute("role", "tabpanel");
+                slideEl.innerHTML = `
+                    <div class="promo-content">
+                        <span class="promo-badge">${escapeText(slide.badge)}</span>
+                        <h2 class="promo-headline">${escapeText(slide.headline)}</h2>
+                        <p class="promo-subtext">${escapeText(slide.subtext)}</p>
+                        <a class="promo-cta" href="${escapeText(slide.ctaHref)}">${escapeText(slide.ctaLabel)}</a>
+                    </div>
+                `;
+                slidesMount.appendChild(slideEl);
+
+                const dotBtn = document.createElement("button");
+                dotBtn.type = "button";
+                dotBtn.className = "promo-dot" + (idx === 0 ? " is-active" : "");
+                dotBtn.setAttribute("aria-label", `Show slide ${idx + 1}`);
+                dotBtn.addEventListener("click", () => {
+                    goToSlide(idx);
+                    startTimer();
+                });
+                dotsMount.appendChild(dotBtn);
+            });
+
+            slideEls = Array.from(slidesMount.querySelectorAll(".promo-slide"));
+            dotEls = Array.from(dotsMount.querySelectorAll(".promo-dot"));
+            currentIndex = 0;
+            startTimer();
+        };
 
         prevBtn.addEventListener("click", () => {
             goToSlide(currentIndex - 1);
@@ -6022,7 +6340,8 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
         carousel.addEventListener("touchstart", stopTimer, { passive: true });
         carousel.addEventListener("touchend", startTimer, { passive: true });
 
-        startTimer();
+        // Render immediately with default fallbacks before cloud data arrives
+        window.renderSeasonalPromoSlider(window.siteData || {});
     })();
     </script>
 </body>
