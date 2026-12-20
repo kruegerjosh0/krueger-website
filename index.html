@@ -30,6 +30,13 @@ header {
     top: 0;
     z-index: 50;
 }
+header::after {
+    content: "";
+    display: block;
+    height: 2px;
+    width: 100%;
+    background: linear-gradient(90deg, rgba(255, 204, 0, 0.15) 0%, rgba(255, 204, 0, 0.85) 50%, rgba(255, 204, 0, 0.15) 100%);
+}
 .header-top-row {
     display: flex;
     align-items: center;
@@ -40,10 +47,12 @@ header {
 .logo-row {
     display: flex;
     align-items: center;
+    min-width: 0;
 }
 .logo-row a {
     display: flex;
     align-items: center;
+    gap: 10px;
     text-decoration: none;
 }
 .logo-circle {
@@ -57,7 +66,19 @@ header {
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    box-shadow: 0 0 8px rgba(255, 204, 0, 0.25);
+    box-shadow: 0 0 10px rgba(255, 204, 0, 0.28);
+}
+.logo-brand-text {
+    font-size: 1rem;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #ffffff;
+    white-space: nowrap;
+    line-height: 1.1;
+}
+.logo-brand-text span {
+    color: var(--primary);
 }
 .logo-circle img.logo-img {
     width: 100%;
@@ -99,7 +120,7 @@ header {
     display: none;
     background: var(--primary);
     color: #000000;
-    padding: 5px 12px;
+    padding: 6px 12px;
     font-weight: 900;
     font-size: 0.75rem;
     text-transform: uppercase;
@@ -126,10 +147,17 @@ header {
     .header-top-row {
         flex-wrap: wrap;
         padding: 10px 14px;
-        row-gap: 8px;
+        row-gap: 9px;
     }
     .logo-row {
         order: 1;
+    }
+    .logo-circle {
+        width: 38px;
+        height: 38px;
+    }
+    .logo-brand-text {
+        font-size: 0.88rem;
     }
     .header-actions {
         order: 2;
@@ -139,7 +167,7 @@ header {
         order: 3;
         flex: 0 0 100%;
         width: 100%;
-        padding: 0;
+        padding: 2px 0 0 0;
         display: none;
     }
     .header-center-banner.has-banner {
@@ -147,7 +175,7 @@ header {
     }
     #header-announcement-banner {
         font-size: 0.72rem;
-        padding: 6px 10px;
+        padding: 7px 10px;
         line-height: 1.3;
     }
 }
@@ -155,6 +183,7 @@ header {
     display: flex;
     align-items: center;
     gap: 8px;
+    flex-shrink: 0;
 }
 .btn-header-action {
     display: inline-flex;
@@ -187,14 +216,13 @@ header {
     fill: #ffffff;
 }
 
-/* SECONDARY NAV ROW FOR PAGES */
+/* SECONDARY NAV ROW — BORDERED PILL BUTTONS */
 .header-nav-row {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 24px;
-    padding: 10px 16px;
-    background: rgba(0, 0, 0, 0.25);
+    padding: 10px 14px;
+    background: rgba(0, 0, 0, 0.32);
     border-top: 1px solid #222;
 }
 .nav-links {
@@ -202,20 +230,82 @@ header {
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 8px 22px;
-    font-size: 0.92rem;
+    gap: 8px 10px;
+    font-size: 0.84rem;
     font-weight: 700;
 }
 .nav-links a {
-    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #e5e7eb;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    padding: 6px 14px;
     text-decoration: none;
     text-transform: capitalize;
-    transition: color 0.15s;
-    padding: 2px 4px;
     white-space: nowrap;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
 }
-.nav-links a:hover {
-    color: var(--accent-blue);
+.nav-links a:hover,
+.nav-links a:focus-visible {
+    color: #ffffff;
+    border-color: var(--accent-blue);
+    background: rgba(56, 189, 248, 0.12);
+    transform: translateY(-1px);
+    outline: none;
+}
+.nav-links a:active {
+    transform: translateY(0);
+}
+.nav-links a.nav-pill-cta {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #111111;
+    font-weight: 900;
+    box-shadow: 0 2px 10px rgba(255, 204, 0, 0.25);
+}
+.nav-links a.nav-pill-cta:hover,
+.nav-links a.nav-pill-cta:focus-visible {
+    background: #ffd633;
+    border-color: #ffd633;
+    color: #000000;
+}
+@media (max-width: 640px) {
+    .header-top-row {
+        padding: 10px 12px;
+        gap: 8px;
+    }
+    .logo-row a {
+        gap: 8px;
+    }
+    .logo-circle {
+        width: 34px;
+        height: 34px;
+    }
+    .logo-brand-text {
+        font-size: 0.78rem;
+        letter-spacing: 0.04em;
+    }
+    .header-actions {
+        gap: 6px;
+    }
+    .btn-header-action {
+        width: 34px;
+        height: 34px;
+        font-size: 1rem;
+    }
+    .header-nav-row {
+        padding: 9px 10px;
+    }
+    .nav-links {
+        gap: 6px;
+        font-size: 0.78rem;
+    }
+    .nav-links a {
+        padding: 5px 11px;
+    }
 }
 
 /* SEASONAL PROMO CAROUSEL (25%-30% Desktop Viewport Height) */
@@ -2018,6 +2108,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                             <span class="logo-monogram" id="header-logo-monogram">KP</span>
                         </div>
                     </div>
+                    <span class="logo-brand-text">KRUEGER <span>PAINTING</span></span>
                 </a>
             </div>
             <div class="header-center-banner">
@@ -2041,7 +2132,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                 <a href="gallery.html">Gallery</a>
                 <a href="#service-area">Service Area</a>
                 <a href="/gift-certificates/">Gift Certificates</a>
-                <a href="#estimate">Free Estimate</a>
+                <a href="estimate.html" class="nav-pill-cta">Free Estimate</a>
             </nav>
         </div>
     </header>
@@ -2059,7 +2150,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
         <h2><span class="hero-white" id="hero-title-white">Quality Craftsmanship.</span><br><span class="hero-yellow" id="hero-title-yellow">Flawless Finishes.</span></h2>
         <p id="hero-desc">Professional interior and exterior painting, drywall repair, and pressure washing with quality craftsmanship and durable finishes.</p>
         <div class="hero-btns">
-            <a href="#estimate" class="btn-primary">Tap for Free Estimate</a>
+            <a href="estimate.html" class="btn-primary">Tap for Free Estimate</a>
             <a href="gallery.html" class="btn-secondary">View Gallery</a>
         </div>
     </section>
@@ -2227,7 +2318,29 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
         <div class="gallery-cta-wrap">
             <a href="gallery.html" data-view-full-gallery="true" class="btn-full-gallery">View Full Project Gallery →</a>
             <p id="gallery-cta-sub" class="gallery-cta-sub">Browse all completed project albums &amp; Before / In Progress / After photos</p>
-            <a href="#estimate" class="btn-secondary" style="margin: 0; max-width: 280px;">Tap for Free Estimate</a>
+            <a href="estimate.html" class="btn-secondary" style="margin: 0; max-width: 280px;">Tap for Free Estimate</a>
+        </div>
+    </section>
+
+    <!-- COMPACT CUSTOMER REVIEWS STRIP -->
+    <section id="reviews" class="reviews-section" aria-label="Customer Reviews">
+        <div class="reviews-inner">
+            <div class="reviews-header">
+                <h3>What Homeowners Say</h3>
+                <div class="underline"></div>
+            </div>
+
+            <div id="reviews-track" class="reviews-track"></div>
+
+            <div class="reviews-carousel-controls" aria-label="Review navigation">
+                <button type="button" id="reviews-prev-btn" class="reviews-arrow-btn" aria-label="Previous review">&lsaquo;</button>
+                <div id="reviews-dots" class="reviews-dots"></div>
+                <button type="button" id="reviews-next-btn" class="reviews-arrow-btn" aria-label="Next review">&rsaquo;</button>
+            </div>
+
+            <div class="reviews-cta-row">
+                <a href="https://g.page/r/CWTldyeVglKDEBM/review" target="_blank" rel="noopener" class="reviews-google-btn">⭐ Leave a Review on Google</a>
+            </div>
         </div>
     </section>
 
@@ -2273,82 +2386,6 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <!-- COMPACT CUSTOMER REVIEWS STRIP -->
-    <section id="reviews" class="reviews-section" aria-label="Customer Reviews">
-        <div class="reviews-inner">
-            <div class="reviews-header">
-                <h3>What Homeowners Say</h3>
-                <div class="underline"></div>
-            </div>
-
-            <div id="reviews-track" class="reviews-track"></div>
-
-            <div class="reviews-carousel-controls" aria-label="Review navigation">
-                <button type="button" id="reviews-prev-btn" class="reviews-arrow-btn" aria-label="Previous review">&lsaquo;</button>
-                <div id="reviews-dots" class="reviews-dots"></div>
-                <button type="button" id="reviews-next-btn" class="reviews-arrow-btn" aria-label="Next review">&rsaquo;</button>
-            </div>
-
-            <div class="reviews-cta-row">
-                <a href="https://g.page/r/CWTldyeVglKDEBM/review" target="_blank" rel="noopener" class="reviews-google-btn">⭐ Leave a Review on Google</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- ESTIMATE REQUEST SECTION -->
-    <section id="estimate" class="estimate-section">
-        <div class="container" style="padding-top: 20px;">
-            <div class="section-title">
-                <h3>Request an Estimate</h3>
-                <div class="underline"></div>
-            </div>
-            <form action="https://formspree.io/f/xvzyorqq" method="POST">
-                <div class="form-group">
-                    <label>Services Needed (Select all that apply)</label>
-                    <div class="service-pills-grid">
-                        <label class="service-pill">
-                            <input type="checkbox" name="services" value="Interior Painting">
-                            <span class="service-pill-check" aria-hidden="true"></span>
-                            <span class="service-pill-text">Interior Painting</span>
-                        </label>
-                        <label class="service-pill">
-                            <input type="checkbox" name="services" value="Exterior / Deck">
-                            <span class="service-pill-check" aria-hidden="true"></span>
-                            <span class="service-pill-text">Exterior / Deck</span>
-                        </label>
-                        <label class="service-pill">
-                            <input type="checkbox" name="services" value="Drywall Repair">
-                            <span class="service-pill-check" aria-hidden="true"></span>
-                            <span class="service-pill-text">Drywall Repair</span>
-                        </label>
-                        <label class="service-pill">
-                            <input type="checkbox" name="services" value="Pressure Washing">
-                            <span class="service-pill-check" aria-hidden="true"></span>
-                            <span class="service-pill-text">Pressure Washing</span>
-                        </label>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label for="est-name">Name</label>
-                    <input type="text" id="est-name" class="form-control" name="name" placeholder="Your Name" required>
-                </div>
-                <div class="form-group">
-                    <label for="est-phone">Phone</label>
-                    <input type="tel" id="est-phone" class="form-control" name="phone" placeholder="Your Phone Number" required>
-                </div>
-                <div class="form-group">
-                    <label for="est-city">City / Town</label>
-                    <input type="text" id="est-city" class="form-control" name="city" placeholder="e.g. West Bend, Hartford, Campbellsport" required>
-                </div>
-                <div class="form-group">
-                    <label for="est-details">Project Details</label>
-                    <textarea id="est-details" name="details" class="form-control" placeholder="Describe your painting, deck, drywall, or pressure washing project..." required></textarea>
-                </div>
-                <button type="submit" class="btn-primary" style="max-width: 100%; border: none; cursor: pointer;">Submit Request</button>
-            </form>
         </div>
     </section>
 
@@ -5896,7 +5933,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                 headlineHtml: "Now Booking <span>Winter Interior &amp; Cabinet</span> Painting",
                 subtext: "Refresh your kitchen cabinets, trim, and living spaces this winter with crisp, durable finishes.",
                 ctaLabel: "Get a Free Written Estimate",
-                ctaHref: "#estimate",
+                ctaHref: "estimate.html",
                 imageUrl: "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=1600&q=80"
             },
             {
