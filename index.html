@@ -108,6 +108,19 @@ header {
     text-align: center;
     width: 100%;
     box-sizing: border-box;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+#header-announcement-banner:hover {
+    background: #ffd633;
+    color: #000000;
+}
+#header-announcement-banner:focus-visible {
+    background: #ffd633;
+    color: #000000;
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
 }
 @media (max-width: 768px) {
     .header-top-row {
@@ -959,174 +972,6 @@ header {
     }
     .reviews-carousel-controls {
         display: none;
-    }
-}
-
-/* GIFT CERTIFICATES SECTION */
-.gift-certs-section {
-    position: relative;
-    background-color: #121212;
-    background-image: linear-gradient(180deg, #141414 0%, #0e0e0e 100%);
-    background-size: cover;
-    background-position: center center;
-    background-repeat: no-repeat;
-    border-top: 1px solid #2b2b2b;
-    border-bottom: 1px solid #2b2b2b;
-    padding: 38px 20px 42px 20px;
-    overflow: hidden;
-}
-.gift-certs-section::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        180deg,
-        rgba(10, 10, 10, var(--gc-hero-overlay-alpha, 0.78)) 0%,
-        rgba(8, 8, 8, calc(var(--gc-hero-overlay-alpha, 0.78) + 0.08)) 100%
-    );
-    pointer-events: none;
-    z-index: 1;
-}
-.gift-certs-inner {
-    position: relative;
-    z-index: 2;
-    max-width: 960px;
-    margin: 0 auto;
-    text-align: center;
-}
-.gift-certs-header {
-    margin: 0 0 22px 0;
-}
-.gift-certs-eyebrow {
-    display: inline-block;
-    font-size: 0.72rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 1.2px;
-    color: var(--primary);
-    background: rgba(255, 204, 0, 0.10);
-    border: 1px solid rgba(255, 204, 0, 0.42);
-    padding: 4px 12px;
-    border-radius: 999px;
-    margin-bottom: 10px;
-}
-.gift-certs-header h3 {
-    font-size: 1.4rem;
-    text-transform: uppercase;
-    margin: 0;
-    font-weight: 900;
-    letter-spacing: 0.5px;
-    color: var(--text);
-}
-.gift-certs-header .underline {
-    width: 52px;
-    height: 3px;
-    background: var(--primary);
-    margin: 8px auto 12px auto;
-    border-radius: 2px;
-}
-.gift-certs-sub {
-    margin: 0 auto;
-    max-width: 560px;
-    color: #d4d4d8;
-    font-size: 0.9rem;
-    line-height: 1.5;
-}
-.gift-certs-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 14px;
-    max-width: 860px;
-    margin: 0 auto;
-}
-.gift-cert-btn {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    min-height: 82px;
-    padding: 18px 20px;
-    background: #181818;
-    border: 1.5px solid #333333;
-    border-top: 3px solid var(--primary);
-    border-radius: 10px;
-    text-decoration: none;
-    color: var(--text);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
-    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
-    box-sizing: border-box;
-}
-.gift-cert-btn:hover,
-.gift-cert-btn:focus-visible {
-    transform: translateY(-2px);
-    border-color: var(--primary);
-    background: #202020;
-    box-shadow: 0 6px 22px rgba(255, 204, 0, 0.22);
-    outline: none;
-}
-.gift-cert-btn-amount {
-    font-size: 1.65rem;
-    font-weight: 900;
-    color: var(--primary);
-    line-height: 1.1;
-    letter-spacing: -0.3px;
-}
-.gift-cert-btn-cta {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    width: 100%;
-    padding: 10px 14px;
-    margin-top: 4px;
-    border-radius: 6px;
-    background: var(--primary);
-    color: #000000;
-    font-size: 0.85rem;
-    font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: 0.35px;
-    transition: background-color 0.18s ease, color 0.18s ease;
-    box-sizing: border-box;
-}
-.gift-cert-btn:hover .gift-cert-btn-cta,
-.gift-cert-btn:focus-visible .gift-cert-btn-cta {
-    background: #ffffff;
-    color: #000000;
-}
-.gift-cert-btn--featured {
-    border: 2px solid var(--primary);
-    background: linear-gradient(180deg, #1f1d14 0%, #161616 100%);
-    box-shadow: 0 6px 22px rgba(255, 204, 0, 0.15);
-}
-.gift-cert-btn--featured:hover,
-.gift-cert-btn--featured:focus-visible {
-    border-color: #ffe066;
-    background: #242117;
-}
-.gift-certs-note {
-    margin: 20px auto 0 auto;
-    max-width: 780px;
-    padding: 14px 16px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid #2e2e2e;
-    border-left: 3px solid var(--primary);
-    border-radius: 8px;
-    color: #d4d4d8;
-    font-size: 0.83rem;
-    line-height: 1.55;
-    text-align: left;
-}
-@media (min-width: 720px) {
-    .gift-certs-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 16px;
-    }
-    .gift-certs-note {
-        text-align: center;
-        border-left: 1px solid #2e2e2e;
-        border-top: 2px solid var(--primary);
     }
 }
 
@@ -1997,7 +1842,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                 </a>
             </div>
             <div class="header-center-banner">
-                <div id="header-announcement-banner"></div>
+                <a id="header-announcement-banner" href="/gift-certificates/"></a>
             </div>
             <div class="header-actions">
                 <a href="tel:262-443-1199" class="btn-header-action btn-header-phone" id="header-phone-link" aria-label="Call Now">
@@ -2016,7 +1861,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                 <a href="#services">Services</a>
                 <a href="gallery.html">Gallery</a>
                 <a href="#service-area">Service Area</a>
-                <a href="gift-certificates/">Gift Certificates</a>
+                <a href="/gift-certificates/">Gift Certificates</a>
                 <a href="#estimate">Free Estimate</a>
             </nav>
         </div>
@@ -2266,57 +2111,6 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
         </div>
     </section>
 
-    <!-- GIFT CERTIFICATES SECTION -->
-    <section id="gift-certificates" class="gift-certs-section" aria-label="Gift Certificates">
-        <div class="gift-certs-inner">
-            <div class="gift-certs-header">
-                <span class="gift-certs-eyebrow">Official Krueger Painting Gift</span>
-                <h3>Gift Certificates</h3>
-                <div class="underline"></div>
-                <p class="gift-certs-sub">Give the gift of a freshly painted home. Choose an amount below for fast, secure online checkout.</p>
-            </div>
-
-            <div class="gift-certs-grid">
-                <a
-                    href="https://buy.stripe.com/eVqfZi1yVade4Jnh2W0Fi01"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="gift-cert-btn"
-                    data-gift-cert-link="250"
-                >
-                    <span class="gift-cert-btn-amount">$250</span>
-                    <span class="gift-cert-btn-cta">Buy $250 Gift Certificate</span>
-                </a>
-
-                <a
-                    href="https://buy.stripe.com/3cI4gAgtPfxy0t7dQK0Fi02"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="gift-cert-btn gift-cert-btn--featured"
-                    data-gift-cert-link="500"
-                >
-                    <span class="gift-cert-btn-amount">$500</span>
-                    <span class="gift-cert-btn-cta">Buy $500 Gift Certificate</span>
-                </a>
-
-                <a
-                    href="https://buy.stripe.com/bJe28s7Xjclmgs5fYS0Fi03"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="gift-cert-btn"
-                    data-gift-cert-link="1000"
-                >
-                    <span class="gift-cert-btn-amount">$1,000</span>
-                    <span class="gift-cert-btn-cta">Buy $1,000 Gift Certificate</span>
-                </a>
-            </div>
-
-            <p class="gift-certs-note" id="gift-certs-terms-note">
-                Valid toward labor only (excludes paint and materials). Fully transferable as a gift. Valid for 5 years from purchase; non-refundable. Official numbered certificate sent via email or text after payment.
-            </p>
-        </div>
-    </section>
-
     <!-- ESTIMATE REQUEST SECTION -->
     <section id="estimate" class="estimate-section">
         <div class="container" style="padding-top: 20px;">
@@ -2494,10 +2288,10 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                     <div class="form-group" style="background: #141414; padding: 15px; border-radius: 8px; border: 1px solid #2e2e2e; border-left: 4px solid var(--primary); margin-top: 16px;">
                         <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;">
                             <strong style="color: var(--primary); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.04em;">🎁 Gift Certificates Hero Image</strong>
-                            <a href="gift-certificates/" target="_blank" rel="noopener" style="color: var(--primary); font-size: 0.78rem; font-weight: 800; text-decoration: none;">Open /gift-certificates/ ↗</a>
+                            <a href="/gift-certificates/" target="_blank" rel="noopener" style="color: var(--primary); font-size: 0.78rem; font-weight: 800; text-decoration: none;">Open /gift-certificates/ ↗</a>
                         </div>
                         <p style="margin: 0 0 12px; font-size: 0.78rem; color: #a1a1aa; line-height: 1.45;">
-                            Controls the full-width hero background on <code>/gift-certificates/</code> (and the homepage Gift Certificates section). Leave blank to automatically fall back to your homepage hero image or solid charcoal.
+                            Controls the full-width hero background on <code>/gift-certificates/</code>. Leave blank to automatically fall back to your homepage hero image or solid charcoal.
                         </p>
 
                         <div id="gc-hero-preview-wrap" style="display: none; margin-bottom: 12px; position: relative; border-radius: 6px; overflow: hidden; border: 1px solid #353535; background: #0e0e0e;">
@@ -3604,18 +3398,8 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             }
             document.documentElement.style.setProperty('--hero-overlay-alpha', parseInt(window.siteData.heroOpacity) / 100);
 
-            // Gift Certificates Hero Background (homepage section + admin preview)
-            const gcSectionEl = document.getElementById('gift-certificates');
-            const activeGcBg = String(window.siteData.giftCertHeroBg || '').trim() || String(window.siteData.heroBg || '').trim();
-            if (gcSectionEl) {
-                if (activeGcBg) {
-                    gcSectionEl.style.backgroundImage = `url("${activeGcBg.replace(/"/g, '\\"')}")`;
-                } else {
-                    gcSectionEl.style.backgroundImage = '';
-                }
-            }
+            // Gift Certificates Hero Overlay (for Admin Editor controls)
             const gcOpacityPct = Math.max(40, Math.min(95, parseInt(window.siteData.giftCertHeroOpacity, 10) || 78));
-            document.documentElement.style.setProperty('--gc-hero-overlay-alpha', String(gcOpacityPct / 100));
 
             if (window.siteData.logoUrl) {
                 document.getElementById('header-logo-img').src = window.siteData.logoUrl;
