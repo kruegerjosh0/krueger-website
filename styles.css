@@ -281,27 +281,27 @@ header::after {
 
 @media (max-width: 640px) {
     .header-top-row {
-        padding: 10px 12px;
-        gap: 8px;
+        padding: 10px 10px;
+        gap: 6px;
     }
     .logo-row a {
-        gap: 8px;
+        gap: 7px;
     }
     .logo-circle {
-        width: 34px;
-        height: 34px;
+        width: 32px;
+        height: 32px;
     }
     .logo-brand-text {
-        font-size: clamp(1.08rem, 4.9vw, 1.25rem);
+        font-size: clamp(1.04rem, 4.4vw, 1.25rem);
         letter-spacing: -0.025em;
     }
     .header-actions {
-        gap: 6px;
+        gap: 5px;
     }
     .btn-header-action {
-        width: 34px;
-        height: 34px;
-        font-size: 1rem;
+        width: 32px;
+        height: 32px;
+        font-size: 0.95rem;
     }
     .header-nav-row {
         padding: 9px 10px;
@@ -313,4 +313,47 @@ header::after {
     .nav-links a {
         padding: 5px 11px;
     }
+}
+
+/* SHARED FOOTER ACTION ROW (PHONE / SMS / EMAIL) */
+.footer-contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px 14px;
+    margin: 0 0 12px 0;
+}
+.footer-sms-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(56, 189, 248, 0.12);
+    color: var(--accent-blue);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    border-radius: 999px;
+    padding: 5px 13px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-decoration: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+.footer-sms-btn:hover,
+.footer-sms-btn:focus-visible {
+    background: rgba(56, 189, 248, 0.22);
+    border-color: var(--accent-blue);
+    color: #ffffff;
+    transform: translateY(-1px);
+    outline: none;
+}
+.footer-email-link {
+    color: #d1d5db;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.88rem;
+}
+.footer-email-link:hover,
+.footer-email-link:focus-visible {
+    color: var(--primary);
+    text-decoration: underline;
 }

@@ -36,8 +36,9 @@
         }
 
         if (siteData.phone) {
+            const telDigits = String(siteData.phone).replace(/\D/g, "") || siteData.phone;
             const phoneLink = document.getElementById("header-phone-link");
-            if (phoneLink) phoneLink.href = "tel:" + siteData.phone;
+            if (phoneLink) phoneLink.href = "tel:" + telDigits;
 
             const smsLink = document.getElementById("header-sms-link");
             if (smsLink) {
@@ -45,13 +46,13 @@
                 const body = isGiftPage
                     ? "Hi!%20I%20have%20a%20question%20about%20a%20Krueger%20Painting%20Gift%20Certificate."
                     : "Hi!%20I'm%20interested%20in%20getting%20a%20free%20estimate%20for%20a%20painting%20project.";
-                smsLink.href = "sms:" + siteData.phone + "?body=" + body;
+                smsLink.href = "sms:" + telDigits + "?body=" + body;
             }
 
             const footerPhone = document.getElementById("footer-phone-text");
             if (footerPhone) {
                 footerPhone.textContent = siteData.phone;
-                footerPhone.href = "tel:" + siteData.phone;
+                footerPhone.href = "tel:" + telDigits;
             }
         }
 

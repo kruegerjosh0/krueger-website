@@ -8,6 +8,37 @@
     <meta property="og:title" content="Krueger Painting | Professional Painting">
     <meta property="og:description" content="Fully insured interior and exterior painting, deck staining, drywall repair, and pressure washing serving Washington County and Southern Fond du Lac County, WI.">
     <link rel="stylesheet" href="/styles.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": ["HousePainter", "LocalBusiness"],
+      "name": "Krueger Painting",
+      "url": "https://kruegerpaintingwi.com",
+      "telephone": "+1-262-443-1199",
+      "email": "krueptg@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "N630 Moraine Dr.",
+        "addressLocality": "Campbellsport",
+        "addressRegion": "WI",
+        "postalCode": "53010",
+        "addressCountry": "US"
+      },
+      "areaServed": [
+        {
+          "@type": "AdministrativeArea",
+          "name": "Washington County, WI"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Southern Fond du Lac County, WI"
+        }
+      ],
+      "sameAs": [
+        "https://www.facebook.com/share/1EySXfm7FM/"
+      ]
+    }
+    </script>
 
     <style>
 /* SEASONAL PROMO CAROUSEL (25%-30% Desktop Viewport Height) */
@@ -1834,6 +1865,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                 <a href="/#services">Services</a>
                 <a href="/gallery.html">Gallery</a>
                 <a href="/#service-area">Service Area</a>
+                <a href="/faq.html">FAQ</a>
                 <a href="/gift-certificates/">Gift Certificates</a>
                 <a href="/estimate.html" class="nav-pill-cta">Free Estimate</a>
             </nav>
@@ -2095,7 +2127,11 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
 
     <!-- FOOTER -->
     <footer>
-        <p class="footer-phone"><strong>Phone:</strong> <a href="tel:262-443-1199" id="footer-phone-text">262-443-1199</a></p>
+        <p class="footer-phone"><strong>Phone:</strong> <a href="tel:2624431199" id="footer-phone-text">262-443-1199</a></p>
+        <div class="footer-contact-row">
+            <a href="sms:2624431199?body=Hi!%20Here%20is%20a%20photo%20of%20my%20project%20for%20a%20quote." class="footer-sms-btn">📷 Text a Photo for a Quote</a>
+            <a href="mailto:krueptg@gmail.com" class="footer-email-link">krueptg@gmail.com</a>
+        </div>
         <p style="margin: 0 0 12px 0;">
             <a href="https://g.page/r/CWTldyeVglKDEBM/review" target="_blank" rel="noopener" class="footer-review-btn">⭐ Leave a Review on Google</a>
         </p>
@@ -2157,6 +2193,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                 <button type="button" class="admin-tab-btn active" data-admin-tab="tab-content" onclick="switchAdminTab('tab-content', event)">Website Editor</button>
                 <button type="button" class="admin-tab-btn" data-admin-tab="tab-featured" onclick="switchAdminTab('tab-featured', event)">★ Homepage Featured</button>
                 <button type="button" class="admin-tab-btn" data-admin-tab="tab-photos" onclick="switchAdminTab('tab-photos', event)">🖼️ Gallery &amp; Albums</button>
+                <button type="button" class="admin-tab-btn" data-admin-tab="tab-faqs" onclick="switchAdminTab('tab-faqs', event)">❓ FAQ Manager</button>
                 <button type="button" class="admin-tab-btn" data-admin-tab="tab-export" onclick="switchAdminTab('tab-export', event)">Cloud Status</button>
                 <button type="button" class="admin-tab-btn" onclick="handleFirebaseLogout()" style="margin-left: auto; color: #ff6b6b;">Log Out</button>
             </div>
@@ -2670,6 +2707,35 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                         </div>
                     </div>
                     <div id="admin-gallery-manager-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 10px;"></div>
+                </section>
+
+                <!-- TAB: FAQ MANAGER -->
+                <section id="tab-faqs" class="admin-card-box">
+                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 6px;">
+                        <h2 class="admin-card-title" style="margin: 0;">FAQ Manager</h2>
+                        <a href="/faq.html" target="_blank" rel="noopener" style="color: var(--primary); font-size: 0.82rem; font-weight: 800; text-decoration: none;">Open faq.html ↗</a>
+                    </div>
+                    <p class="admin-card-desc">Add, edit, reorder, or remove questions shown on <code>faq.html</code>. Changes save to Cloud Firestore (and <code>data/faqs.json</code> if GitHub Repo Sync is connected).</p>
+
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid #2d3540; border-radius: 8px; padding: 14px; margin-bottom: 18px;">
+                        <h3 style="color: var(--primary); font-size: 0.9rem; margin: 0 0 10px 0; text-transform: uppercase;">+ Add New Question &amp; Answer</h3>
+                        <div class="form-group" style="margin-bottom: 10px;">
+                            <label for="new-faq-question">Question</label>
+                            <input type="text" id="new-faq-question" class="form-control" placeholder="e.g., How far in advance should I book?">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 12px;">
+                            <label for="new-faq-answer">Answer</label>
+                            <textarea id="new-faq-answer" class="form-control" rows="3" placeholder="Enter a clear, helpful answer..."></textarea>
+                        </div>
+                        <button type="button" class="btn-primary" onclick="window.addFaqItem()" style="padding: 9px 18px; font-size: 0.84rem; border: none; cursor: pointer;">+ Add FAQ</button>
+                    </div>
+
+                    <div id="admin-faq-list" style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px;"></div>
+
+                    <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                        <button type="button" id="btn-save-faqs" class="btn-primary" onclick="window.saveFaqEdits()" style="border: none; cursor: pointer;">Save FAQ Changes Live</button>
+                        <span id="admin-faq-status" style="font-size: 0.84rem; color: #94a3b8;"></span>
+                    </div>
                 </section>
 
                 <!-- TAB 3: GITHUB EXPORT -->
@@ -3257,9 +3323,48 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             return staticData || { updatedAt: "", photos: [], albums: [], featuredPhotos: null };
         }
 
+        async function loadStaticFaqsManifest() {
+            try {
+                const res = await fetch(`/data/faqs.json?t=${Date.now()}`, { cache: "no-store" });
+                if (!res.ok) return [];
+                const data = await res.json();
+                return Array.isArray(data) ? data : (Array.isArray(data.faqs) ? data.faqs : []);
+            } catch {
+                return [];
+            }
+        }
+
+        async function commitGithubFaqs(faqsList, message) {
+            const cfg = getGithubConfig();
+            let sha = null;
+            try {
+                const file = await ghApiFetch(
+                    `data/faqs.json?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`,
+                    { method: "GET", cache: "no-store", headers: { "If-None-Match": "" } }
+                );
+                sha = file.sha;
+            } catch {}
+            const payload = {
+                updatedAt: new Date().toISOString(),
+                faqs: faqsList
+            };
+            const body = {
+                message: message || `Update data/faqs.json (${faqsList.length} items)`,
+                content: utf8ToBase64(JSON.stringify(payload, null, 2) + "\n"),
+                branch: cfg.branch
+            };
+            if (sha) body.sha = sha;
+            await ghApiFetch("data/faqs.json", {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(body)
+            });
+        }
+
         async function fetchSiteData() {
-            const [manifestData] = await Promise.all([
+            const [manifestData, staticFaqs] = await Promise.all([
                 loadStaticGalleryManifest(),
+                loadStaticFaqsManifest(),
                 (async () => {
                     try {
                         const docRef = doc(db, "content", "mainSite");
@@ -3275,6 +3380,14 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             window.manifestPhotos = Array.isArray(manifestData?.photos) ? manifestData.photos : [];
             window.manifestAlbums = Array.isArray(manifestData?.albums) ? manifestData.albums : [];
             window.manifestFeaturedPhotos = Array.isArray(manifestData?.featuredPhotos) ? manifestData.featuredPhotos : null;
+            window.manifestFaqs = Array.isArray(staticFaqs) ? staticFaqs : [];
+            if (!Array.isArray(window.siteData.faqs) || window.siteData.faqs.length === 0) {
+                window.siteData.faqs = window.manifestFaqs.map((f, idx) => ({
+                    id: String(f.id || `faq-${idx + 1}`),
+                    question: String(f.question || "").trim(),
+                    answer: String(f.answer || "").trim()
+                }));
+            }
             updateGithubConfigUI();
             renderSite();
         }
@@ -4010,6 +4123,9 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
 
         window.openAdminModal = function() {
             updateGithubConfigUI();
+            if (typeof window.renderAdminFaqManager === "function") {
+                window.renderAdminFaqManager();
+            }
             document.getElementById('admin-modal').style.display = 'flex';
         }
         window.closeAdminModal = function() { document.getElementById('admin-modal').style.display = 'none'; }
@@ -4018,6 +4134,9 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             document.querySelectorAll('.admin-tab-btn').forEach(btn => btn.classList.remove('active'));
             document.getElementById(tabId).classList.add('active-tab');
             if (event && event.currentTarget) event.currentTarget.classList.add('active');
+            if (tabId === 'tab-faqs' && typeof window.renderAdminFaqManager === 'function') {
+                window.renderAdminFaqManager();
+            }
         }
 
         window.saveContentEdits = async function() {
@@ -4054,6 +4173,142 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
 
             await window.saveSiteDataToCloud();
         }
+
+        function getAdminFaqList() {
+            if (!Array.isArray(window.siteData.faqs)) {
+                window.siteData.faqs = Array.isArray(window.manifestFaqs) ? [...window.manifestFaqs] : [];
+            }
+            return window.siteData.faqs;
+        }
+
+        function syncAdminFaqInputsToState() {
+            const listEl = document.getElementById("admin-faq-list");
+            if (!listEl) return getAdminFaqList();
+            const cards = listEl.querySelectorAll("[data-faq-idx]");
+            if (!cards.length) return getAdminFaqList();
+            const current = getAdminFaqList();
+            const next = [];
+            cards.forEach((card) => {
+                const idx = parseInt(card.getAttribute("data-faq-idx"), 10);
+                const q = (card.querySelector(".admin-faq-q-input")?.value || "").trim();
+                const a = (card.querySelector(".admin-faq-a-input")?.value || "").trim();
+                const prev = current[idx] || {};
+                next.push({
+                    id: String(prev.id || `faq-${Date.now()}-${idx}`),
+                    question: q,
+                    answer: a
+                });
+            });
+            window.siteData.faqs = next;
+            return next;
+        }
+
+        window.renderAdminFaqManager = function() {
+            const listEl = document.getElementById("admin-faq-list");
+            if (!listEl) return;
+            const faqs = getAdminFaqList();
+            listEl.innerHTML = "";
+            if (!faqs.length) {
+                listEl.innerHTML = '<div style="padding: 18px; text-align: center; color: #9ca3af; border: 1px dashed #2d3540; border-radius: 8px;">No FAQs yet. Add your first question above!</div>';
+                return;
+            }
+            faqs.forEach((faq, idx) => {
+                const card = document.createElement("div");
+                card.setAttribute("data-faq-idx", String(idx));
+                card.style.cssText = "background: #14171b; border: 1px solid #2d3540; border-radius: 8px; padding: 14px;";
+                card.innerHTML = `
+                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;">
+                        <span style="color: var(--primary); font-size: 0.78rem; font-weight: 800; text-transform: uppercase;">Question #${idx + 1}</span>
+                        <div style="display: flex; gap: 6px;">
+                            <button type="button" class="admin-mini-btn" onclick="window.moveFaqItem(${idx}, -1)" ${idx === 0 ? "disabled" : ""} title="Move Up">▲ Up</button>
+                            <button type="button" class="admin-mini-btn" onclick="window.moveFaqItem(${idx}, 1)" ${idx === faqs.length - 1 ? "disabled" : ""} title="Move Down">▼ Down</button>
+                            <button type="button" class="admin-mini-btn danger" onclick="window.deleteFaqItem(${idx})" title="Delete FAQ">🗑️ Delete</button>
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 8px;">
+                        <label style="font-size: 0.76rem; color: #cbd5e1;">Question</label>
+                        <input type="text" class="form-control admin-faq-q-input" value="${escapeHtml(faq.question || "")}" placeholder="Enter question">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label style="font-size: 0.76rem; color: #cbd5e1;">Answer</label>
+                        <textarea class="form-control admin-faq-a-input" rows="3" placeholder="Enter answer">${escapeHtml(faq.answer || "")}</textarea>
+                    </div>
+                `;
+                listEl.appendChild(card);
+            });
+        };
+
+        window.addFaqItem = function() {
+            syncAdminFaqInputsToState();
+            const qEl = document.getElementById("new-faq-question");
+            const aEl = document.getElementById("new-faq-answer");
+            const q = (qEl?.value || "").trim();
+            const a = (aEl?.value || "").trim();
+            if (!q || !a) {
+                alert("Please enter both a Question and an Answer.");
+                return;
+            }
+            const list = getAdminFaqList();
+            list.push({ id: `faq-${Date.now()}`, question: q, answer: a });
+            window.siteData.faqs = list;
+            if (qEl) qEl.value = "";
+            if (aEl) aEl.value = "";
+            window.renderAdminFaqManager();
+            const statusEl = document.getElementById("admin-faq-status");
+            if (statusEl) {
+                statusEl.style.color = "#ffcc00";
+                statusEl.textContent = "Added locally — click 'Save FAQ Changes Live' to publish.";
+            }
+        };
+
+        window.moveFaqItem = function(idx, delta) {
+            const list = syncAdminFaqInputsToState();
+            const target = idx + delta;
+            if (target < 0 || target >= list.length) return;
+            const [moved] = list.splice(idx, 1);
+            list.splice(target, 0, moved);
+            window.siteData.faqs = list;
+            window.renderAdminFaqManager();
+        };
+
+        window.deleteFaqItem = function(idx) {
+            const list = syncAdminFaqInputsToState();
+            const item = list[idx];
+            if (!item) return;
+            if (!confirm(`Delete FAQ "${item.question || `#${idx + 1}`}"?`)) return;
+            list.splice(idx, 1);
+            window.siteData.faqs = list;
+            window.renderAdminFaqManager();
+        };
+
+        window.saveFaqEdits = async function() {
+            const statusEl = document.getElementById("admin-faq-status");
+            const btnEl = document.getElementById("btn-save-faqs");
+            const list = syncAdminFaqInputsToState().filter((item) => item.question || item.answer);
+            window.siteData.faqs = list;
+            if (btnEl) btnEl.disabled = true;
+            if (statusEl) {
+                statusEl.style.color = "#94a3b8";
+                statusEl.textContent = "Saving FAQs...";
+            }
+            try {
+                await window.saveSiteDataToCloud(true);
+                if (typeof hasGithubConfig === "function" && hasGithubConfig()) {
+                    await commitGithubFaqs(list, `Update FAQs (${list.length} items)`);
+                }
+                if (statusEl) {
+                    statusEl.style.color = "#51cf66";
+                    statusEl.textContent = "Saved! FAQ updates are live on faq.html.";
+                }
+            } catch (e) {
+                if (statusEl) {
+                    statusEl.style.color = "#ff6b6b";
+                    statusEl.textContent = "Save failed: " + (e.message || "Unknown error");
+                }
+            } finally {
+                if (btnEl) btnEl.disabled = false;
+            }
+        };
 
         window.selectPromoSlideFromGallery = async function(slideKey, src) {
             const cleanSrc = String(src || '').trim();

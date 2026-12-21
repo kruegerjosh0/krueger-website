@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ &amp; What to Expect | Krueger Painting</title>
+    <meta name="description" content="Frequently asked questions about Krueger Painting — paint supply, Wisconsin insurance, scheduling, 50% day-one deposit, and drywall repairs in Washington County &amp; Southern Fond du Lac County, WI.">
+    <meta property="og:title" content="FAQ &amp; What to Expect | Krueger Painting">
+    <meta property="og:description" content="Answers to common questions about our interior &amp; exterior painting process, estimates, Sherwin-Williams coatings, and scheduling.">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": ["HousePainter", "LocalBusiness"],
+      "name": "Krueger Painting",
+      "url": "https://kruegerpaintingwi.com",
+      "telephone": "+1-262-443-1199",
+      "email": "krueptg@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "N630 Moraine Dr.",
+        "addressLocality": "Campbellsport",
+        "addressRegion": "WI",
+        "postalCode": "53010",
+        "addressCountry": "US"
+      },
+      "areaServed": [
+        {
+          "@type": "AdministrativeArea",
+          "name": "Washington County, WI"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Southern Fond du Lac County, WI"
+        }
+      ],
+      "sameAs": [
+        "https://www.facebook.com/share/1EySXfm7FM/"
+      ]
+    }
+    </script>
+    <style>
+.container { max-width: 1000px; margin: 0 auto; padding: 34px 16px 48px; }
+.back-home-row { margin-bottom: 18px; }
+.back-home-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #e5e7eb;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+.back-home-pill:hover,
+.back-home-pill:focus-visible {
+    border-color: var(--accent-blue);
+    background: rgba(56, 189, 248, 0.12);
+    color: #ffffff;
+    outline: none;
+}
+
+.section-title { text-align: center; margin-bottom: 24px; }
+.section-title h1 {
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    margin: 0 0 8px 0;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+}
+.section-title h2 {
+    font-size: clamp(1.25rem, 3vw, 1.6rem);
+    margin: 0 0 8px 0;
+    color: #ffffff;
+    text-transform: uppercase;
+}
+.section-title .underline {
+    width: 60px;
+    height: 4px;
+    background: var(--primary);
+    margin: 0 auto 12px auto;
+    border-radius: 2px;
+}
+.section-title p {
+    color: #aaa;
+    margin: 0 auto;
+    max-width: 640px;
+    font-size: 0.96rem;
+}
+
+/* 3-STEP WHAT TO EXPECT STRIP */
+.expect-section {
+    margin-bottom: 38px;
+}
+.expect-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+@media (max-width: 768px) {
+    .expect-grid {
+        grid-template-columns: 1fr;
+    }
+}
+.expect-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 20px 18px;
+    position: relative;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.expect-card:hover {
+    border-color: rgba(255, 204, 0, 0.55);
+    transform: translateY(-2px);
+}
+.expect-step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #111111;
+    font-weight: 900;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+.expect-card h3 {
+    margin: 0 0 6px 0;
+    font-size: 1.02rem;
+    color: #ffffff;
+    font-weight: 800;
+}
+.expect-card p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: #b5bcc6;
+    line-height: 1.5;
+}
+
+/* COLLAPSIBLE FAQ ACCORDION */
+.faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 820px;
+    margin: 0 auto 36px auto;
+}
+.faq-item {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.faq-item.is-open {
+    border-color: var(--primary);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+.faq-trigger {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    padding: 18px 20px;
+    text-align: left;
+    font-family: inherit;
+    font-size: 1.02rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    line-height: 1.35;
+}
+.faq-trigger:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+.faq-trigger:focus-visible {
+    outline: 2px solid var(--accent-blue);
+    outline-offset: -2px;
+}
+.faq-icon {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 204, 0, 0.45);
+    color: var(--primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    font-weight: 900;
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+.faq-item.is-open .faq-icon {
+    background: var(--primary);
+    color: #111111;
+    transform: rotate(45deg);
+}
+.faq-panel {
+    display: none;
+    padding: 0 20px 18px 20px;
+    color: #d1d5db;
+    font-size: 0.94rem;
+    line-height: 1.6;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.faq-item.is-open .faq-panel {
+    display: block;
+    padding-top: 14px;
+}
+.faq-empty {
+    text-align: center;
+    padding: 28px 18px;
+    color: #9ca3af;
+    background: var(--card-bg);
+    border: 1px dashed var(--border-color);
+    border-radius: 10px;
+}
+
+/* CTA CARD */
+.faq-cta-box {
+    max-width: 820px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, #181c20, #121519);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 24px 20px;
+    text-align: center;
+}
+.faq-cta-box h3 {
+    margin: 0 0 8px 0;
+    color: var(--primary);
+    font-size: 1.15rem;
+    text-transform: uppercase;
+}
+.faq-cta-box p {
+    margin: 0 0 18px 0;
+    color: #cbd5e1;
+    font-size: 0.92rem;
+}
+.faq-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+.btn-primary {
+    display: inline-block;
+    background: var(--primary);
+    color: #111111;
+    padding: 12px 24px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 900;
+    font-size: 0.92rem;
+    text-transform: uppercase;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+.btn-primary:hover {
+    background: #ffd633;
+    transform: translateY(-1px);
+}
+.btn-outline-blue {
+    display: inline-block;
+    background: rgba(56, 189, 248, 0.1);
+    color: var(--accent-blue);
+    border: 1px solid rgba(56, 189, 248, 0.5);
+    padding: 12px 22px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 0.92rem;
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+.btn-outline-blue:hover {
+    background: rgba(56, 189, 248, 0.2);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+footer {
+    background: var(--footer-bg);
+    padding: 24px 16px;
+    text-align: center;
+    border-top: 1px solid #333;
+    color: #999;
+    font-size: 0.9rem;
+}
+.footer-phone { font-size: 1rem; margin: 0 0 10px 0; color: #ddd; }
+.footer-phone a { color: var(--primary); text-decoration: none; font-weight: 700; }
+.footer-review-btn { display: inline-block; background: var(--primary); color: #000; padding: 10px 20px; border-radius: 4px; text-decoration: none; font-weight: 900; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 12px; transition: all 0.2s; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+.footer-review-btn:hover { background: var(--accent-blue); transform: translateY(-1px); }
+.footer-copyright { font-size: 0.75rem; color: #666; margin-top: 12px; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-top-row">
+            <div class="logo-row">
+                <a href="/" id="header-logo-link" aria-label="Krueger Painting Home">
+                    <div class="logo-circle" id="header-logo-circle">
+                        <img src="" alt="Krueger Painting logo" class="logo-img" id="header-logo-img" hidden>
+                        <div class="logo-fallback" id="header-logo-fallback">
+                            <span class="logo-monogram" id="header-logo-monogram">KP</span>
+                        </div>
+                    </div>
+                    <span class="logo-brand-text">KRUEGER PAINTING</span>
+                </a>
+            </div>
+            <div class="header-center-banner">
+                <a id="header-announcement-banner" href="/gift-certificates/"></a>
+            </div>
+            <div class="header-actions">
+                <a href="tel:262-443-1199" class="btn-header-action btn-header-phone" id="header-phone-link" aria-label="Call Now">
+                    📞
+                </a>
+                <a href="sms:262-443-1199?body=Hi!%20I'm%20interested%20in%20getting%20a%20free%20estimate%20for%20a%20painting%20project." class="btn-header-action btn-header-sms" id="header-sms-link" aria-label="Text Us">
+                    💬
+                </a>
+                <a href="https://www.facebook.com/share/1EySXfm7FM/" target="_blank" rel="noopener" class="btn-header-action btn-header-fb" aria-label="Facebook">
+                    <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                </a>
+            </div>
+        </div>
+        <div class="header-nav-row">
+            <nav class="nav-links" aria-label="Primary Navigation">
+                <a href="/#services">Services</a>
+                <a href="/gallery.html">Gallery</a>
+                <a href="/#service-area">Service Area</a>
+                <a href="/faq.html" class="active" aria-current="page">FAQ</a>
+                <a href="/gift-certificates/">Gift Certificates</a>
+                <a href="/estimate.html" class="nav-pill-cta">Free Estimate</a>
+            </nav>
+        </div>
+    </header>
+    <script src="/header-branding.js"></script>
+
+    <main>
+        <div class="container">
+            <div class="back-home-row">
+                <a href="/" class="back-home-pill">← Back to Home</a>
+            </div>
+
+            <div class="section-title">
+                <h1>Frequently Asked Questions</h1>
+                <div class="underline"></div>
+                <p>Clear answers on how we quote, prep, schedule, and stand behind every painting project.</p>
+            </div>
+
+            <!-- 3-STEP WHAT TO EXPECT STRIP -->
+            <section class="expect-section" aria-label="What to Expect">
+                <div class="expect-grid">
+                    <article class="expect-card">
+                        <span class="expect-step-num">1</span>
+                        <h3>Free Written Estimate</h3>
+                        <p>We walk the project with you and send a clear, itemized written quote—no surprises or hidden fees.</p>
+                    </article>
+                    <article class="expect-card">
+                        <span class="expect-step-num">2</span>
+                        <h3>Thorough Prep &amp; Sherwin-Williams Coatings</h3>
+                        <p>Clean masking, careful patching, sanding, priming, and durable Sherwin-Williams paints built to last.</p>
+                    </article>
+                    <article class="expect-card">
+                        <span class="expect-step-num">3</span>
+                        <h3>Final Walkthrough</h3>
+                        <p>We inspect every detail together before wrap-up so you are 100% happy with the finished space.</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- DYNAMIC FAQ ACCORDION -->
+            <section aria-label="FAQ List">
+                <div id="faq-accordion" class="faq-list">
+                    <div class="faq-empty">Loading frequently asked questions...</div>
+                </div>
+            </section>
+
+            <section class="faq-cta-box" aria-label="Still have questions?">
+                <h3>Have a Specific Question?</h3>
+                <p>Send us a quick text with a photo of your project or request a free written estimate online.</p>
+                <div class="faq-cta-actions">
+                    <a href="/estimate.html" class="btn-primary">Request Free Estimate</a>
+                    <a href="sms:2624431199?body=Hi!%20Here%20is%20a%20photo%20of%20my%20project%20for%20a%20quote." class="btn-outline-blue">📷 Text a Photo for a Quote</a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p class="footer-phone"><strong>Phone:</strong> <a href="tel:2624431199" id="footer-phone-text">262-443-1199</a></p>
+        <div class="footer-contact-row">
+            <a href="sms:2624431199?body=Hi!%20Here%20is%20a%20photo%20of%20my%20project%20for%20a%20quote." class="footer-sms-btn">📷 Text a Photo for a Quote</a>
+            <a href="mailto:krueptg@gmail.com" class="footer-email-link">krueptg@gmail.com</a>
+        </div>
+        <p style="margin: 0 0 12px 0;">
+            <a href="https://g.page/r/CWTldyeVglKDEBM/review" target="_blank" rel="noopener" class="footer-review-btn">⭐ Leave a Review on Google</a>
+        </p>
+        <p class="footer-copyright">&copy; <span id="year-copy"></span> Krueger Painting. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const yearEl = document.getElementById("year-copy");
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+        });
+    </script>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBBFi6XGAsdENyNGzHlIAjxlcqwGA9f0Cc",
+            authDomain: "kpwebsite-83a6b.firebaseapp.com",
+            projectId: "kpwebsite-83a6b",
+            storageBucket: "kpwebsite-83a6b.firebasestorage.app",
+            messagingSenderId: "489955386353",
+            appId: "1:489955386353:web:57ff0a92fb9dc3bd189a50",
+            measurementId: "G-PV7PNYLMB4"
+        };
+
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function normalizeFaqList(list) {
+            if (!Array.isArray(list)) return [];
+            return list
+                .map((item, idx) => {
+                    if (!item || typeof item !== "object") return null;
+                    const question = String(item.question || "").trim();
+                    const answer = String(item.answer || "").trim();
+                    if (!question && !answer) return null;
+                    return {
+                        id: String(item.id || `faq-${idx + 1}`),
+                        question,
+                        answer
+                    };
+                })
+                .filter(Boolean);
+        }
+
+        function renderFaqAccordion(faqs) {
+            const mount = document.getElementById("faq-accordion");
+            if (!mount) return;
+
+            if (!faqs.length) {
+                mount.innerHTML = '<div class="faq-empty">No FAQs published yet. Please call or text 262-443-1199 with any questions!</div>';
+                return;
+            }
+
+            mount.innerHTML = "";
+            faqs.forEach((faq, idx) => {
+                const item = document.createElement("article");
+                item.className = "faq-item" + (idx === 0 ? " is-open" : "");
+
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "faq-trigger";
+                btn.setAttribute("aria-expanded", idx === 0 ? "true" : "false");
+                btn.setAttribute("aria-controls", `faq-panel-${idx}`);
+                btn.innerHTML = `<span>${escapeHtml(faq.question)}</span><span class="faq-icon" aria-hidden="true">+</span>`;
+
+                const panel = document.createElement("div");
+                panel.id = `faq-panel-${idx}`;
+                panel.className = "faq-panel";
+                panel.innerHTML = escapeHtml(faq.answer).replace(/\n/g, "<br>");
+
+                btn.addEventListener("click", () => {
+                    const isOpen = item.classList.toggle("is-open");
+                    btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+                });
+
+                item.appendChild(btn);
+                item.appendChild(panel);
+                mount.appendChild(item);
+            });
+        }
+
+        async function loadStaticFaqs() {
+            try {
+                const res = await fetch(`/data/faqs.json?t=${Date.now()}`, { cache: "no-store" });
+                if (!res.ok) return [];
+                const json = await res.json();
+                return normalizeFaqList(Array.isArray(json) ? json : json.faqs);
+            } catch {
+                return [];
+            }
+        }
+
+        async function initFaqPage() {
+            const staticFaqs = await loadStaticFaqs();
+            let cloudFaqs = null;
+
+            try {
+                const app = initializeApp(firebaseConfig);
+                const db = getFirestore(app);
+                const snap = await getDoc(doc(db, "content", "mainSite"));
+                if (snap.exists()) {
+                    const data = snap.data();
+                    if (window.kpApplyHeaderBranding) {
+                        window.kpApplyHeaderBranding(data, { cache: true });
+                    }
+                    if (Array.isArray(data.faqs)) {
+                        cloudFaqs = normalizeFaqList(data.faqs);
+                    }
+                }
+            } catch (e) {
+                // Offline or Firestore unavailable: fall back cleanly to data/faqs.json
+            }
+
+            const finalFaqs = (cloudFaqs && cloudFaqs.length > 0) ? cloudFaqs : staticFaqs;
+            renderFaqAccordion(finalFaqs);
+        }
+
+        initFaqPage();
+    </script>
+</body>
+</html>
