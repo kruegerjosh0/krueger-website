@@ -900,16 +900,43 @@
         document.getElementById("btn-import-live").addEventListener("click", async () => {
             const site = getActiveSite();
             const count = state.data.promoSlides.length + state.data.faqs.length + state.data.gallery.length + state.data.services.length;
-            if (count > 0 && !confirm(`Import existing live data from content/mainSite & repo JSON files into "${site.name}"?`)) return;
             const btn = document.getElementById("btn-import-live");
             btn.disabled = true;
             btn.textContent = "Importing...";
             try {
-                state.data = await fetchLiveSeedData();
-                state.expandedPreviewId = null;
-                Object.values(state.selectedIds).forEach((s) => s.clear());
-                renderActiveTab();
-                showToast(`Imported live data into ${site.name} — click Save & Publish Live`);
+                if (site.id === DEFAULT_SITE.id) {
+                    if (count > 0 && !confirm(`Import existing live data from content/mainSite & repo JSON files into "${site.name}"?`)) return;
+                    state.data = await fetchLiveSeedData();
+                    state.expandedPreviewId = null;
+                    Object.values(state.selectedIds).forEach((s) => s.clear());
+                    renderActiveTab();
+                    showToast(`Imported live data into ${site.name} — click Save & Publish Live`);
+                } else {
+                    const snap = await getDoc(doc(db, "sites", site.id));
+                    if (!snap.exists()) {
+                        showToast(`No saved data at sites/${site.id} yet — showing clean defaults for ${site.name}`);
+                        return;
+                    }
+                    if (count > 0 && !confirm(`Reload saved Firestore data from sites/${site.id} into "${site.name}"?`)) return;
+                    const cloudDoc = snap.data() || {};
+                    const base = createEmptySiteData();
+                    state.data = {
+                        overview: { ...base.overview, ...(cloudDoc.overview || {}) },
+                        branding: { ...base.branding, bizName: site.name, ...(cloudDoc.branding || {}) },
+                        theme: { ...base.theme, ...(cloudDoc.theme || {}) },
+                        hero: { ...base.hero, ...(cloudDoc.hero || {}), sections: { ...base.hero.sections, ...(cloudDoc.hero?.sections || {}) } },
+                        seo: { ...base.seo, ...(cloudDoc.seo || {}) },
+                        promoSlides: Array.isArray(cloudDoc.promoSlides) ? cloudDoc.promoSlides : [],
+                        faqs: Array.isArray(cloudDoc.faqs) ? cloudDoc.faqs : [],
+                        gallery: Array.isArray(cloudDoc.gallery) ? cloudDoc.gallery : [],
+                        services: Array.isArray(cloudDoc.services) ? cloudDoc.services : [],
+                        reviews: Array.isArray(cloudDoc.reviews) ? cloudDoc.reviews : []
+                    };
+                    state.expandedPreviewId = null;
+                    Object.values(state.selectedIds).forEach((s) => s.clear());
+                    renderActiveTab();
+                    showToast(`Loaded live data from sites/${site.id}`);
+                }
             } catch (err) {
                 showToast("Import failed: " + err.message);
             } finally {
