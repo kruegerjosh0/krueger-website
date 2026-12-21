@@ -525,8 +525,26 @@
         function resolveAssetUrl(rawUrl) {
             const url = String(rawUrl || "").trim();
             if (!url) return "";
-            if (/^(https?:|data:|blob:|\/)/i.test(url)) return url;
+            if (/^(data:|blob:)/i.test(url)) return "";
+            if (/^(https?:|\/)/i.test(url)) return url;
             return "/" + url.replace(/^\.?\//, "");
+        }
+
+        function stripBase64Images(val) {
+            if (typeof val === "string") {
+                return /^\s*(data:image\/|blob:)/i.test(val) ? "" : val;
+            }
+            if (Array.isArray(val)) {
+                return val.map(stripBase64Images);
+            }
+            if (val && typeof val === "object") {
+                const out = {};
+                for (const [k, v] of Object.entries(val)) {
+                    if (v !== undefined) out[k] = stripBase64Images(v);
+                }
+                return out;
+            }
+            return val;
         }
 
         // AUTH
@@ -827,18 +845,20 @@
 
             // Gallery (use m.gallery if saved in admin, otherwise merge legacy galleryPhotos + gallery.json)
             if (Array.isArray(m.gallery) && m.gallery.length > 0) {
-                base.gallery = m.gallery.map((g, idx) => ({
-                    id: String(g.id || `gal-${idx + 1}`),
-                    active: g.active !== false,
-                    featured: !!g.featured,
-                    order: Number(g.order) || (idx + 1),
-                    title: String(g.title || g.caption || g.category || `Photo ${idx + 1}`).trim(),
-                    category: String(g.category || "Interior").trim(),
-                    album: String(g.album || "").trim(),
-                    stage: String(g.stage || "").trim(),
-                    imageUrl: resolveAssetUrl(g.imageUrl || g.src || ""),
-                    updatedAt: g.updatedAt || nowIso()
-                }));
+                base.gallery = m.gallery
+                    .map((g, idx) => ({
+                        id: String(g.id || `gal-${idx + 1}`),
+                        active: g.active !== false,
+                        featured: !!g.featured,
+                        order: Number(g.order) || (idx + 1),
+                        title: String(g.title || g.caption || g.category || `Photo ${idx + 1}`).trim(),
+                        category: String(g.category || "Interior").trim(),
+                        album: String(g.album || "").trim(),
+                        stage: String(g.stage || "").trim(),
+                        imageUrl: resolveAssetUrl(g.imageUrl || g.src || ""),
+                        updatedAt: g.updatedAt || nowIso()
+                    }))
+                    .filter((g) => g.imageUrl);
             } else {
                 const featuredSet = new Set(
                     [...(Array.isArray(m.featuredPhotos) ? m.featuredPhotos : []), ...(Array.isArray(galRes?.featuredPhotos) ? galRes.featuredPhotos : [])]
@@ -850,22 +870,24 @@
                 [...(Array.isArray(m.galleryPhotos) ? m.galleryPhotos : []), ...(Array.isArray(galRes?.photos) ? galRes.photos : [])].forEach((p) => {
                     if (!p || !p.src) return;
                     const norm = resolveAssetUrl(p.src);
-                    if (seenSrc.has(norm)) return;
+                    if (!norm || seenSrc.has(norm)) return;
                     seenSrc.add(norm);
                     mergedRaw.push({ ...p, src: norm });
                 });
-                base.gallery = mergedRaw.map((g, idx) => ({
-                    id: String(g.id || `gal-${idx + 1}`),
-                    active: g.active !== false,
-                    featured: !!g.featured || featuredSet.has(g.src),
-                    order: Number(g.order) || (idx + 1),
-                    title: String(g.caption || g.title || g.category || `Photo ${idx + 1}`).trim(),
-                    category: String(g.category || "Interior").trim(),
-                    album: String(g.album || "").trim(),
-                    stage: String(g.stage || "").trim(),
-                    imageUrl: resolveAssetUrl(g.src || g.imageUrl || ""),
-                    updatedAt: g.createdAt || g.updatedAt || nowIso()
-                }));
+                base.gallery = mergedRaw
+                    .map((g, idx) => ({
+                        id: String(g.id || `gal-${idx + 1}`),
+                        active: g.active !== false,
+                        featured: !!g.featured || featuredSet.has(g.src),
+                        order: Number(g.order) || (idx + 1),
+                        title: String(g.caption || g.title || g.category || `Photo ${idx + 1}`).trim(),
+                        category: String(g.category || "Interior").trim(),
+                        album: String(g.album || "").trim(),
+                        stage: String(g.stage || "").trim(),
+                        imageUrl: resolveAssetUrl(g.src || g.imageUrl || ""),
+                        updatedAt: g.createdAt || g.updatedAt || nowIso()
+                    }))
+                    .filter((g) => g.imageUrl);
             }
 
             // Services
@@ -947,42 +969,66 @@
             renderActiveTab();
         }
 
+        function assertPayloadSizeSafe(payload) {
+            const totalBytes = new Blob([JSON.stringify(payload)]).size;
+            if (totalBytes <= 900000) return totalBytes;
+
+            const top3 = Object.entries(payload)
+                .map(([key, val]) => ({ key, bytes: new Blob([JSON.stringify(val)]).size }))
+                .sort((a, b) => b.bytes - a.bytes)
+                .slice(0, 3)
+                .map((item) => `• ${item.key}: ${item.bytes.toLocaleString()} bytes`)
+                .join("\n");
+
+            alert(
+                `Save blocked: payload size (${totalBytes.toLocaleString()} bytes) exceeds the 900,000-byte safety limit.\n\n` +
+                `Top 3 largest keys:\n${top3}\n\n` +
+                `Remove large embedded data or Base64 strings before saving.`
+            );
+            throw new Error(`Payload too large (${totalBytes.toLocaleString()} bytes)`);
+        }
+
         async function saveActiveSiteContent() {
             const site = getActiveSite();
             const updatedAt = nowIso();
-            const cleanData = JSON.parse(JSON.stringify(state.data));
+            const cleanData = stripBase64Images(JSON.parse(JSON.stringify(state.data)));
+            state.data = cleanData;
 
             if (site.id === DEFAULT_SITE.id) {
                 const b = cleanData.branding || {};
                 const h = cleanData.hero || {};
-                await setDoc(doc(db, "content", "mainSite"), {
+                const payload = {
                     ...cleanData,
                     bizName: b.bizName || "Krueger Painting",
                     phone: b.phone || "",
-                    logoUrl: b.logoUrl || "",
+                    logoUrl: resolveAssetUrl(b.logoUrl || ""),
                     bannerActive: !!b.bannerActive,
                     bannerText: b.bannerText || "",
                     heroWhite: h.heroWhite || "",
                     heroYellow: h.heroYellow || "",
                     heroDesc: h.heroDesc || "",
-                    heroBg: h.heroBg || "",
+                    heroBg: resolveAssetUrl(h.heroBg || ""),
                     heroOpacity: h.heroOpacity ?? 80,
-                    giftCertHeroBg: h.giftCertHeroBg || "",
+                    giftCertHeroBg: resolveAssetUrl(h.giftCertHeroBg || ""),
                     giftCertHeroOpacity: h.giftCertHeroOpacity ?? 78,
                     updatedAt
-                }, { merge: true });
+                };
+                assertPayloadSizeSafe(payload);
+                await setDoc(doc(db, "content", "mainSite"), payload, { merge: true });
                 showToast(`Saved to ${site.name} (content/mainSite)`);
                 return;
             }
 
-            await setDoc(doc(db, "sites", site.id), {
+            const payload = {
                 id: site.id,
                 name: site.name,
                 domain: site.domain || "",
                 status: site.status || "Active",
                 ...cleanData,
                 updatedAt
-            }, { merge: true });
+            };
+            assertPayloadSizeSafe(payload);
+            await setDoc(doc(db, "sites", site.id), payload, { merge: true });
             showToast(`Saved to ${site.name}`);
         }
 
