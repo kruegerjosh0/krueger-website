@@ -318,6 +318,7 @@
         <nav class="tabs-bar" aria-label="Agency Manager Tabs">
             <button type="button" class="tab-btn active" data-tab="overview">📊 Overview &amp; Notes</button>
             <button type="button" class="tab-btn" data-tab="branding">🎨 Branding &amp; Contact</button>
+            <button type="button" class="tab-btn" data-tab="theme">🖌️ Theme &amp; Branding</button>
             <button type="button" class="tab-btn" data-tab="hero">🏠 Hero &amp; Sections</button>
             <button type="button" class="tab-btn" data-tab="promo">🎯 Promo Banners</button>
             <button type="button" class="tab-btn" data-tab="gallery">🖼️ Project Gallery</button>
@@ -416,6 +417,18 @@
                     googleReviewUrl: "https://g.page/r/CWTldyeVglKDEBM/review",
                     bannerActive: false,
                     bannerText: ""
+                },
+                theme: {
+                    accentColor: "#2563EB",
+                    accentHover: "#38BDF8",
+                    bgColor: "#0F172A",
+                    cardColor: "#1E293B",
+                    textColor: "#F8FAFC",
+                    mutedColor: "#94A3B8",
+                    headingFont: "Inter",
+                    bodyFont: "Inter",
+                    buttonRadius: "10px",
+                    buttonStyle: "solid"
                 },
                 hero: {
                     heroWhite: "Quality Craftsmanship.",
@@ -780,6 +793,7 @@
             const merged = {
                 overview: { ...base.overview, ...(cloudDoc?.overview || {}) },
                 branding: { ...base.branding, ...(cloudDoc?.branding || {}) },
+                theme: { ...base.theme, ...(cloudDoc?.theme || {}) },
                 hero: { ...base.hero, ...(cloudDoc?.hero || {}), sections: { ...base.hero.sections, ...(cloudDoc?.hero?.sections || {}) } },
                 seo: { ...base.seo, ...(cloudDoc?.seo || {}) },
                 promoSlides: Array.isArray(cloudDoc?.promoSlides) ? cloudDoc.promoSlides : [],
@@ -944,6 +958,7 @@
             const tab = state.activeTab;
             if (tab === "overview") return renderOverviewTab();
             if (tab === "branding") return renderBrandingTab();
+            if (tab === "theme") return renderThemeTab();
             if (tab === "hero") return renderHeroTab();
             if (tab === "seo") return renderSeoTab();
             if (tab === "services") return renderCollectionTab(state.servicesSubTab, true);
@@ -1076,6 +1091,190 @@
                 b.googleReviewUrl = document.getElementById("br-google").value.trim();
                 b.bannerActive = document.getElementById("br-banner-on").checked;
                 b.bannerText = document.getElementById("br-banner-txt").value.trim();
+            });
+        }
+
+        // TAB 2B: THEME & BRANDING
+        function renderThemeTab() {
+            const defaults = createEmptySiteData().theme;
+            const t = state.data.theme || (state.data.theme = { ...defaults });
+            const fontOptions = ["Inter", "Montserrat", "Poppins", "Oswald", "Roboto", "DM Sans"];
+            const colorFields = [
+                { id: "accentColor", label: "Primary Accent", def: defaults.accentColor },
+                { id: "accentHover", label: "Hover / Bright Accent", def: defaults.accentHover },
+                { id: "bgColor", label: "Page Background", def: defaults.bgColor },
+                { id: "cardColor", label: "Card Background", def: defaults.cardColor },
+                { id: "textColor", label: "Main Text", def: defaults.textColor },
+                { id: "mutedColor", label: "Muted Text", def: defaults.mutedColor }
+            ];
+
+            const renderFontOpts = (selected) => fontOptions
+                .map((f) => `<option value="${esc(f)}" ${selected === f ? "selected" : ""}>${esc(f)}</option>`)
+                .join("");
+
+            const renderColorField = (cf) => {
+                const val = /^#[0-9a-f]{6}$/i.test(t[cf.id] || "") ? t[cf.id] : cf.def;
+                return `
+                    <div class="field-group">
+                        <label for="th-${cf.id}-hex">${esc(cf.label)}</label>
+                        <div style="display:flex;gap:8px;align-items:center;">
+                            <input type="color" id="th-${cf.id}-picker" class="color-picker" value="${esc(val)}">
+                            <input type="text" id="th-${cf.id}-hex" class="form-control" value="${esc(val)}" maxlength="7" placeholder="${esc(cf.def)}" style="font-family:monospace;text-transform:uppercase;">
+                        </div>
+                    </div>
+                `;
+            };
+
+            mount.innerHTML = `
+                <div class="panel-header">
+                    <h2>Theme &amp; Branding</h2>
+                    <div class="panel-header-actions">
+                        <button type="button" id="th-reset-btn" class="btn btn-dark btn-sm">↺ Reset Defaults</button>
+                        ${renderSaveBtnHtml()}
+                    </div>
+                </div>
+
+                <div class="section-card">
+                    <h3>Color Palette</h3>
+                    <div class="grid-3">
+                        ${colorFields.map(renderColorField).join("")}
+                    </div>
+                </div>
+
+                <div class="section-card">
+                    <h3>Typography &amp; Button Style</h3>
+                    <div class="grid-2">
+                        <div class="field-group">
+                            <label for="th-headingFont">Heading Font (Google Fonts)</label>
+                            <select id="th-headingFont" class="form-control">${renderFontOpts(t.headingFont || defaults.headingFont)}</select>
+                        </div>
+                        <div class="field-group">
+                            <label for="th-bodyFont">Body Font (Google Fonts)</label>
+                            <select id="th-bodyFont" class="form-control">${renderFontOpts(t.bodyFont || defaults.bodyFont)}</select>
+                        </div>
+                    </div>
+                    <div class="grid-2">
+                        <div class="field-group" style="margin-bottom:0;">
+                            <label for="th-buttonRadius">Button Shape</label>
+                            <select id="th-buttonRadius" class="form-control">
+                                <option value="4px" ${t.buttonRadius === "4px" ? "selected" : ""}>Sharp (4px)</option>
+                                <option value="10px" ${(t.buttonRadius || "10px") === "10px" ? "selected" : ""}>Rounded (10px)</option>
+                                <option value="999px" ${t.buttonRadius === "999px" ? "selected" : ""}>Pill (999px)</option>
+                            </select>
+                        </div>
+                        <div class="field-group" style="margin-bottom:0;">
+                            <label for="th-buttonStyle">Button Fill Style</label>
+                            <select id="th-buttonStyle" class="form-control">
+                                <option value="solid" ${(t.buttonStyle || "solid") === "solid" ? "selected" : ""}>Solid Fill</option>
+                                <option value="outline" ${t.buttonStyle === "outline" ? "selected" : ""}>Dark Glass Outline</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-card">
+                    <h3>Live Theme Preview</h3>
+                    <div id="th-preview-box" style="padding:20px;border-radius:10px;border:1px solid #334155;transition:all 0.15s ease;">
+                        <div id="th-preview-swatches" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;"></div>
+                        <div id="th-preview-card" style="padding:18px;border-radius:8px;border:1px solid rgba(255,255,255,0.1);">
+                            <h4 id="th-preview-heading" style="margin:0 0 6px 0;font-size:1.15rem;font-weight:900;">Reliable Service, Styled Your Way</h4>
+                            <p id="th-preview-body" style="margin:0 0 14px 0;font-size:0.9rem;">This live preview reflects your chosen background, card surface, typography, and button styling.</p>
+                            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                                <span id="th-preview-btn-primary" style="display:inline-block;padding:9px 18px;font-weight:800;font-size:0.85rem;cursor:default;">Primary Action</span>
+                                <span id="th-preview-btn-secondary" style="display:inline-block;padding:9px 18px;font-weight:800;font-size:0.85rem;cursor:default;">Secondary Action</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            const readThemeFromDom = () => {
+                const next = {};
+                colorFields.forEach((cf) => {
+                    const hexVal = document.getElementById(`th-${cf.id}-hex`).value.trim();
+                    next[cf.id] = /^#[0-9a-f]{6}$/i.test(hexVal) ? hexVal.toUpperCase() : cf.def;
+                });
+                next.headingFont = document.getElementById("th-headingFont").value;
+                next.bodyFont = document.getElementById("th-bodyFont").value;
+                next.buttonRadius = document.getElementById("th-buttonRadius").value;
+                next.buttonStyle = document.getElementById("th-buttonStyle").value;
+                return next;
+            };
+
+            const updatePreview = () => {
+                const cur = readThemeFromDom();
+                const box = document.getElementById("th-preview-box");
+                const card = document.getElementById("th-preview-card");
+                const h = document.getElementById("th-preview-heading");
+                const p = document.getElementById("th-preview-body");
+                const b1 = document.getElementById("th-preview-btn-primary");
+                const b2 = document.getElementById("th-preview-btn-secondary");
+                const swatches = document.getElementById("th-preview-swatches");
+
+                box.style.background = cur.bgColor;
+                card.style.background = cur.cardColor;
+                card.style.borderTop = `3px solid ${cur.accentColor}`;
+                h.style.color = cur.textColor;
+                h.style.fontFamily = `'${cur.headingFont}', system-ui, sans-serif`;
+                p.style.color = cur.mutedColor;
+                p.style.fontFamily = `'${cur.bodyFont}', system-ui, sans-serif`;
+
+                b1.style.borderRadius = cur.buttonRadius;
+                b2.style.borderRadius = cur.buttonRadius;
+                if (cur.buttonStyle === "outline") {
+                    b1.style.background = "rgba(15, 23, 42, 0.72)";
+                    b1.style.color = cur.accentHover;
+                    b1.style.border = `1.5px solid ${cur.accentColor}`;
+                    b2.style.background = "transparent";
+                    b2.style.color = cur.textColor;
+                    b2.style.border = `1.5px solid ${cur.mutedColor}`;
+                } else {
+                    b1.style.background = cur.accentColor;
+                    b1.style.color = "#FFFFFF";
+                    b1.style.border = `1.5px solid ${cur.accentColor}`;
+                    b2.style.background = "transparent";
+                    b2.style.color = cur.accentHover;
+                    b2.style.border = `1.5px solid ${cur.accentHover}`;
+                }
+
+                swatches.innerHTML = colorFields.map((cf) => `
+                    <span style="display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:6px;background:rgba(0,0,0,0.35);border:1px solid rgba(255,255,255,0.12);font-size:0.72rem;color:#e2e8f0;">
+                        <span style="width:12px;height:12px;border-radius:3px;background:${esc(cur[cf.id])};border:1px solid rgba(255,255,255,0.25);"></span>
+                        ${esc(cf.label)}: <code>${esc(cur[cf.id])}</code>
+                    </span>
+                `).join("");
+            };
+
+            colorFields.forEach((cf) => {
+                const picker = document.getElementById(`th-${cf.id}-picker`);
+                const hex = document.getElementById(`th-${cf.id}-hex`);
+                picker.addEventListener("input", () => {
+                    hex.value = picker.value.toUpperCase();
+                    updatePreview();
+                });
+                hex.addEventListener("input", () => {
+                    const v = hex.value.trim();
+                    if (/^#[0-9a-f]{6}$/i.test(v)) {
+                        picker.value = v;
+                        updatePreview();
+                    }
+                });
+            });
+
+            ["th-headingFont", "th-bodyFont", "th-buttonRadius", "th-buttonStyle"].forEach((id) => {
+                document.getElementById(id).addEventListener("change", updatePreview);
+            });
+
+            document.getElementById("th-reset-btn").addEventListener("click", () => {
+                state.data.theme = { ...defaults };
+                renderThemeTab();
+                showToast("Theme reset to defaults — click Save & Publish Live");
+            });
+
+            updatePreview();
+
+            bindSaveBtn(() => {
+                state.data.theme = readThemeFromDom();
             });
         }
 
