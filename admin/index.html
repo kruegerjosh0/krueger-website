@@ -721,19 +721,67 @@
             const m = (mainSnap && mainSnap.exists()) ? mainSnap.data() : {};
             const base = createEmptySiteData();
 
-            base.branding.bizName = m.bizName || base.branding.bizName;
-            base.branding.phone = m.phone || base.branding.phone;
-            base.branding.logoUrl = resolveAssetUrl(m.logoUrl || "");
-            base.branding.bannerActive = !!m.bannerActive;
-            base.branding.bannerText = m.bannerText || "";
+            // Clear fake client placeholders before hydrating Krueger Painting from content/mainSite
+            base.overview = { status: "Active", clientNotes: "", ...(m.overview || {}) };
+            base.branding = {
+                bizName: "",
+                tagline: "",
+                logoUrl: "",
+                colorPrimary: "#ffcc00",
+                colorAccent: "#38bdf8",
+                colorBg: "#111111",
+                phone: "",
+                email: "",
+                address: "",
+                serviceAreas: "",
+                facebookUrl: "",
+                instagramUrl: "",
+                googleReviewUrl: "",
+                bannerActive: false,
+                bannerText: "",
+                ...(m.branding || {})
+            };
+            base.theme = { ...base.theme, ...(m.theme || {}) };
+            base.hero = {
+                ...base.hero,
+                heroWhite: "",
+                heroYellow: "",
+                heroDesc: "",
+                primaryCtaLabel: "Tap for Free Estimate",
+                primaryCtaHref: "estimate.html",
+                secondaryCtaLabel: "View Gallery",
+                secondaryCtaHref: "gallery.html",
+                ...(m.hero || {}),
+                sections: {
+                    ...base.hero.sections,
+                    ...((m.hero && m.hero.sections) || {})
+                }
+            };
+            base.seo = {
+                pageTitle: "",
+                metaDescription: "",
+                schemaType: "HousePainter",
+                schemaCityState: "",
+                schemaPriceRange: "$$",
+                ...(m.seo || {})
+            };
 
-            base.hero.heroWhite = m.heroWhite || base.hero.heroWhite;
-            base.hero.heroYellow = m.heroYellow || base.hero.heroYellow;
-            base.hero.heroDesc = m.heroDesc || base.hero.heroDesc;
-            base.hero.heroBg = resolveAssetUrl(m.heroBg || "");
-            base.hero.heroOpacity = parseInt(String(m.heroOpacity || "80").replace("%", ""), 10) || 80;
-            base.hero.giftCertHeroBg = resolveAssetUrl(m.giftCertHeroBg || "");
-            base.hero.giftCertHeroOpacity = parseInt(String(m.giftCertHeroOpacity || "78").replace("%", ""), 10) || 78;
+            if (m.bizName) base.branding.bizName = m.bizName;
+            if (m.phone) base.branding.phone = m.phone;
+            if (m.logoUrl !== undefined) base.branding.logoUrl = resolveAssetUrl(m.logoUrl || "");
+            else base.branding.logoUrl = resolveAssetUrl(base.branding.logoUrl || "");
+            if (m.bannerActive !== undefined) base.branding.bannerActive = !!m.bannerActive;
+            if (m.bannerText !== undefined) base.branding.bannerText = m.bannerText || "";
+
+            if (m.heroWhite) base.hero.heroWhite = m.heroWhite;
+            if (m.heroYellow) base.hero.heroYellow = m.heroYellow;
+            if (m.heroDesc) base.hero.heroDesc = m.heroDesc;
+            if (m.heroBg !== undefined) base.hero.heroBg = resolveAssetUrl(m.heroBg || "");
+            else base.hero.heroBg = resolveAssetUrl(base.hero.heroBg || "");
+            if (m.heroOpacity !== undefined) base.hero.heroOpacity = parseInt(String(m.heroOpacity || "80").replace("%", ""), 10) || 80;
+            if (m.giftCertHeroBg !== undefined) base.hero.giftCertHeroBg = resolveAssetUrl(m.giftCertHeroBg || "");
+            else base.hero.giftCertHeroBg = resolveAssetUrl(base.hero.giftCertHeroBg || "");
+            if (m.giftCertHeroOpacity !== undefined) base.hero.giftCertHeroOpacity = parseInt(String(m.giftCertHeroOpacity || "78").replace("%", ""), 10) || 78;
 
             // Promo Slides
             let rawPromos = [];
