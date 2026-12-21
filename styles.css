@@ -69,13 +69,13 @@ header::after {
     box-shadow: 0 0 10px rgba(255, 204, 0, 0.28);
 }
 .logo-brand-text {
-    font-size: 1rem;
+    font-size: 1.5rem;
     font-weight: 900;
-    letter-spacing: 0.06em;
+    letter-spacing: -0.02em;
     text-transform: uppercase;
     color: #ffffff;
     white-space: nowrap;
-    line-height: 1.1;
+    line-height: 1.05;
 }
 .logo-circle img.logo-img {
     width: 100%;
@@ -255,7 +255,8 @@ header::after {
         height: 38px;
     }
     .logo-brand-text {
-        font-size: 0.88rem;
+        font-size: 1.32rem;
+        letter-spacing: -0.02em;
     }
     .header-actions {
         order: 2;
@@ -291,8 +292,8 @@ header::after {
         height: 34px;
     }
     .logo-brand-text {
-        font-size: 0.78rem;
-        letter-spacing: 0.04em;
+        font-size: clamp(1.08rem, 4.9vw, 1.25rem);
+        letter-spacing: -0.025em;
     }
     .header-actions {
         gap: 6px;
