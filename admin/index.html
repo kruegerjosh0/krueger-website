@@ -547,17 +547,25 @@
         function getActiveSite() {
             return state.sites.find((s) => s.id === state.activeSiteId) || state.sites[0] || DEFAULT_SITE;
         }
+        const MAX_INLINE_DATA_URI_BYTES = 51200; // ~50 KB
+
         function resolveAssetUrl(rawUrl) {
             const url = String(rawUrl || "").trim();
             if (!url) return "";
-            if (/^(data:|blob:)/i.test(url)) return "";
+            if (/^blob:/i.test(url)) return "";
+            if (/^data:image\//i.test(url)) {
+                return url.length <= MAX_INLINE_DATA_URI_BYTES ? url : "";
+            }
             if (/^(https?:|\/)/i.test(url)) return url;
             return "/" + url.replace(/^\.?\//, "");
         }
 
         function stripBase64Images(val) {
             if (typeof val === "string") {
-                return /^\s*(data:image\/|blob:)/i.test(val) ? "" : val;
+                const trimmed = val.trim();
+                if (/^blob:/i.test(trimmed)) return "";
+                if (/^data:image\//i.test(trimmed) && trimmed.length > MAX_INLINE_DATA_URI_BYTES) return "";
+                return val;
             }
             if (Array.isArray(val)) {
                 return val.map(stripBase64Images);
@@ -828,11 +836,11 @@
             if (m.heroWhite) base.hero.heroWhite = m.heroWhite;
             if (m.heroYellow) base.hero.heroYellow = m.heroYellow;
             if (m.heroDesc) base.hero.heroDesc = m.heroDesc;
-            if (m.heroBg !== undefined) base.hero.heroBg = resolveAssetUrl(m.heroBg || "");
-            else base.hero.heroBg = resolveAssetUrl(base.hero.heroBg || "");
+            if (m.heroBg !== undefined && String(m.heroBg || "").trim()) base.hero.heroBg = resolveAssetUrl(m.heroBg);
+            else base.hero.heroBg = resolveAssetUrl(base.hero.heroBg || "/images/hero-bg.svg") || "/images/hero-bg.svg";
             if (m.heroOpacity !== undefined) base.hero.heroOpacity = parseInt(String(m.heroOpacity || "80").replace("%", ""), 10) || 80;
-            if (m.giftCertHeroBg !== undefined) base.hero.giftCertHeroBg = resolveAssetUrl(m.giftCertHeroBg || "");
-            else base.hero.giftCertHeroBg = resolveAssetUrl(base.hero.giftCertHeroBg || "");
+            if (m.giftCertHeroBg !== undefined && String(m.giftCertHeroBg || "").trim()) base.hero.giftCertHeroBg = resolveAssetUrl(m.giftCertHeroBg);
+            else base.hero.giftCertHeroBg = resolveAssetUrl(base.hero.giftCertHeroBg || "/images/hero-bg.svg") || "/images/hero-bg.svg";
             if (m.giftCertHeroOpacity !== undefined) base.hero.giftCertHeroOpacity = parseInt(String(m.giftCertHeroOpacity || "78").replace("%", ""), 10) || 78;
 
             // Promo Slides
@@ -1367,13 +1375,38 @@
                 </div>
             `;
             document.getElementById("br-logo-file").addEventListener("change", async (e) => {
-                const f = e.target.files?.[0];
+                const input = e.target;
+                const f = input.files?.[0];
                 if (!f) return;
+                const labelEl = input.closest("label");
+                const textNode = labelEl ? Array.from(labelEl.childNodes).find((n) => n.nodeType === 3) : null;
+                const originalText = textNode ? textNode.textContent : "";
+                if (labelEl) {
+                    labelEl.style.pointerEvents = "none";
+                    labelEl.style.opacity = "0.7";
+                    if (textNode) textNode.textContent = "⏳ Uploading...";
+                }
                 showToast("Uploading logo...");
-                const url = await uploadImageToStorage(f, "branding");
-                b.logoUrl = url;
-                renderBrandingTab();
-                showToast("Logo uploaded — click Save & Publish Live");
+                try {
+                    const url = await uploadImageToStorage(f, "branding");
+                    b.logoUrl = url;
+                    markDirty(true);
+                    renderBrandingTab();
+                    showToast("Logo uploaded — click Save & Publish All Changes");
+                } catch (err) {
+                    console.error("Logo upload failed:", err);
+                    const code = err?.code || "upload-error";
+                    const msg = err?.message || String(err);
+                    showToast(`Upload failed (${code}): ${msg}`);
+                    alert(`Logo upload failed (${code}):\n${msg}`);
+                } finally {
+                    input.value = "";
+                    if (labelEl && labelEl.isConnected) {
+                        labelEl.style.pointerEvents = "";
+                        labelEl.style.opacity = "";
+                        if (textNode) textNode.textContent = originalText;
+                    }
+                }
             });
             bindSaveBtn(() => {
                 b.bizName = document.getElementById("br-name").value.trim();
@@ -1641,20 +1674,41 @@
                     </div>
                 </div>
             `;
-            document.getElementById("hr-bg-file").addEventListener("change", async (e) => {
-                const f = e.target.files?.[0];
+            async function handleHeroFileUpload(e, fieldKey, folder, labelName) {
+                const input = e.target;
+                const f = input.files?.[0];
                 if (!f) return;
-                h.heroBg = await uploadImageToStorage(f, "hero");
-                renderHeroTab();
-                showToast("Hero image uploaded — click Save & Publish Live");
-            });
-            document.getElementById("hr-gc-file").addEventListener("change", async (e) => {
-                const f = e.target.files?.[0];
-                if (!f) return;
-                h.giftCertHeroBg = await uploadImageToStorage(f, "gift-cert");
-                renderHeroTab();
-                showToast("Gift Cert image uploaded — click Save & Publish Live");
-            });
+                const labelEl = input.closest("label");
+                const textNode = labelEl ? Array.from(labelEl.childNodes).find((n) => n.nodeType === 3) : null;
+                const originalText = textNode ? textNode.textContent : "";
+                if (labelEl) {
+                    labelEl.style.pointerEvents = "none";
+                    labelEl.style.opacity = "0.7";
+                    if (textNode) textNode.textContent = "⏳ Uploading...";
+                }
+                showToast(`Uploading ${labelName}...`);
+                try {
+                    h[fieldKey] = await uploadImageToStorage(f, folder);
+                    markDirty(true);
+                    renderHeroTab();
+                    showToast(`${labelName} uploaded — click Save & Publish All Changes`);
+                } catch (err) {
+                    console.error(`${labelName} upload failed:`, err);
+                    const code = err?.code || "upload-error";
+                    const msg = err?.message || String(err);
+                    showToast(`Upload failed (${code}): ${msg}`);
+                    alert(`${labelName} upload failed (${code}):\n${msg}`);
+                } finally {
+                    input.value = "";
+                    if (labelEl && labelEl.isConnected) {
+                        labelEl.style.pointerEvents = "";
+                        labelEl.style.opacity = "";
+                        if (textNode) textNode.textContent = originalText;
+                    }
+                }
+            }
+            document.getElementById("hr-bg-file").addEventListener("change", (e) => handleHeroFileUpload(e, "heroBg", "hero", "Hero image"));
+            document.getElementById("hr-gc-file").addEventListener("change", (e) => handleHeroFileUpload(e, "giftCertHeroBg", "gift-cert", "Gift Cert image"));
             bindSaveBtn(() => {
                 h.heroWhite = document.getElementById("hr-w").value;
                 h.heroYellow = document.getElementById("hr-y").value;

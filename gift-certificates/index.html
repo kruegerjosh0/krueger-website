@@ -699,7 +699,7 @@
                 (cloudSite && String(cloudSite.giftCertHeroBg || "").trim()) ||
                 (cmsConfig && String(cmsConfig.hero_image || "").trim()) ||
                 (cloudSite && String(cloudSite.heroBg || "").trim()) ||
-                "";
+                "/images/hero-bg.svg";
 
             const resolvedBg = resolveAssetUrl(chosenRaw);
             if (resolvedBg) {

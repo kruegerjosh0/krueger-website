@@ -3541,9 +3541,8 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                 if (headerBannerWrap) headerBannerWrap.classList.remove('has-banner');
             }
 
-            if (window.siteData.heroBg) {
-                document.querySelector('.hero').style.backgroundImage = `url(${window.siteData.heroBg})`;
-            }
+            const resolvedHeroBg = window.siteData.heroBg || "images/hero-bg.svg";
+            document.querySelector('.hero').style.backgroundImage = `url(${resolvedHeroBg})`;
             document.documentElement.style.setProperty('--hero-overlay-alpha', parseInt(window.siteData.heroOpacity) / 100);
 
             // Gift Certificates Hero Overlay (for Admin Editor controls)
