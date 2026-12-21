@@ -249,7 +249,7 @@
 
         /* TOAST */
         .toast {
-            position: fixed; bottom: 20px; right: 20px; z-index: 150; background: #14171c;
+            position: fixed; bottom: 76px; right: 20px; z-index: 150; background: #14171c;
             border: 1.5px solid var(--primary); color: #ffffff; padding: 12px 18px;
             border-radius: 10px; font-size: 0.86rem; font-weight: 800;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6); transform: translateY(16px);
@@ -257,10 +257,30 @@
         }
         .toast.show { transform: translateY(0); opacity: 1; }
 
+        /* STICKY GLOBAL SAVE BAR */
+        .sticky-save-bar {
+            position: sticky; bottom: 0; z-index: 45;
+            background: rgba(17, 19, 24, 0.94);
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            border-top: 1px solid var(--border);
+            padding: 12px 20px;
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 12px; flex-wrap: wrap;
+            box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.45);
+        }
+        .sticky-save-status {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-size: 0.82rem; font-weight: 700; color: var(--muted);
+        }
+        .sticky-save-status.is-dirty { color: #fbbf24; }
+        .sticky-save-status.is-saved { color: #4ade80; }
+
         @media (max-width: 720px) {
             .admin-topbar { padding: 10px 12px; }
-            .workspace { padding: 14px 10px 54px; }
+            .workspace { padding: 14px 10px 84px; }
             .grid-2, .grid-3 { grid-template-columns: 1fr; }
+            .sticky-save-bar { padding: 10px 12px; }
+            .sticky-save-bar .btn { width: 100%; }
         }
     </style>
 </head>
@@ -330,6 +350,11 @@
         <main class="workspace">
             <div id="tab-content-mount"></div>
         </main>
+
+        <div id="sticky-save-bar" class="sticky-save-bar">
+            <span id="unsaved-indicator" class="sticky-save-status">✓ All changes published</span>
+            <button type="button" id="btn-save-all" class="btn btn-primary">Save &amp; Publish All Changes</button>
+        </div>
     </div>
 
     <!-- EDIT / ADD ITEM MODAL -->
@@ -929,13 +954,16 @@
         }
 
         async function loadSiteContent(siteId) {
+            state.syncCurrentTab = null;
             state.data = createEmptySiteData();
+            markDirty(false);
             updateImportBtnVisibility();
             mount.innerHTML = '<div style="padding: 36px; text-align: center; color: var(--muted);">Loading site content...</div>';
 
             if (siteId === DEFAULT_SITE.id) {
                 const seed = await fetchLiveSeedData();
                 state.data = seed;
+                markDirty(false);
                 renderActiveTab();
                 return;
             }
@@ -966,6 +994,7 @@
                 services: Array.isArray(cloudDoc?.services) ? cloudDoc.services : [],
                 reviews: Array.isArray(cloudDoc?.reviews) ? cloudDoc.reviews : []
             };
+            markDirty(false);
             renderActiveTab();
         }
 
@@ -1102,9 +1131,65 @@
             return await getDownloadURL(fileRef);
         }
 
+        const unsavedIndicator = document.getElementById("unsaved-indicator");
+        const saveAllBtn = document.getElementById("btn-save-all");
+
+        function markDirty(isDirty = true) {
+            state.dirty = !!isDirty;
+            if (!unsavedIndicator) return;
+            if (state.dirty) {
+                unsavedIndicator.textContent = "● Unsaved changes (in memory)";
+                unsavedIndicator.classList.add("is-dirty");
+                unsavedIndicator.classList.remove("is-saved");
+            } else {
+                unsavedIndicator.textContent = "✓ All changes published";
+                unsavedIndicator.classList.remove("is-dirty");
+                unsavedIndicator.classList.add("is-saved");
+            }
+        }
+
+        function syncCurrentTabToState() {
+            if (typeof state.syncCurrentTab === "function") {
+                state.syncCurrentTab();
+            }
+        }
+
+        async function saveAllChanges() {
+            syncCurrentTabToState();
+            if (saveAllBtn) {
+                saveAllBtn.disabled = true;
+                saveAllBtn.textContent = "Saving & Publishing...";
+            }
+            try {
+                await saveActiveSiteContent();
+                markDirty(false);
+            } catch (err) {
+                showToast("Save error: " + (err?.message || err));
+            } finally {
+                if (saveAllBtn) {
+                    saveAllBtn.disabled = false;
+                    saveAllBtn.textContent = "Save & Publish All Changes";
+                }
+            }
+        }
+
+        if (saveAllBtn) {
+            saveAllBtn.addEventListener("click", saveAllChanges);
+        }
+
+        mount.addEventListener("input", () => {
+            syncCurrentTabToState();
+            markDirty(true);
+        });
+        mount.addEventListener("change", () => {
+            syncCurrentTabToState();
+            markDirty(true);
+        });
+
         // TAB SWITCHING
         document.querySelectorAll(".tab-btn").forEach((btn) => {
             btn.addEventListener("click", () => {
+                syncCurrentTabToState();
                 document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
                 btn.classList.add("active");
                 state.activeTab = btn.getAttribute("data-tab");
@@ -1113,20 +1198,12 @@
             });
         });
 
-        function renderSaveBtnHtml(label = "Save &amp; Publish Live") {
-            return `<button type="button" id="btn-save-publish" class="btn btn-primary">${label}</button>`;
+        function renderSaveBtnHtml() {
+            return "";
         }
 
-        function bindSaveBtn(beforeSave) {
-            const btn = document.getElementById("btn-save-publish");
-            if (!btn) return;
-            btn.addEventListener("click", async () => {
-                if (typeof beforeSave === "function") beforeSave();
-                btn.disabled = true;
-                try { await saveActiveSiteContent(); }
-                catch (err) { showToast("Save error: " + err.message); }
-                finally { btn.disabled = false; }
-            });
+        function bindSaveBtn(syncFn) {
+            state.syncCurrentTab = typeof syncFn === "function" ? syncFn : null;
         }
 
         // COLLECTION TAB METADATA
@@ -2071,8 +2148,9 @@
                     if (idx >= 0) list[idx] = base;
                 }
                 itemModal.classList.remove("is-open");
+                markDirty(true);
                 renderActiveTab();
-                showToast(`${isEdit ? "Updated" : "Added"} — click Save & Publish Live`);
+                showToast(`${isEdit ? "Updated" : "Added"} — click Save & Publish All Changes`);
             };
             itemModal.classList.add("is-open");
         }
