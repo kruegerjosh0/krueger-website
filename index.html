@@ -1839,6 +1839,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             </nav>
         </div>
     </header>
+    <script src="/header-branding.js"></script>
 
     <!-- ROTATING SEASONAL PROMO BANNER -->
     <section class="promo-carousel" id="seasonal-promo-carousel" aria-label="Seasonal Promotions">
@@ -3467,6 +3468,9 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             } else {
                 document.getElementById('header-logo-img').hidden = true;
                 document.getElementById('header-logo-fallback').hidden = false;
+            }
+            if (window.kpApplyHeaderBranding) {
+                window.kpApplyHeaderBranding(window.siteData, { cache: true });
             }
 
             // Populate Website Editor form inputs

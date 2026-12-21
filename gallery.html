@@ -1001,6 +1001,7 @@
             </nav>
         </div>
     </header>
+    <script src="/header-branding.js"></script>
 
     <!-- GALLERY HERO -->
     <section class="gallery-hero">
@@ -1386,31 +1387,12 @@
         function applyBranding(siteData) {
             if (!siteData) return;
             if (siteData.bizName) {
-                document.getElementById("header-brand-title").textContent = siteData.bizName;
+                const brandTitleEl = document.getElementById("header-brand-title");
+                if (brandTitleEl) brandTitleEl.textContent = siteData.bizName;
                 document.title = `Project Photo Gallery | ${siteData.bizName}`;
             }
-            if (siteData.phone) {
-                document.getElementById("header-phone-link").href = "tel:" + siteData.phone;
-                document.getElementById("header-sms-link").href = `sms:${siteData.phone}?body=Hi!%20I'm%20interested%20in%20getting%20a%20free%20estimate%20for%20a%20painting%20project.`;
-                const fp = document.getElementById("footer-phone-text");
-                fp.textContent = siteData.phone;
-                fp.href = "tel:" + siteData.phone;
-            }
-            if (siteData.logoUrl) {
-                const img = document.getElementById("header-logo-img");
-                img.src = siteData.logoUrl;
-                img.hidden = false;
-                document.getElementById("header-logo-fallback").hidden = true;
-            }
-            const banner = document.getElementById("header-announcement-banner");
-            const bannerWrap = banner ? banner.closest(".header-center-banner") : null;
-            if (siteData.bannerActive && siteData.bannerText) {
-                banner.textContent = siteData.bannerText;
-                banner.style.display = "block";
-                if (bannerWrap) bannerWrap.classList.add("has-banner");
-            } else {
-                if (banner) banner.style.display = "none";
-                if (bannerWrap) bannerWrap.classList.remove("has-banner");
+            if (window.kpApplyHeaderBranding) {
+                window.kpApplyHeaderBranding(siteData, { cache: true });
             }
             syncHeaderHeightVar();
         }

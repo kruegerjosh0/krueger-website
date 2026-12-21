@@ -202,10 +202,11 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
     <header>
         <div class="header-top-row">
             <div class="logo-row">
-                <a href="/" aria-label="Krueger Painting Home">
-                    <div class="logo-circle">
-                        <div class="logo-fallback">
-                            <span class="logo-monogram">KP</span>
+                <a href="/" id="header-logo-link" aria-label="Krueger Painting Home">
+                    <div class="logo-circle" id="header-logo-circle">
+                        <img src="" alt="Krueger Painting logo" class="logo-img" id="header-logo-img" hidden>
+                        <div class="logo-fallback" id="header-logo-fallback">
+                            <span class="logo-monogram" id="header-logo-monogram">KP</span>
                         </div>
                     </div>
                     <span class="logo-brand-text">KRUEGER PAINTING</span>
@@ -215,10 +216,10 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                 <a id="header-announcement-banner" href="/gift-certificates/"></a>
             </div>
             <div class="header-actions">
-                <a href="tel:262-443-1199" class="btn-header-action btn-header-phone" aria-label="Call Now">
+                <a href="tel:262-443-1199" class="btn-header-action btn-header-phone" id="header-phone-link" aria-label="Call Now">
                     📞
                 </a>
-                <a href="sms:262-443-1199?body=Hi!%20I'm%20interested%20in%20getting%20a%20free%20estimate%20for%20a%20painting%20project." class="btn-header-action btn-header-sms" aria-label="Text Us">
+                <a href="sms:262-443-1199?body=Hi!%20I'm%20interested%20in%20getting%20a%20free%20estimate%20for%20a%20painting%20project." class="btn-header-action btn-header-sms" id="header-sms-link" aria-label="Text Us">
                     💬
                 </a>
                 <a href="https://www.facebook.com/share/1EySXfm7FM/" target="_blank" rel="noopener" class="btn-header-action btn-header-fb" aria-label="Facebook">
@@ -236,6 +237,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             </nav>
         </div>
     </header>
+    <script src="/header-branding.js"></script>
 
     <main>
         <div class="container">
@@ -299,7 +301,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
     </main>
 
     <footer>
-        <p class="footer-phone"><strong>Phone:</strong> <a href="tel:262-443-1199">262-443-1199</a></p>
+        <p class="footer-phone"><strong>Phone:</strong> <a href="tel:262-443-1199" id="footer-phone-text">262-443-1199</a></p>
         <p style="margin: 0 0 12px 0;">
             <a href="https://g.page/r/CWTldyeVglKDEBM/review" target="_blank" rel="noopener" class="footer-review-btn">⭐ Leave a Review on Google</a>
         </p>
@@ -319,6 +321,31 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                 syncPillState();
             });
         });
+    </script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBBFi6XGAsdENyNGzHlIAjxlcqwGA9f0Cc",
+            authDomain: "kpwebsite-83a6b.firebaseapp.com",
+            projectId: "kpwebsite-83a6b",
+            storageBucket: "kpwebsite-83a6b.firebasestorage.app",
+            messagingSenderId: "489955386353",
+            appId: "1:489955386353:web:57ff0a92fb9dc3bd189a50",
+            measurementId: "G-PV7PNYLMB4"
+        };
+
+        try {
+            const app = initializeApp(firebaseConfig);
+            const db = getFirestore(app);
+            const snap = await getDoc(doc(db, "content", "mainSite"));
+            if (snap.exists() && window.kpApplyHeaderBranding) {
+                window.kpApplyHeaderBranding(snap.data(), { cache: true });
+            }
+        } catch (e) {
+            // Keep cached/fallback branding if offline
+        }
     </script>
 </body>
 </html>
