@@ -1,0 +1,27 @@
+{
+  "updatedAt": "2026-12-21T18:25:00.000Z",
+  "slides": [
+    {
+      "id": "promo-winter-interior",
+      "active": true,
+      "badge": "Winter Interior Special",
+      "headline": "Now Booking Winter Interior & Cabinet Painting",
+      "subtext": "Refresh your kitchen cabinets, trim, and living spaces this winter with crisp, durable finishes.",
+      "ctaLabel": "Get a Free Written Estimate",
+      "ctaHref": "estimate.html",
+      "imageUrl": "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=1600&q=80",
+      "overlayOpacity": 82
+    },
+    {
+      "id": "promo-gift-certificates",
+      "active": true,
+      "badge": "Gift Certificates Available",
+      "headline": "Give a Fresh Coat — Official Gift Certificates",
+      "subtext": "Perfect for new homeowners, holidays, and housewarmings. Valid for 5 years toward painting labor.",
+      "ctaLabel": "Shop Gift Certificates",
+      "ctaHref": "/gift-certificates/",
+      "imageUrl": "https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=1600&q=80",
+      "overlayOpacity": 82
+    }
+  ]
+}

@@ -1861,13 +1861,6 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                 <button type="button" class="btn-header-action btn-header-menu" id="header-menu-btn" aria-label="Open Menu" aria-expanded="false" aria-controls="site-nav-drawer">☰</button>
             </div>
         </div>
-        <div class="header-nav-row">
-            <nav class="nav-links" aria-label="Quick Navigation">
-                <a href="/estimate.html" class="nav-pill-cta">Free Estimate</a>
-                <a href="/gallery.html">Gallery</a>
-                <a href="/gift-certificates/">Gift Certificates</a>
-            </nav>
-        </div>
     </header>
     <script src="/header-branding.js"></script>
 
@@ -2188,6 +2181,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                 <button type="button" class="admin-tab-btn" data-admin-tab="tab-featured" onclick="switchAdminTab('tab-featured', event)">★ Homepage Featured</button>
                 <button type="button" class="admin-tab-btn" data-admin-tab="tab-photos" onclick="switchAdminTab('tab-photos', event)">🖼️ Gallery &amp; Albums</button>
                 <button type="button" class="admin-tab-btn" data-admin-tab="tab-faqs" onclick="switchAdminTab('tab-faqs', event)">❓ FAQ Manager</button>
+                <button type="button" class="admin-tab-btn" data-admin-tab="tab-promo" onclick="switchAdminTab('tab-promo', event)">🎯 Promo Banner</button>
                 <button type="button" class="admin-tab-btn" data-admin-tab="tab-export" onclick="switchAdminTab('tab-export', event)">Cloud Status</button>
                 <button type="button" class="admin-tab-btn" onclick="handleFirebaseLogout()" style="margin-left: auto; color: #ff6b6b;">Log Out</button>
             </div>
@@ -2284,136 +2278,13 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                         <input type="range" id="edit-gc-hero-opacity" min="40" max="95" value="78" step="1" style="width: 100%; accent-color: var(--primary);" oninput="document.getElementById('gc-opacity-val').textContent = this.value + '%'">
                     </div>
 
-                    <!-- SEASONAL PROMO SLIDER (HOMEPAGE) CONTROLS -->
-                    <div class="form-group" style="background: #141414; padding: 15px; border-radius: 8px; border: 1px solid #2e2e2e; border-left: 4px solid var(--primary); margin-top: 16px;">
-                        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
-                            <strong style="color: var(--primary); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.04em;">🎞️ Seasonal Promo Slider (Homepage)</strong>
-                            <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer; margin: 0; font-size: 0.8rem; font-weight: 800; color: #ffffff; text-transform: none;">
-                                <input type="checkbox" id="edit-promo-slider-enabled" checked style="width: 18px; height: 18px; accent-color: var(--primary);">
-                                <span>Enable Promo Slider</span>
-                            </label>
+                    <!-- PROMO BANNER QUICK LINK -->
+                    <div class="form-group" style="background: #141414; padding: 14px 15px; border-radius: 8px; border: 1px solid #2e2e2e; border-left: 4px solid var(--primary); margin-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+                        <div>
+                            <strong style="color: var(--primary); font-size: 0.88rem; text-transform: uppercase; letter-spacing: 0.04em; display: block; margin-bottom: 3px;">🎯 Rotating Promo Banner</strong>
+                            <span style="font-size: 0.78rem; color: #a1a1aa;">Add, edit, toggle On/Off, or reorder promo slides in the dedicated Promo Banner tab.</span>
                         </div>
-                        <p style="margin: 0 0 12px; font-size: 0.78rem; color: #a1a1aa; line-height: 1.45;">
-                            Controls the 2-slide rotating promo banner above the main homepage hero. Leave any field blank to use the built-in seasonal default.
-                        </p>
-
-                        <!-- SLIDE 1 -->
-                        <details class="gh-sync-box" open style="margin-bottom: 12px;">
-                            <summary class="gh-sync-summary">
-                                <span>❄️ Slide 1 — Seasonal / Winter Promo</span>
-                                <span style="font-size: 0.72rem; color: var(--primary); font-weight: 800;">Edit Slide 1 ▾</span>
-                            </summary>
-                            <div style="margin-top: 12px; border-top: 1px solid #262e39; padding-top: 12px;">
-                                <label for="edit-promo-s1-badge">Badge Text</label>
-                                <input type="text" id="edit-promo-s1-badge" class="form-control" placeholder="Winter Interior Special" style="margin-bottom: 10px;">
-
-                                <label for="edit-promo-s1-headline">Headline</label>
-                                <input type="text" id="edit-promo-s1-headline" class="form-control" placeholder="Now Booking Winter Interior & Cabinet Painting" style="margin-bottom: 10px;">
-
-                                <label for="edit-promo-s1-subtext">Subtext / Description</label>
-                                <textarea id="edit-promo-s1-subtext" class="form-control" style="height: 68px; margin-bottom: 10px;" placeholder="Refresh your kitchen cabinets, trim, and living spaces this winter with crisp, durable finishes."></textarea>
-
-                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;">
-                                    <div>
-                                        <label for="edit-promo-s1-cta-label">Button Label</label>
-                                        <input type="text" id="edit-promo-s1-cta-label" class="form-control" placeholder="Get a Free Written Estimate">
-                                    </div>
-                                    <div>
-                                        <label for="edit-promo-s1-cta-href">Button Link URL</label>
-                                        <input type="text" id="edit-promo-s1-cta-href" class="form-control" placeholder="estimate.html">
-                                    </div>
-                                </div>
-
-                                <div id="promo-s1-preview-wrap" style="display: none; margin-bottom: 10px; position: relative; border-radius: 6px; overflow: hidden; border: 1px solid #353535; background: #0e0e0e;">
-                                    <img id="promo-s1-preview-img" src="" alt="Slide 1 Preview" style="width: 100%; height: 100px; object-fit: cover; display: block;">
-                                    <span style="position: absolute; bottom: 6px; left: 8px; background: rgba(0, 0, 0, 0.78); color: var(--primary); font-size: 0.68rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(255, 204, 0, 0.45);">Slide 1 Image</span>
-                                </div>
-
-                                <label for="edit-promo-s1-bg">Slide 1 Image URL</label>
-                                <div style="display: flex; gap: 8px; margin-bottom: 10px;">
-                                    <input type="text" id="edit-promo-s1-bg" class="form-control" placeholder="Leave blank for default, or paste URL / upload below" style="flex: 1;">
-                                    <button type="button" class="btn-toggle-manage" onclick="window.clearPromoSlideImage('promoSlide1')" title="Reset to default fallback" style="white-space: nowrap;">✕ Reset</button>
-                                </div>
-
-                                <div class="upload-dropzone-box" onclick="document.getElementById('promo-s1-img-file').click()" style="margin-bottom: 10px;">
-                                    <div style="font-weight: 800; color: #fff;">📸 Tap to Upload Image</div>
-                                    <div style="font-size: 0.74rem; color: #a1a1aa; margin-top: 4px;">Auto-compressed &amp; saved to cloud for Slide 1</div>
-                                    <input type="file" id="promo-s1-img-file" accept="image/*" style="display: none;" onchange="window.compressAndSaveImage(this, 'promoSlide1')">
-                                </div>
-
-                                <details class="gh-sync-box" id="promo-s1-picker-details" style="margin-bottom: 10px;">
-                                    <summary class="gh-sync-summary">
-                                        <span>🖼️ Pick From Gallery</span>
-                                        <span style="font-size: 0.72rem; color: var(--primary); font-weight: 800;">Expand Picker ▾</span>
-                                    </summary>
-                                    <div style="margin-top: 10px; border-top: 1px solid #262e39; padding-top: 10px;">
-                                        <div id="promo-s1-picker-grid" class="featured-picker-grid"></div>
-                                    </div>
-                                </details>
-
-                                <label for="edit-promo-s1-opacity">Overlay Darkness: <span id="promo-s1-opacity-val">82%</span></label>
-                                <input type="range" id="edit-promo-s1-opacity" min="0" max="100" value="82" step="1" style="width: 100%; accent-color: var(--primary);" oninput="document.getElementById('promo-s1-opacity-val').textContent = this.value + '%'">
-                            </div>
-                        </details>
-
-                        <!-- SLIDE 2 -->
-                        <details class="gh-sync-box" style="margin-bottom: 4px;">
-                            <summary class="gh-sync-summary">
-                                <span>🎁 Slide 2 — Gift Certificates / Secondary Promo</span>
-                                <span style="font-size: 0.72rem; color: var(--primary); font-weight: 800;">Edit Slide 2 ▾</span>
-                            </summary>
-                            <div style="margin-top: 12px; border-top: 1px solid #262e39; padding-top: 12px;">
-                                <label for="edit-promo-s2-badge">Badge Text</label>
-                                <input type="text" id="edit-promo-s2-badge" class="form-control" placeholder="Gift Certificates Available" style="margin-bottom: 10px;">
-
-                                <label for="edit-promo-s2-headline">Headline</label>
-                                <input type="text" id="edit-promo-s2-headline" class="form-control" placeholder="Give a Fresh Coat — Official Gift Certificates" style="margin-bottom: 10px;">
-
-                                <label for="edit-promo-s2-subtext">Subtext / Description</label>
-                                <textarea id="edit-promo-s2-subtext" class="form-control" style="height: 68px; margin-bottom: 10px;" placeholder="Perfect for new homeowners, holidays, and housewarmings. Valid for 5 years toward painting labor."></textarea>
-
-                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;">
-                                    <div>
-                                        <label for="edit-promo-s2-cta-label">Button Label</label>
-                                        <input type="text" id="edit-promo-s2-cta-label" class="form-control" placeholder="Shop Gift Certificates">
-                                    </div>
-                                    <div>
-                                        <label for="edit-promo-s2-cta-href">Button Link URL</label>
-                                        <input type="text" id="edit-promo-s2-cta-href" class="form-control" placeholder="/gift-certificates/">
-                                    </div>
-                                </div>
-
-                                <div id="promo-s2-preview-wrap" style="display: none; margin-bottom: 10px; position: relative; border-radius: 6px; overflow: hidden; border: 1px solid #353535; background: #0e0e0e;">
-                                    <img id="promo-s2-preview-img" src="" alt="Slide 2 Preview" style="width: 100%; height: 100px; object-fit: cover; display: block;">
-                                    <span style="position: absolute; bottom: 6px; left: 8px; background: rgba(0, 0, 0, 0.78); color: var(--primary); font-size: 0.68rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(255, 204, 0, 0.45);">Slide 2 Image</span>
-                                </div>
-
-                                <label for="edit-promo-s2-bg">Slide 2 Image URL</label>
-                                <div style="display: flex; gap: 8px; margin-bottom: 10px;">
-                                    <input type="text" id="edit-promo-s2-bg" class="form-control" placeholder="Leave blank for default, or paste URL / upload below" style="flex: 1;">
-                                    <button type="button" class="btn-toggle-manage" onclick="window.clearPromoSlideImage('promoSlide2')" title="Reset to default fallback" style="white-space: nowrap;">✕ Reset</button>
-                                </div>
-
-                                <div class="upload-dropzone-box" onclick="document.getElementById('promo-s2-img-file').click()" style="margin-bottom: 10px;">
-                                    <div style="font-weight: 800; color: #fff;">📸 Tap to Upload Image</div>
-                                    <div style="font-size: 0.74rem; color: #a1a1aa; margin-top: 4px;">Auto-compressed &amp; saved to cloud for Slide 2</div>
-                                    <input type="file" id="promo-s2-img-file" accept="image/*" style="display: none;" onchange="window.compressAndSaveImage(this, 'promoSlide2')">
-                                </div>
-
-                                <details class="gh-sync-box" id="promo-s2-picker-details" style="margin-bottom: 10px;">
-                                    <summary class="gh-sync-summary">
-                                        <span>🖼️ Pick From Gallery</span>
-                                        <span style="font-size: 0.72rem; color: var(--primary); font-weight: 800;">Expand Picker ▾</span>
-                                    </summary>
-                                    <div style="margin-top: 10px; border-top: 1px solid #262e39; padding-top: 10px;">
-                                        <div id="promo-s2-picker-grid" class="featured-picker-grid"></div>
-                                    </div>
-                                </details>
-
-                                <label for="edit-promo-s2-opacity">Overlay Darkness: <span id="promo-s2-opacity-val">82%</span></label>
-                                <input type="range" id="edit-promo-s2-opacity" min="0" max="100" value="82" step="1" style="width: 100%; accent-color: var(--primary);" oninput="document.getElementById('promo-s2-opacity-val').textContent = this.value + '%'">
-                            </div>
-                        </details>
+                        <button type="button" class="admin-mini-btn gold" onclick="switchAdminTab('tab-promo', { currentTarget: document.querySelector('[data-admin-tab=\'tab-promo\']') })">Open Promo Banner ↗</button>
                     </div>
 
                     <div class="form-group">
@@ -2729,6 +2600,55 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                     <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
                         <button type="button" id="btn-save-faqs" class="btn-primary" onclick="window.saveFaqEdits()" style="border: none; cursor: pointer;">Save FAQ Changes Live</button>
                         <span id="admin-faq-status" style="font-size: 0.84rem; color: #94a3b8;"></span>
+                    </div>
+                </section>
+
+                <!-- TAB: PROMO BANNER MANAGER -->
+                <section id="tab-promo" class="admin-card-box">
+                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 6px;">
+                        <h2 class="admin-card-title" style="margin: 0;">Promo Banner Slides</h2>
+                        <span style="font-size: 0.76rem; color: #94a3b8; font-weight: 700;">0 active = hidden • 1 active = static • 2+ active = auto-rotate</span>
+                    </div>
+                    <p class="admin-card-desc">Add, edit, toggle On/Off, reorder, or delete rotating promo slides. Changes save live to Cloud Firestore (and <code>data/promo-slides.json</code> if GitHub Repo Sync is connected).</p>
+
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid #2d3540; border-radius: 8px; padding: 14px; margin-bottom: 18px;">
+                        <h3 style="color: var(--primary); font-size: 0.9rem; margin: 0 0 10px 0; text-transform: uppercase;">+ Add New Promo Slide</h3>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label for="new-promo-badge">Top Badge Text</label>
+                                <input type="text" id="new-promo-badge" class="form-control" placeholder="e.g., WINTER INTERIOR SPECIAL">
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label for="new-promo-headline">Main Headline</label>
+                                <input type="text" id="new-promo-headline" class="form-control" placeholder="e.g., 10% Off Cabinet Refinishing">
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 10px;">
+                            <label for="new-promo-subtext">Short Subtext</label>
+                            <textarea id="new-promo-subtext" class="form-control" rows="2" placeholder="Short description..."></textarea>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label for="new-promo-cta-label">Button Label</label>
+                                <input type="text" id="new-promo-cta-label" class="form-control" placeholder="Get a Free Written Estimate">
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label for="new-promo-cta-href">Button Link (URL or path)</label>
+                                <input type="text" id="new-promo-cta-href" class="form-control" placeholder="estimate.html">
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 12px;">
+                            <label for="new-promo-image-url">Background Image URL (Optional)</label>
+                            <input type="text" id="new-promo-image-url" class="form-control" placeholder="https://... or upload on the slide card after adding">
+                        </div>
+                        <button type="button" class="btn-primary" onclick="window.addPromoSlide()" style="padding: 9px 18px; font-size: 0.84rem; border: none; cursor: pointer;">+ Add Promo Slide</button>
+                    </div>
+
+                    <div id="admin-promo-list" style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px;"></div>
+
+                    <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                        <button type="button" id="btn-save-promo-slides" class="btn-primary" onclick="window.savePromoSlideEdits()" style="border: none; cursor: pointer;">Save &amp; Publish Promo Slides</button>
+                        <span id="admin-promo-status" style="font-size: 0.84rem; color: #94a3b8;"></span>
                     </div>
                 </section>
 
@@ -3355,10 +3275,49 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             });
         }
 
+        async function loadStaticPromoSlidesManifest() {
+            try {
+                const res = await fetch(`/data/promo-slides.json?t=${Date.now()}`, { cache: "no-store" });
+                if (!res.ok) return [];
+                const data = await res.json();
+                return Array.isArray(data) ? data : (Array.isArray(data.slides) ? data.slides : []);
+            } catch {
+                return [];
+            }
+        }
+
+        async function commitGithubPromoSlides(slidesList, message) {
+            const cfg = getGithubConfig();
+            let sha = null;
+            try {
+                const file = await ghApiFetch(
+                    `data/promo-slides.json?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`,
+                    { method: "GET", cache: "no-store", headers: { "If-None-Match": "" } }
+                );
+                sha = file.sha;
+            } catch {}
+            const payload = {
+                updatedAt: new Date().toISOString(),
+                slides: slidesList
+            };
+            const body = {
+                message: message || `Update data/promo-slides.json (${slidesList.length} slides)`,
+                content: utf8ToBase64(JSON.stringify(payload, null, 2) + "\n"),
+                branch: cfg.branch
+            };
+            if (sha) body.sha = sha;
+            await ghApiFetch("data/promo-slides.json", {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(body)
+            });
+        }
+
         async function fetchSiteData() {
-            const [manifestData, staticFaqs] = await Promise.all([
+            const [manifestData, staticFaqs, staticPromoSlides] = await Promise.all([
                 loadStaticGalleryManifest(),
                 loadStaticFaqsManifest(),
+                loadStaticPromoSlidesManifest(),
                 (async () => {
                     try {
                         const docRef = doc(db, "content", "mainSite");
@@ -3375,11 +3334,25 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             window.manifestAlbums = Array.isArray(manifestData?.albums) ? manifestData.albums : [];
             window.manifestFeaturedPhotos = Array.isArray(manifestData?.featuredPhotos) ? manifestData.featuredPhotos : null;
             window.manifestFaqs = Array.isArray(staticFaqs) ? staticFaqs : [];
+            window.manifestPromoSlides = Array.isArray(staticPromoSlides) ? staticPromoSlides : [];
             if (!Array.isArray(window.siteData.faqs) || window.siteData.faqs.length === 0) {
                 window.siteData.faqs = window.manifestFaqs.map((f, idx) => ({
                     id: String(f.id || `faq-${idx + 1}`),
                     question: String(f.question || "").trim(),
                     answer: String(f.answer || "").trim()
+                }));
+            }
+            if (!Array.isArray(window.siteData.promoSlides)) {
+                window.siteData.promoSlides = window.manifestPromoSlides.map((s, idx) => ({
+                    id: String(s.id || `promo-${idx + 1}`),
+                    active: s.active !== false,
+                    badge: String(s.badge || "").trim(),
+                    headline: String(s.headline || "").trim(),
+                    subtext: String(s.subtext || "").trim(),
+                    ctaLabel: String(s.ctaLabel || "").trim(),
+                    ctaHref: String(s.ctaHref || "").trim(),
+                    imageUrl: String(s.imageUrl || "").trim(),
+                    overlayOpacity: Number.isFinite(Number(s.overlayOpacity)) ? Number(s.overlayOpacity) : 82
                 }));
             }
             updateGithubConfigUI();
@@ -3642,67 +3615,9 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                 }
             }
 
-            // Populate Seasonal Promo Slider Editor Fields & Render Homepage Slider
-            const promoEnabledEl = document.getElementById('edit-promo-slider-enabled');
-            if (promoEnabledEl) promoEnabledEl.checked = window.siteData.promoSliderEnabled !== false;
-
-            const populatePromoSlideEditor = (prefix, slideKey, slideObj) => {
-                const s = (slideObj && typeof slideObj === 'object') ? slideObj : {};
-                const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val || ''; };
-                setVal(`edit-promo-${prefix}-badge`, s.badge || '');
-                setVal(`edit-promo-${prefix}-headline`, s.headline || '');
-                setVal(`edit-promo-${prefix}-subtext`, s.subtext || '');
-                setVal(`edit-promo-${prefix}-cta-label`, s.ctaLabel || '');
-                setVal(`edit-promo-${prefix}-cta-href`, s.ctaHref || '');
-                setVal(`edit-promo-${prefix}-bg`, s.imageUrl || '');
-
-                const opNum = (s.overlayOpacity !== undefined && s.overlayOpacity !== null && s.overlayOpacity !== '')
-                    ? Math.max(0, Math.min(100, parseInt(s.overlayOpacity, 10) || 0))
-                    : 82;
-                setVal(`edit-promo-${prefix}-opacity`, String(opNum));
-                const opValEl = document.getElementById(`promo-${prefix}-opacity-val`);
-                if (opValEl) opValEl.textContent = `${opNum}%`;
-
-                const pWrap = document.getElementById(`promo-${prefix}-preview-wrap`);
-                const pImg = document.getElementById(`promo-${prefix}-preview-img`);
-                if (pWrap && pImg) {
-                    if (s.imageUrl) {
-                        pImg.src = window.localPhotoPreviewMap[s.imageUrl] || s.imageUrl;
-                        pWrap.style.display = 'block';
-                    } else {
-                        pImg.src = '';
-                        pWrap.style.display = 'none';
-                    }
-                }
-
-                const pickerGrid = document.getElementById(`promo-${prefix}-picker-grid`);
-                if (pickerGrid) {
-                    pickerGrid.innerHTML = '';
-                    if (allGalleryPhotos.length === 0) {
-                        pickerGrid.innerHTML = '<p style="color:#a1a1aa; font-size:0.78rem; grid-column: 1/-1; margin: 4px 0;">Upload photos in Gallery &amp; Albums first to pick them here, or upload directly above.</p>';
-                    } else {
-                        const currentSrc = String(s.imageUrl || '').trim();
-                        allGalleryPhotos.forEach((p) => {
-                            const isActive = currentSrc && currentSrc === p.src;
-                            const item = document.createElement('div');
-                            item.className = `featured-picker-item${isActive ? ' is-selected' : ''}`;
-                            const metaText = [p.category, p.album ? `📁 ${p.album}` : '', p.caption].filter(Boolean).join(' • ');
-                            item.innerHTML = `
-                                <img src="${escapeHtml(p.displaySrc)}" alt="${escapeHtml(p.caption || p.category)}" loading="lazy">
-                                <div class="featured-picker-meta">${escapeHtml(metaText)}</div>
-                                <button type="button" class="admin-mini-btn${isActive ? ' gold' : ''}">
-                                    ${isActive ? '✓ Active Slide' : 'Use Photo'}
-                                </button>
-                            `;
-                            item.querySelector('button')?.addEventListener('click', () => window.selectPromoSlideFromGallery(slideKey, p.src));
-                            pickerGrid.appendChild(item);
-                        });
-                    }
-                }
-            };
-
-            populatePromoSlideEditor('s1', 'promoSlide1', window.siteData.promoSlide1);
-            populatePromoSlideEditor('s2', 'promoSlide2', window.siteData.promoSlide2);
+            if (typeof window.renderAdminPromoManager === 'function') {
+                window.renderAdminPromoManager();
+            }
 
             if (typeof window.renderSeasonalPromoSlider === 'function') {
                 window.renderSeasonalPromoSlider(window.siteData);
@@ -4120,6 +4035,9 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             if (typeof window.renderAdminFaqManager === "function") {
                 window.renderAdminFaqManager();
             }
+            if (typeof window.renderAdminPromoManager === "function") {
+                window.renderAdminPromoManager();
+            }
             document.getElementById('admin-modal').style.display = 'flex';
         }
         window.closeAdminModal = function() { document.getElementById('admin-modal').style.display = 'none'; }
@@ -4130,6 +4048,9 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             if (event && event.currentTarget) event.currentTarget.classList.add('active');
             if (tabId === 'tab-faqs' && typeof window.renderAdminFaqManager === 'function') {
                 window.renderAdminFaqManager();
+            }
+            if (tabId === 'tab-promo' && typeof window.renderAdminPromoManager === 'function') {
+                window.renderAdminPromoManager();
             }
         }
 
@@ -4147,26 +4068,249 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             window.siteData.bannerActive = document.getElementById('edit-banner-active').checked;
             window.siteData.bannerText = document.getElementById('edit-banner-text').value;
 
-            const readPromoSlideForm = (prefix) => ({
-                badge: (document.getElementById(`edit-promo-${prefix}-badge`)?.value || '').trim(),
-                headline: (document.getElementById(`edit-promo-${prefix}-headline`)?.value || '').trim(),
-                subtext: (document.getElementById(`edit-promo-${prefix}-subtext`)?.value || '').trim(),
-                ctaLabel: (document.getElementById(`edit-promo-${prefix}-cta-label`)?.value || '').trim(),
-                ctaHref: (document.getElementById(`edit-promo-${prefix}-cta-href`)?.value || '').trim(),
-                imageUrl: (document.getElementById(`edit-promo-${prefix}-bg`)?.value || '').trim(),
-                overlayOpacity: Math.max(0, Math.min(100, parseInt(document.getElementById(`edit-promo-${prefix}-opacity`)?.value || '82', 10) || 0)),
-            });
-
-            window.siteData.promoSliderEnabled = document.getElementById('edit-promo-slider-enabled')?.checked !== false;
-            window.siteData.promoSlide1 = readPromoSlideForm('s1');
-            window.siteData.promoSlide2 = readPromoSlideForm('s2');
-
-            if (typeof window.renderSeasonalPromoSlider === 'function') {
-                window.renderSeasonalPromoSlider(window.siteData);
-            }
-
             await window.saveSiteDataToCloud();
         }
+
+        function getAdminPromoSlidesList() {
+            if (!Array.isArray(window.siteData.promoSlides)) {
+                window.siteData.promoSlides = Array.isArray(window.manifestPromoSlides) ? [...window.manifestPromoSlides] : [];
+            }
+            return window.siteData.promoSlides;
+        }
+
+        function syncAdminPromoInputsToState() {
+            const listEl = document.getElementById("admin-promo-list");
+            if (!listEl) return getAdminPromoSlidesList();
+            const cards = listEl.querySelectorAll("[data-promo-idx]");
+            if (!cards.length) return getAdminPromoSlidesList();
+            const current = getAdminPromoSlidesList();
+            const next = [];
+            cards.forEach((card) => {
+                const idx = parseInt(card.getAttribute("data-promo-idx"), 10);
+                const prev = current[idx] || {};
+                const active = !!card.querySelector(".admin-promo-active-input")?.checked;
+                const badge = (card.querySelector(".admin-promo-badge-input")?.value || "").trim();
+                const headline = (card.querySelector(".admin-promo-headline-input")?.value || "").trim();
+                const subtext = (card.querySelector(".admin-promo-subtext-input")?.value || "").trim();
+                const ctaLabel = (card.querySelector(".admin-promo-cta-label-input")?.value || "").trim();
+                const ctaHref = (card.querySelector(".admin-promo-cta-href-input")?.value || "").trim();
+                const imageUrl = (card.querySelector(".admin-promo-img-input")?.value || "").trim();
+                next.push({
+                    id: String(prev.id || `promo-${Date.now()}-${idx}`),
+                    active,
+                    badge,
+                    headline,
+                    subtext,
+                    ctaLabel,
+                    ctaHref,
+                    imageUrl,
+                    overlayOpacity: Number.isFinite(Number(prev.overlayOpacity)) ? Number(prev.overlayOpacity) : 82
+                });
+            });
+            window.siteData.promoSlides = next;
+            return next;
+        }
+
+        window.renderAdminPromoManager = function() {
+            const listEl = document.getElementById("admin-promo-list");
+            if (!listEl) return;
+            const slides = getAdminPromoSlidesList();
+            listEl.innerHTML = "";
+            if (!slides.length) {
+                listEl.innerHTML = '<div style="padding: 18px; text-align: center; color: #9ca3af; border: 1px dashed #2d3540; border-radius: 8px;">No promo slides yet. Add a slide above or leave empty to hide the promo banner.</div>';
+                return;
+            }
+            slides.forEach((slide, idx) => {
+                const isActive = slide.active !== false;
+                const card = document.createElement("div");
+                card.setAttribute("data-promo-idx", String(idx));
+                card.style.cssText = `background: #14171b; border: 1px solid ${isActive ? "rgba(255, 204, 0, 0.45)" : "#2d3540"}; border-radius: 8px; padding: 14px;`;
+                card.innerHTML = `
+                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <span style="color: var(--primary); font-size: 0.78rem; font-weight: 800; text-transform: uppercase;">Slide #${idx + 1}</span>
+                            <label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 0.78rem; font-weight: 800; color: ${isActive ? "#51cf66" : "#9ca3af"}; margin: 0;">
+                                <input type="checkbox" class="admin-promo-active-input" ${isActive ? "checked" : ""} style="width: 16px; height: 16px; accent-color: var(--primary);">
+                                <span>${isActive ? "Active (On)" : "Disabled (Off)"}</span>
+                            </label>
+                        </div>
+                        <div style="display: flex; gap: 6px;">
+                            <button type="button" class="admin-mini-btn" onclick="window.movePromoSlide(${idx}, -1)" ${idx === 0 ? "disabled" : ""} title="Move Up">▲ Up</button>
+                            <button type="button" class="admin-mini-btn" onclick="window.movePromoSlide(${idx}, 1)" ${idx === slides.length - 1 ? "disabled" : ""} title="Move Down">▼ Down</button>
+                            <button type="button" class="admin-mini-btn danger" onclick="window.deletePromoSlide(${idx})" title="Delete Slide">🗑️ Delete</button>
+                        </div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label style="font-size: 0.76rem; color: #cbd5e1;">Top Badge Text</label>
+                            <input type="text" class="form-control admin-promo-badge-input" value="${escapeHtml(slide.badge || "")}" placeholder="e.g., WINTER INTERIOR SPECIAL">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label style="font-size: 0.76rem; color: #cbd5e1;">Main Headline</label>
+                            <input type="text" class="form-control admin-promo-headline-input" value="${escapeHtml(slide.headline || "")}" placeholder="Main headline">
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 8px;">
+                        <label style="font-size: 0.76rem; color: #cbd5e1;">Short Subtext</label>
+                        <textarea class="form-control admin-promo-subtext-input" rows="2" placeholder="Short subtext">${escapeHtml(slide.subtext || "")}</textarea>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label style="font-size: 0.76rem; color: #cbd5e1;">Button Label</label>
+                            <input type="text" class="form-control admin-promo-cta-label-input" value="${escapeHtml(slide.ctaLabel || "")}" placeholder="Get a Free Written Estimate">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label style="font-size: 0.76rem; color: #cbd5e1;">Button Link</label>
+                            <input type="text" class="form-control admin-promo-cta-href-input" value="${escapeHtml(slide.ctaHref || "")}" placeholder="estimate.html">
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label style="font-size: 0.76rem; color: #cbd5e1;">Background Image URL (Optional)</label>
+                        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                            <input type="text" class="form-control admin-promo-img-input" value="${escapeHtml(slide.imageUrl || "")}" placeholder="https://... or upload" style="flex: 1; min-width: 180px;">
+                            <label class="admin-mini-btn gold" style="cursor: pointer; margin: 0;">
+                                📸 Upload
+                                <input type="file" accept="image/*" style="display: none;" onchange="window.uploadPromoSlideImage(${idx}, this)">
+                            </label>
+                        </div>
+                    </div>
+                `;
+                const chk = card.querySelector(".admin-promo-active-input");
+                if (chk) {
+                    chk.addEventListener("change", () => {
+                        const labelSpan = chk.parentElement?.querySelector("span");
+                        if (labelSpan) {
+                            labelSpan.textContent = chk.checked ? "Active (On)" : "Disabled (Off)";
+                            chk.parentElement.style.color = chk.checked ? "#51cf66" : "#9ca3af";
+                        }
+                        card.style.borderColor = chk.checked ? "rgba(255, 204, 0, 0.45)" : "#2d3540";
+                    });
+                }
+                listEl.appendChild(card);
+            });
+        };
+
+        window.addPromoSlide = function() {
+            syncAdminPromoInputsToState();
+            const badge = (document.getElementById("new-promo-badge")?.value || "").trim();
+            const headline = (document.getElementById("new-promo-headline")?.value || "").trim();
+            const subtext = (document.getElementById("new-promo-subtext")?.value || "").trim();
+            const ctaLabel = (document.getElementById("new-promo-cta-label")?.value || "").trim();
+            const ctaHref = (document.getElementById("new-promo-cta-href")?.value || "").trim();
+            const imageUrl = (document.getElementById("new-promo-image-url")?.value || "").trim();
+
+            if (!headline && !badge && !subtext) {
+                alert("Please enter at least a Headline or Badge text for the new promo slide.");
+                return;
+            }
+
+            const list = getAdminPromoSlidesList();
+            list.push({
+                id: `promo-${Date.now()}`,
+                active: true,
+                badge,
+                headline,
+                subtext,
+                ctaLabel: ctaLabel || "Get a Free Written Estimate",
+                ctaHref: ctaHref || "estimate.html",
+                imageUrl,
+                overlayOpacity: 82
+            });
+            window.siteData.promoSlides = list;
+            ["new-promo-badge", "new-promo-headline", "new-promo-subtext", "new-promo-cta-label", "new-promo-cta-href", "new-promo-image-url"].forEach((id) => {
+                const el = document.getElementById(id);
+                if (el) el.value = "";
+            });
+            window.renderAdminPromoManager();
+            const statusEl = document.getElementById("admin-promo-status");
+            if (statusEl) {
+                statusEl.style.color = "#ffcc00";
+                statusEl.textContent = "Slide added locally — click 'Save & Publish Promo Slides' to go live.";
+            }
+        };
+
+        window.movePromoSlide = function(idx, delta) {
+            const list = syncAdminPromoInputsToState();
+            const target = idx + delta;
+            if (target < 0 || target >= list.length) return;
+            const [moved] = list.splice(idx, 1);
+            list.splice(target, 0, moved);
+            window.siteData.promoSlides = list;
+            window.renderAdminPromoManager();
+        };
+
+        window.deletePromoSlide = function(idx) {
+            const list = syncAdminPromoInputsToState();
+            const item = list[idx];
+            if (!item) return;
+            if (!confirm(`Delete promo slide "${item.headline || item.badge || `#${idx + 1}`}"?`)) return;
+            list.splice(idx, 1);
+            window.siteData.promoSlides = list;
+            window.renderAdminPromoManager();
+        };
+
+        window.uploadPromoSlideImage = function(idx, inputEl) {
+            const file = inputEl?.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement("canvas");
+                    const maxW = 1280;
+                    const scale = img.width > maxW ? (maxW / img.width) : 1;
+                    canvas.width = Math.round(img.width * scale);
+                    canvas.height = Math.round(img.height * scale);
+                    canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+                    const dataUrl = canvas.toDataURL("image/jpeg", 0.78);
+                    const list = syncAdminPromoInputsToState();
+                    if (list[idx]) {
+                        list[idx].imageUrl = dataUrl;
+                        window.siteData.promoSlides = list;
+                        window.renderAdminPromoManager();
+                        const statusEl = document.getElementById("admin-promo-status");
+                        if (statusEl) {
+                            statusEl.style.color = "#ffcc00";
+                            statusEl.textContent = "Image uploaded to slide — click 'Save & Publish Promo Slides' to go live.";
+                        }
+                    }
+                };
+                img.src = evt.target.result;
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.savePromoSlideEdits = async function() {
+            const statusEl = document.getElementById("admin-promo-status");
+            const btnEl = document.getElementById("btn-save-promo-slides");
+            const list = syncAdminPromoInputsToState();
+            window.siteData.promoSlides = list;
+            if (btnEl) btnEl.disabled = true;
+            if (statusEl) {
+                statusEl.style.color = "#94a3b8";
+                statusEl.textContent = "Saving promo slides...";
+            }
+            try {
+                await window.saveSiteDataToCloud(true);
+                if (typeof window.renderSeasonalPromoSlider === "function") {
+                    window.renderSeasonalPromoSlider(window.siteData);
+                }
+                if (typeof hasGithubConfig === "function" && hasGithubConfig()) {
+                    await commitGithubPromoSlides(list, `Update promo slides (${list.length} slides)`);
+                }
+                if (statusEl) {
+                    statusEl.style.color = "#51cf66";
+                    statusEl.textContent = "Saved! Promo banner updates are live.";
+                }
+            } catch (e) {
+                if (statusEl) {
+                    statusEl.style.color = "#ff6b6b";
+                    statusEl.textContent = "Save failed: " + (e.message || "Unknown error");
+                }
+            } finally {
+                if (btnEl) btnEl.disabled = false;
+            }
+        };
 
         function getAdminFaqList() {
             if (!Array.isArray(window.siteData.faqs)) {
@@ -6155,30 +6299,6 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
 
     <script>
     (function () {
-        /* =====================================================================
-           DEFAULT SEASONAL PROMO SLIDES (Fallbacks if cloud fields are unset)
-           ===================================================================== */
-        const DEFAULT_SEASONAL_SLIDES = [
-            {
-                badge: "Winter Interior Special",
-                headline: "Now Booking Winter Interior & Cabinet Painting",
-                subtext: "Refresh your kitchen cabinets, trim, and living spaces this winter with crisp, durable finishes.",
-                ctaLabel: "Get a Free Written Estimate",
-                ctaHref: "estimate.html",
-                imageUrl: "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=1600&q=80",
-                overlayOpacity: 82
-            },
-            {
-                badge: "Gift Certificates Available",
-                headline: "Give a Fresh Coat — Official Gift Certificates",
-                subtext: "Perfect for new homeowners, holidays, and housewarmings. Valid for 5 years toward painting labor.",
-                ctaLabel: "Shop Gift Certificates",
-                ctaHref: "/gift-certificates/",
-                imageUrl: "https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=1600&q=80",
-                overlayOpacity: 82
-            }
-        ];
-
         const ROTATE_INTERVAL_MS = 5500; // 5.5 seconds per slide
 
         const carousel = document.getElementById("seasonal-promo-carousel");
@@ -6223,21 +6343,22 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             }
         }
 
-        function resolveSlide(cloudSlide, fallback) {
-            const c = (cloudSlide && typeof cloudSlide === "object") ? cloudSlide : {};
-            const rawImg = String(c.imageUrl || "").trim() || fallback.imageUrl;
+        function normalizePromoSlide(raw) {
+            const c = (raw && typeof raw === "object") ? raw : {};
+            const rawImg = String(c.imageUrl || "").trim();
             const resolvedImg = (window.localPhotoPreviewMap && window.localPhotoPreviewMap[rawImg]) || rawImg;
             const rawOp = (c.overlayOpacity !== undefined && c.overlayOpacity !== null && c.overlayOpacity !== "")
                 ? parseInt(c.overlayOpacity, 10)
-                : fallback.overlayOpacity;
-            const safeOp = Number.isFinite(rawOp) ? Math.max(0, Math.min(100, rawOp)) : fallback.overlayOpacity;
+                : 82;
+            const safeOp = Number.isFinite(rawOp) ? Math.max(0, Math.min(100, rawOp)) : 82;
 
             return {
-                badge: String(c.badge || "").trim() || fallback.badge,
-                headline: String(c.headline || "").trim() || fallback.headline,
-                subtext: String(c.subtext || "").trim() || fallback.subtext,
-                ctaLabel: String(c.ctaLabel || "").trim() || fallback.ctaLabel,
-                ctaHref: String(c.ctaHref || "").trim() || fallback.ctaHref,
+                active: c.active !== false,
+                badge: String(c.badge || "").trim(),
+                headline: String(c.headline || "").trim(),
+                subtext: String(c.subtext || "").trim(),
+                ctaLabel: String(c.ctaLabel || "").trim(),
+                ctaHref: String(c.ctaHref || "").trim(),
                 imageUrl: resolvedImg,
                 overlayAlpha: (safeOp / 100).toFixed(2)
             };
@@ -6245,48 +6366,64 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
 
         window.renderSeasonalPromoSlider = function (siteData) {
             const data = (siteData && typeof siteData === "object") ? siteData : {};
-            const enabled = data.promoSliderEnabled !== false;
+            const rawList = Array.isArray(data.promoSlides)
+                ? data.promoSlides
+                : (Array.isArray(window.manifestPromoSlides) ? window.manifestPromoSlides : []);
 
-            if (!enabled) {
+            const activeSlides = rawList
+                .map(normalizePromoSlide)
+                .filter((s) => s.active && (s.headline || s.badge || s.subtext));
+
+            if (activeSlides.length === 0) {
                 stopTimer();
+                slidesMount.innerHTML = "";
+                dotsMount.innerHTML = "";
+                slideEls = [];
+                dotEls = [];
                 carousel.style.display = "none";
                 return;
             }
+
             carousel.style.display = "";
-
-            const slides = [
-                resolveSlide(data.promoSlide1, DEFAULT_SEASONAL_SLIDES[0]),
-                resolveSlide(data.promoSlide2, DEFAULT_SEASONAL_SLIDES[1])
-            ];
-
             slidesMount.innerHTML = "";
             dotsMount.innerHTML = "";
 
-            slides.forEach((slide, idx) => {
+            const hasMultiple = activeSlides.length > 1;
+            if (prevBtn) prevBtn.style.display = hasMultiple ? "" : "none";
+            if (nextBtn) nextBtn.style.display = hasMultiple ? "" : "none";
+            dotsMount.style.display = hasMultiple ? "" : "none";
+
+            activeSlides.forEach((slide, idx) => {
                 const slideEl = document.createElement("div");
                 slideEl.className = "promo-slide" + (idx === 0 ? " is-active" : "");
-                slideEl.style.backgroundImage = `url('${slide.imageUrl.replace(/'/g, "%27")}')`;
+                if (slide.imageUrl) {
+                    slideEl.style.backgroundImage = `url('${slide.imageUrl.replace(/'/g, "%27")}')`;
+                } else {
+                    slideEl.style.background = "linear-gradient(135deg, #16191e 0%, #0f1114 100%)";
+                }
                 slideEl.style.setProperty("--promo-overlay-alpha", slide.overlayAlpha);
                 slideEl.setAttribute("role", "tabpanel");
                 slideEl.innerHTML = `
                     <div class="promo-content">
-                        <span class="promo-badge">${escapeText(slide.badge)}</span>
-                        <h2 class="promo-headline">${escapeText(slide.headline)}</h2>
-                        <p class="promo-subtext">${escapeText(slide.subtext)}</p>
-                        <a class="promo-cta" href="${escapeText(slide.ctaHref)}">${escapeText(slide.ctaLabel)}</a>
+                        ${slide.badge ? `<span class="promo-badge">${escapeText(slide.badge)}</span>` : ""}
+                        ${slide.headline ? `<h2 class="promo-headline">${escapeText(slide.headline)}</h2>` : ""}
+                        ${slide.subtext ? `<p class="promo-subtext">${escapeText(slide.subtext)}</p>` : ""}
+                        ${slide.ctaLabel ? `<a class="promo-cta" href="${escapeText(slide.ctaHref || "#top")}">${escapeText(slide.ctaLabel)}</a>` : ""}
                     </div>
                 `;
                 slidesMount.appendChild(slideEl);
 
-                const dotBtn = document.createElement("button");
-                dotBtn.type = "button";
-                dotBtn.className = "promo-dot" + (idx === 0 ? " is-active" : "");
-                dotBtn.setAttribute("aria-label", `Show slide ${idx + 1}`);
-                dotBtn.addEventListener("click", () => {
-                    goToSlide(idx);
-                    startTimer();
-                });
-                dotsMount.appendChild(dotBtn);
+                if (hasMultiple) {
+                    const dotBtn = document.createElement("button");
+                    dotBtn.type = "button";
+                    dotBtn.className = "promo-dot" + (idx === 0 ? " is-active" : "");
+                    dotBtn.setAttribute("aria-label", `Show slide ${idx + 1}`);
+                    dotBtn.addEventListener("click", () => {
+                        goToSlide(idx);
+                        startTimer();
+                    });
+                    dotsMount.appendChild(dotBtn);
+                }
             });
 
             slideEls = Array.from(slidesMount.querySelectorAll(".promo-slide"));
@@ -6295,24 +6432,37 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             startTimer();
         };
 
-        prevBtn.addEventListener("click", () => {
-            goToSlide(currentIndex - 1);
-            startTimer();
-        });
+        if (prevBtn) {
+            prevBtn.addEventListener("click", () => {
+                goToSlide(currentIndex - 1);
+                startTimer();
+            });
+        }
 
-        nextBtn.addEventListener("click", () => {
-            goToSlide(currentIndex + 1);
-            startTimer();
-        });
+        if (nextBtn) {
+            nextBtn.addEventListener("click", () => {
+                goToSlide(currentIndex + 1);
+                startTimer();
+            });
+        }
 
-        // Pause auto-rotation on hover (desktop) and touch (mobile)
         carousel.addEventListener("mouseenter", stopTimer);
         carousel.addEventListener("mouseleave", startTimer);
         carousel.addEventListener("touchstart", stopTimer, { passive: true });
         carousel.addEventListener("touchend", startTimer, { passive: true });
 
-        // Render immediately with default fallbacks before cloud data arrives
-        window.renderSeasonalPromoSlider(window.siteData || {});
+        // Fetch data/promo-slides.json immediately for fast initial render before Firestore finishes
+        fetch(`/data/promo-slides.json?t=${Date.now()}`, { cache: "no-store" })
+            .then((r) => (r.ok ? r.json() : null))
+            .then((json) => {
+                if (json && Array.isArray(json.slides)) {
+                    window.manifestPromoSlides = json.slides;
+                    if (!window.siteData || !Array.isArray(window.siteData.promoSlides)) {
+                        window.renderSeasonalPromoSlider({ promoSlides: json.slides });
+                    }
+                }
+            })
+            .catch(() => {});
     })();
     </script>
 </body>
