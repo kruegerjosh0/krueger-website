@@ -3320,10 +3320,18 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                 loadStaticPromoSlidesManifest(),
                 (async () => {
                     try {
-                        const docRef = doc(db, "content", "mainSite");
-                        const docSnap = await getDoc(docRef);
-                        if (docSnap.exists()) {
-                            window.siteData = Object.assign({}, window.siteData, docSnap.data());
+                        const [mainSnap, masterSnap] = await Promise.all([
+                            getDoc(doc(db, "content", "mainSite")),
+                            getDoc(doc(db, "sites", "krueger-painting", "content", "data")).catch(() => null)
+                        ]);
+                        if (mainSnap.exists()) {
+                            window.siteData = Object.assign({}, window.siteData, mainSnap.data());
+                        }
+                        if (masterSnap && masterSnap.exists()) {
+                            const md = masterSnap.data();
+                            if (Array.isArray(md.promoSlides)) window.siteData.promoSlides = md.promoSlides;
+                            if (Array.isArray(md.faqs)) window.siteData.faqs = md.faqs;
+                            if (Array.isArray(md.services)) window.siteData.services = md.services;
                         }
                     } catch (e) {
                         console.error("Cloud fetch error:", e);
