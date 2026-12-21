@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Krueger Painting | Professional Painting</title>
-    <meta name="description" content="Krueger Painting — Fully insured interior and exterior painting, deck staining, drywall repair, and pressure washing serving Washington County and Southern Fond du Lac County, WI. Free written estimates.">
+    <meta name="description" content="Krueger Painting — Interior and exterior painting, deck staining, drywall repair, and pressure washing serving Washington County and Southern Fond du Lac County, WI. Free written estimates.">
     <meta property="og:title" content="Krueger Painting | Professional Painting">
-    <meta property="og:description" content="Fully insured interior and exterior painting, deck staining, drywall repair, and pressure washing serving Washington County and Southern Fond du Lac County, WI.">
+    <meta property="og:description" content="Interior and exterior painting, deck staining, drywall repair, and pressure washing serving Washington County and Southern Fond du Lac County, WI.">
     <link rel="stylesheet" href="/styles.css">
     <script type="application/ld+json">
     {
@@ -1858,16 +1858,14 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                 <a href="https://www.facebook.com/share/1EySXfm7FM/" target="_blank" rel="noopener" class="btn-header-action btn-header-fb" aria-label="Facebook">
                     <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
                 </a>
+                <button type="button" class="btn-header-action btn-header-menu" id="header-menu-btn" aria-label="Open Menu" aria-expanded="false" aria-controls="site-nav-drawer">☰</button>
             </div>
         </div>
         <div class="header-nav-row">
-            <nav class="nav-links">
-                <a href="/#services">Services</a>
-                <a href="/gallery.html">Gallery</a>
-                <a href="/#service-area">Service Area</a>
-                <a href="/faq.html">FAQ</a>
-                <a href="/gift-certificates/">Gift Certificates</a>
+            <nav class="nav-links" aria-label="Quick Navigation">
                 <a href="/estimate.html" class="nav-pill-cta">Free Estimate</a>
+                <a href="/gallery.html">Gallery</a>
+                <a href="/gift-certificates/">Gift Certificates</a>
             </nav>
         </div>
     </header>
@@ -1894,10 +1892,6 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
     <!-- CREDIBILITY TRUST BAR -->
     <div class="trust-bar" aria-label="Credentials">
         <div class="trust-bar-inner">
-            <div class="trust-badge">
-                <span class="trust-badge-icon" aria-hidden="true">✓</span>
-                <span>Fully Insured</span>
-            </div>
             <div class="trust-badge">
                 <span class="trust-badge-icon" aria-hidden="true">✓</span>
                 <span>Free Written Estimates</span>
@@ -2127,10 +2121,10 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
 
     <!-- FOOTER -->
     <footer>
-        <p class="footer-phone"><strong>Phone:</strong> <a href="tel:2624431199" id="footer-phone-text">262-443-1199</a></p>
         <div class="footer-contact-row">
-            <a href="sms:2624431199?body=Hi!%20Here%20is%20a%20photo%20of%20my%20project%20for%20a%20quote." class="footer-sms-btn">📷 Text a Photo for a Quote</a>
-            <a href="mailto:krueptg@gmail.com" class="footer-email-link">krueptg@gmail.com</a>
+            <a href="tel:2624431199" id="footer-phone-text" class="footer-action-pill">📞 Call 262-443-1199</a>
+            <a href="sms:2624431199?body=Hi!%20Here%20is%20a%20photo%20of%20my%20project%20for%20a%20fast%20quote." class="footer-action-pill is-highlight">📷 Text a Photo for a Fast Quote</a>
+            <a href="mailto:krueptg@gmail.com" class="footer-action-pill">✉️ Email Us</a>
         </div>
         <p style="margin: 0 0 12px 0;">
             <a href="https://g.page/r/CWTldyeVglKDEBM/review" target="_blank" rel="noopener" class="footer-review-btn">⭐ Leave a Review on Google</a>
@@ -6080,17 +6074,32 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
         }
 
         function setupHiddenAdminTriggers() {
-            // Trigger 1: Tap Krueger Painting header logo 3 times within 2 seconds
+            // Trigger 1: Tap Krueger Painting header logo 5 consecutive times within 2.5 seconds
             const logoLink = document.getElementById('header-logo-link');
             if (logoLink) {
-                let tapTimestamps = [];
+                let tapCount = 0;
+                let lastTapAt = 0;
+                let resetTimer = null;
                 logoLink.addEventListener('click', (e) => {
                     const now = Date.now();
-                    tapTimestamps = tapTimestamps.filter((ts) => now - ts <= 2000);
-                    tapTimestamps.push(now);
-                    if (tapTimestamps.length >= 3) {
+                    if (now - lastTapAt > 2500) {
+                        tapCount = 0;
+                    }
+                    lastTapAt = now;
+                    tapCount += 1;
+                    if (resetTimer) clearTimeout(resetTimer);
+                    resetTimer = setTimeout(() => {
+                        tapCount = 0;
+                    }, 2500);
+
+                    if (tapCount >= 5) {
                         e.preventDefault();
-                        tapTimestamps = [];
+                        tapCount = 0;
+                        lastTapAt = 0;
+                        if (resetTimer) {
+                            clearTimeout(resetTimer);
+                            resetTimer = null;
+                        }
                         window.openAdminModal();
                     }
                 });

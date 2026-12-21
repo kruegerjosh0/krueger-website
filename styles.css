@@ -281,79 +281,219 @@ header::after {
 
 @media (max-width: 640px) {
     .header-top-row {
-        padding: 10px 10px;
+        padding: 9px 10px;
         gap: 6px;
+        flex-wrap: wrap;
     }
     .logo-row a {
-        gap: 7px;
+        gap: 6px;
     }
     .logo-circle {
-        width: 32px;
-        height: 32px;
+        width: 28px;
+        height: 28px;
     }
     .logo-brand-text {
-        font-size: clamp(1.04rem, 4.4vw, 1.25rem);
-        letter-spacing: -0.025em;
+        font-size: clamp(0.96rem, 4.15vw, 1.18rem);
+        letter-spacing: -0.03em;
     }
     .header-actions {
-        gap: 5px;
+        gap: 4px;
     }
     .btn-header-action {
-        width: 32px;
-        height: 32px;
-        font-size: 0.95rem;
+        width: 30px;
+        height: 30px;
+        font-size: 0.9rem;
+    }
+    .btn-header-fb svg {
+        width: 16px;
+        height: 16px;
     }
     .header-nav-row {
-        padding: 9px 10px;
+        padding: 8px 10px;
     }
     .nav-links {
         gap: 6px;
-        font-size: 0.78rem;
+        font-size: 0.76rem;
+        flex-wrap: nowrap;
     }
     .nav-links a {
-        padding: 5px 11px;
+        padding: 5px 10px;
     }
 }
 
-/* SHARED FOOTER ACTION ROW (PHONE / SMS / EMAIL) */
+/* YELLOW-ACCENTED HAMBURGER MENU BUTTON */
+.btn-header-menu {
+    background: #14171c;
+    border: 1.5px solid var(--primary);
+    color: var(--primary);
+    font-size: 1.15rem;
+    font-weight: 900;
+    cursor: pointer;
+    margin-left: 2px;
+    padding: 0;
+    line-height: 1;
+}
+.btn-header-menu:hover,
+.btn-header-menu:focus-visible {
+    background: var(--primary);
+    color: #111111;
+    outline: none;
+}
+
+/* SLIDE-OUT HAMBURGER DRAWER */
+.site-nav-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(3px);
+    z-index: 998;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+}
+.site-nav-backdrop.is-open {
+    opacity: 1;
+    pointer-events: auto;
+}
+.site-nav-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: min(320px, 86vw);
+    background: linear-gradient(180deg, #16191e 0%, #0f1114 100%);
+    border-left: 2px solid var(--primary);
+    box-shadow: -12px 0 36px rgba(0, 0, 0, 0.65);
+    z-index: 999;
+    transform: translateX(100%);
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    flex-direction: column;
+    padding: 18px 18px 24px;
+    overflow-y: auto;
+}
+.site-nav-drawer.is-open {
+    transform: translateX(0);
+}
+.site-nav-drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid #2a3038;
+}
+.site-nav-drawer-title {
+    color: var(--primary);
+    font-size: 0.92rem;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+.site-nav-drawer-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border-color);
+    color: #ffffff;
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+.site-nav-drawer-close:hover,
+.site-nav-drawer-close:focus-visible {
+    border-color: var(--primary);
+    background: rgba(255, 204, 0, 0.15);
+    color: var(--primary);
+    outline: none;
+}
+.site-nav-drawer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.site-nav-drawer-links a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid #282e36;
+    color: #f3f4f6;
+    text-decoration: none;
+    font-size: 0.94rem;
+    font-weight: 700;
+    transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+}
+.site-nav-drawer-links a:hover,
+.site-nav-drawer-links a:focus-visible {
+    border-color: var(--primary);
+    background: rgba(255, 204, 0, 0.1);
+    color: #ffffff;
+    transform: translateX(-2px);
+    outline: none;
+}
+.site-nav-drawer-links a.drawer-cta {
+    margin-top: 6px;
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #111111;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+.site-nav-drawer-links a.drawer-cta:hover,
+.site-nav-drawer-links a.drawer-cta:focus-visible {
+    background: #ffd633;
+    border-color: #ffd633;
+    color: #000000;
+}
+
+/* SHARED FOOTER ACTION ROW (UNIFORM DARK-AND-YELLOW BUTTONS) */
 .footer-contact-row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: 10px 14px;
-    margin: 0 0 12px 0;
+    gap: 10px;
+    margin: 0 0 14px 0;
 }
-.footer-sms-btn {
+.footer-action-pill {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    background: rgba(56, 189, 248, 0.12);
-    color: var(--accent-blue);
-    border: 1px solid rgba(56, 189, 248, 0.45);
+    justify-content: center;
+    gap: 7px;
+    background: #14171c;
+    color: var(--primary);
+    border: 1px solid rgba(255, 204, 0, 0.45);
     border-radius: 999px;
-    padding: 5px 13px;
-    font-size: 0.8rem;
+    padding: 8px 16px;
+    font-size: 0.84rem;
     font-weight: 800;
     text-decoration: none;
-    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
 }
-.footer-sms-btn:hover,
-.footer-sms-btn:focus-visible {
-    background: rgba(56, 189, 248, 0.22);
-    border-color: var(--accent-blue);
-    color: #ffffff;
+.footer-action-pill:hover,
+.footer-action-pill:focus-visible {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #111111;
     transform: translateY(-1px);
     outline: none;
 }
-.footer-email-link {
-    color: #d1d5db;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 0.88rem;
-}
-.footer-email-link:hover,
-.footer-email-link:focus-visible {
+.footer-action-pill.is-highlight {
+    background: rgba(255, 204, 0, 0.14);
+    border-color: var(--primary);
     color: var(--primary);
-    text-decoration: underline;
+}
+.footer-address-line {
+    margin: 0 0 12px 0;
+    font-size: 0.82rem;
+    color: #9ca3af;
 }

@@ -1,15 +1,15 @@
 {
-  "updatedAt": "2026-12-21T17:00:00.000Z",
+  "updatedAt": "2026-12-21T18:15:00.000Z",
   "faqs": [
     {
       "id": "faq-paint-provided",
       "question": "Do you provide the paint?",
-      "answer": "Yes. We supply all premium Sherwin-Williams paints, primers, stains, and sundries unless you already have a specific product on hand that you would like us to use. Paint and materials are clearly itemized in your free written estimate."
+      "answer": "Yes. We supply all premium Hallman Lindsay paints, primers, stains, and sundries unless you already have a specific product on hand that you would like us to use. Paint and materials are clearly itemized in your free written estimate."
     },
     {
-      "id": "faq-insured-wisconsin",
-      "question": "Are you insured in Wisconsin?",
-      "answer": "Yes. Krueger Painting is fully insured in the state of Wisconsin for residential and light commercial interior, exterior, deck, and drywall work. Proof of insurance is happily provided upon request."
+      "id": "faq-service-areas",
+      "question": "What areas of Wisconsin do you serve?",
+      "answer": "We proudly serve homeowners across Washington County, Southern Fond du Lac County, and neighboring Southeast Wisconsin communities—including Campbellsport, West Bend, Kewaskum, Hartford, Slinger, Jackson, Germantown, Fond du Lac, Lomira, Mayville, Grafton, Mequon, and Cedarburg."
     },
     {
       "id": "faq-scheduling-deposit",

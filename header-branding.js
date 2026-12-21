@@ -51,7 +51,7 @@
 
             const footerPhone = document.getElementById("footer-phone-text");
             if (footerPhone) {
-                footerPhone.textContent = siteData.phone;
+                footerPhone.textContent = "📞 Call " + siteData.phone;
                 footerPhone.href = "tel:" + telDigits;
             }
         }
@@ -85,6 +85,76 @@
         }
     }
 
+    function initHamburgerDrawer() {
+        const menuBtn = document.getElementById("header-menu-btn");
+        if (!menuBtn || document.getElementById("site-nav-drawer")) return;
+
+        const backdrop = document.createElement("div");
+        backdrop.id = "site-nav-backdrop";
+        backdrop.className = "site-nav-backdrop";
+        backdrop.setAttribute("aria-hidden", "true");
+
+        const drawer = document.createElement("aside");
+        drawer.id = "site-nav-drawer";
+        drawer.className = "site-nav-drawer";
+        drawer.setAttribute("aria-label", "Site Navigation Menu");
+        drawer.setAttribute("aria-hidden", "true");
+        drawer.innerHTML = `
+            <div class="site-nav-drawer-header">
+                <span class="site-nav-drawer-title">Krueger Painting Menu</span>
+                <button type="button" class="site-nav-drawer-close" id="site-nav-drawer-close" aria-label="Close Menu">✕</button>
+            </div>
+            <nav class="site-nav-drawer-links" aria-label="Drawer Navigation">
+                <a href="/"><span>Home</span><span>→</span></a>
+                <a href="/#services"><span>Services</span><span>→</span></a>
+                <a href="/gallery.html"><span>Project Gallery</span><span>→</span></a>
+                <a href="/#service-area"><span>Service Area</span><span>→</span></a>
+                <a href="/faq.html"><span>FAQ</span><span>→</span></a>
+                <a href="/gift-certificates/"><span>Gift Certificates</span><span>→</span></a>
+                <a href="/estimate.html" class="drawer-cta"><span>Free Written Estimate</span><span>→</span></a>
+            </nav>
+        `;
+
+        document.body.appendChild(backdrop);
+        document.body.appendChild(drawer);
+
+        const closeBtn = document.getElementById("site-nav-drawer-close");
+
+        function openDrawer() {
+            backdrop.classList.add("is-open");
+            drawer.classList.add("is-open");
+            backdrop.setAttribute("aria-hidden", "false");
+            drawer.setAttribute("aria-hidden", "false");
+            menuBtn.setAttribute("aria-expanded", "true");
+        }
+
+        function closeDrawer() {
+            backdrop.classList.remove("is-open");
+            drawer.classList.remove("is-open");
+            backdrop.setAttribute("aria-hidden", "true");
+            drawer.setAttribute("aria-hidden", "true");
+            menuBtn.setAttribute("aria-expanded", "false");
+        }
+
+        menuBtn.addEventListener("click", () => {
+            if (drawer.classList.contains("is-open")) {
+                closeDrawer();
+            } else {
+                openDrawer();
+            }
+        });
+        backdrop.addEventListener("click", closeDrawer);
+        if (closeBtn) closeBtn.addEventListener("click", closeDrawer);
+        drawer.querySelectorAll("a").forEach((link) => {
+            link.addEventListener("click", closeDrawer);
+        });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && drawer.classList.contains("is-open")) {
+                closeDrawer();
+            }
+        });
+    }
+
     window.kpResolveAssetUrl = resolveAssetUrl;
     window.kpApplyHeaderBranding = applyBranding;
 
@@ -98,4 +168,6 @@
     } catch (e) {
         // Ignore invalid cache
     }
+
+    initHamburgerDrawer();
 })();
