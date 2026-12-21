@@ -721,36 +721,45 @@
             const m = (mainSnap && mainSnap.exists()) ? mainSnap.data() : {};
             const base = createEmptySiteData();
 
-            // Clear fake client placeholders before hydrating Krueger Painting from content/mainSite
+            // Hydrate Krueger Painting strictly from content/mainSite (with Krueger Painting defaults for fields not yet in content/mainSite)
             base.overview = { status: "Active", clientNotes: "", ...(m.overview || {}) };
             base.branding = {
-                bizName: "",
-                tagline: "",
+                bizName: "Krueger Painting",
+                tagline: "Quality Craftsmanship. Flawless Finishes.",
                 logoUrl: "",
                 colorPrimary: "#ffcc00",
                 colorAccent: "#38bdf8",
                 colorBg: "#111111",
-                phone: "",
-                email: "",
-                address: "",
-                serviceAreas: "",
-                facebookUrl: "",
+                phone: "262-443-1199",
+                email: "krueptg@gmail.com",
+                address: "N630 Moraine Dr., Campbellsport, WI 53010",
+                serviceAreas: "Washington County, Southern Fond du Lac County, and neighboring Southeast Wisconsin communities",
+                facebookUrl: "https://www.facebook.com/share/1EySXfm7FM/",
                 instagramUrl: "",
-                googleReviewUrl: "",
+                googleReviewUrl: "https://g.page/r/CWTldyeVglKDEBM/review",
                 bannerActive: false,
                 bannerText: "",
                 ...(m.branding || {})
             };
-            base.theme = { ...base.theme, ...(m.theme || {}) };
+            base.theme = {
+                ...base.theme,
+                accentColor: "#ffcc00",
+                accentHover: "#38bdf8",
+                bgColor: "#111111",
+                cardColor: "#1a1a1a",
+                ...(m.theme || {})
+            };
             base.hero = {
                 ...base.hero,
-                heroWhite: "",
-                heroYellow: "",
-                heroDesc: "",
+                heroWhite: "Quality Craftsmanship.",
+                heroYellow: "Flawless Finishes.",
+                heroDesc: "Professional interior and exterior painting, drywall repair, and pressure washing with quality craftsmanship and durable finishes.",
                 primaryCtaLabel: "Tap for Free Estimate",
                 primaryCtaHref: "estimate.html",
                 secondaryCtaLabel: "View Gallery",
                 secondaryCtaHref: "gallery.html",
+                textPhotoLabel: "Text Us a Photo for a Fast Quote",
+                textPhotoNote: "Tap to text a quick picture of your room, cabinets, or deck for a fast ballpark quote.",
                 ...(m.hero || {}),
                 sections: {
                     ...base.hero.sections,
@@ -758,10 +767,10 @@
                 }
             };
             base.seo = {
-                pageTitle: "",
-                metaDescription: "",
+                pageTitle: "Krueger Painting | Professional Painting",
+                metaDescription: "Interior and exterior painting, deck staining, drywall repair, and pressure washing serving Washington County and Southern Fond du Lac County, WI. Free written estimates.",
                 schemaType: "HousePainter",
-                schemaCityState: "",
+                schemaCityState: "Campbellsport, WI",
                 schemaPriceRange: "$$",
                 ...(m.seo || {})
             };
@@ -816,33 +825,48 @@
                 updatedAt: f.updatedAt || nowIso()
             }));
 
-            // Gallery (merge cloud + gallery.json + mark featuredPhotos)
-            const featuredSet = new Set(
-                [...(Array.isArray(m.featuredPhotos) ? m.featuredPhotos : []), ...(Array.isArray(galRes?.featuredPhotos) ? galRes.featuredPhotos : [])]
-                    .map((p) => resolveAssetUrl(p?.src || ""))
-                    .filter(Boolean)
-            );
-            const seenSrc = new Set();
-            const mergedRaw = [];
-            [...(Array.isArray(m.galleryPhotos) ? m.galleryPhotos : []), ...(Array.isArray(galRes?.photos) ? galRes.photos : [])].forEach((p) => {
-                if (!p || !p.src) return;
-                const norm = resolveAssetUrl(p.src);
-                if (seenSrc.has(norm)) return;
-                seenSrc.add(norm);
-                mergedRaw.push({ ...p, src: norm });
-            });
-            base.gallery = mergedRaw.map((g, idx) => ({
-                id: String(g.id || `gal-${idx + 1}`),
-                active: g.active !== false,
-                featured: !!g.featured || featuredSet.has(g.src),
-                order: Number(g.order) || (idx + 1),
-                title: String(g.caption || g.title || g.category || `Photo ${idx + 1}`).trim(),
-                category: String(g.category || "Interior").trim(),
-                album: String(g.album || "").trim(),
-                stage: String(g.stage || "").trim(),
-                imageUrl: resolveAssetUrl(g.src || g.imageUrl || ""),
-                updatedAt: g.createdAt || g.updatedAt || nowIso()
-            }));
+            // Gallery (use m.gallery if saved in admin, otherwise merge legacy galleryPhotos + gallery.json)
+            if (Array.isArray(m.gallery) && m.gallery.length > 0) {
+                base.gallery = m.gallery.map((g, idx) => ({
+                    id: String(g.id || `gal-${idx + 1}`),
+                    active: g.active !== false,
+                    featured: !!g.featured,
+                    order: Number(g.order) || (idx + 1),
+                    title: String(g.title || g.caption || g.category || `Photo ${idx + 1}`).trim(),
+                    category: String(g.category || "Interior").trim(),
+                    album: String(g.album || "").trim(),
+                    stage: String(g.stage || "").trim(),
+                    imageUrl: resolveAssetUrl(g.imageUrl || g.src || ""),
+                    updatedAt: g.updatedAt || nowIso()
+                }));
+            } else {
+                const featuredSet = new Set(
+                    [...(Array.isArray(m.featuredPhotos) ? m.featuredPhotos : []), ...(Array.isArray(galRes?.featuredPhotos) ? galRes.featuredPhotos : [])]
+                        .map((p) => resolveAssetUrl(p?.src || ""))
+                        .filter(Boolean)
+                );
+                const seenSrc = new Set();
+                const mergedRaw = [];
+                [...(Array.isArray(m.galleryPhotos) ? m.galleryPhotos : []), ...(Array.isArray(galRes?.photos) ? galRes.photos : [])].forEach((p) => {
+                    if (!p || !p.src) return;
+                    const norm = resolveAssetUrl(p.src);
+                    if (seenSrc.has(norm)) return;
+                    seenSrc.add(norm);
+                    mergedRaw.push({ ...p, src: norm });
+                });
+                base.gallery = mergedRaw.map((g, idx) => ({
+                    id: String(g.id || `gal-${idx + 1}`),
+                    active: g.active !== false,
+                    featured: !!g.featured || featuredSet.has(g.src),
+                    order: Number(g.order) || (idx + 1),
+                    title: String(g.caption || g.title || g.category || `Photo ${idx + 1}`).trim(),
+                    category: String(g.category || "Interior").trim(),
+                    album: String(g.album || "").trim(),
+                    stage: String(g.stage || "").trim(),
+                    imageUrl: resolveAssetUrl(g.src || g.imageUrl || ""),
+                    updatedAt: g.createdAt || g.updatedAt || nowIso()
+                }));
+            }
 
             // Services
             const defaultServices = [
@@ -926,12 +950,13 @@
         async function saveActiveSiteContent() {
             const site = getActiveSite();
             const updatedAt = nowIso();
+            const cleanData = JSON.parse(JSON.stringify(state.data));
 
             if (site.id === DEFAULT_SITE.id) {
-                const b = state.data.branding || {};
-                const h = state.data.hero || {};
+                const b = cleanData.branding || {};
+                const h = cleanData.hero || {};
                 await setDoc(doc(db, "content", "mainSite"), {
-                    ...state.data,
+                    ...cleanData,
                     bizName: b.bizName || "Krueger Painting",
                     phone: b.phone || "",
                     logoUrl: b.logoUrl || "",
@@ -955,7 +980,7 @@
                 name: site.name,
                 domain: site.domain || "",
                 status: site.status || "Active",
-                ...state.data,
+                ...cleanData,
                 updatedAt
             }, { merge: true });
             showToast(`Saved to ${site.name}`);
