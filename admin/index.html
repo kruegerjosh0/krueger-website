@@ -611,6 +611,7 @@
                 </div>
             </div>
             <div class="topbar-actions">
+                <button type="button" id="btn-import-live" class="btn btn-dark btn-sm" style="border-color: var(--primary); color: var(--primary);">⬇ Import Existing Live Data</button>
                 <button type="button" id="btn-export-json" class="btn btn-blue btn-sm">⬇ JSON Backup Export</button>
                 <span id="admin-user-badge" style="font-size: 0.76rem; color: var(--muted);"></span>
                 <button type="button" id="btn-logout" class="btn btn-danger btn-sm">Log Out</button>
@@ -875,74 +876,146 @@
             showToast(`Created & switched to ${name}`);
         });
 
+        function resolveAdminAssetUrl(rawUrl) {
+            const url = String(rawUrl || "").trim();
+            if (!url) return "";
+            if (/^(https?:|data:|blob:|\/)/i.test(url)) return url;
+            return "/" + url.replace(/^\.?\//, "");
+        }
+
         // FIRESTORE: SITE CONTENT (sites/${activeSiteId}/content/data)
-        async function seedDefaultKruegerContent() {
-            const [promoRes, faqRes, galRes] = await Promise.all([
-                fetch("/data/promo-slides.json").then((r) => (r.ok ? r.json() : null)).catch(() => null),
-                fetch("/data/faqs.json").then((r) => (r.ok ? r.json() : null)).catch(() => null),
-                fetch("/gallery.json").then((r) => (r.ok ? r.json() : null)).catch(() => null)
+        async function fetchLiveSeedData() {
+            const [mainSnap, promoRes, faqRes, galRes] = await Promise.all([
+                getDoc(doc(db, "content", "mainSite")).catch(() => null),
+                fetch(`/data/promo-slides.json?t=${Date.now()}`, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+                fetch(`/data/faqs.json?t=${Date.now()}`, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+                fetch(`/gallery.json?t=${Date.now()}`, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null)
             ]);
-            const promoSlides = (promoRes?.slides || []).map((s, idx) => ({
-                id: s.id || `promo-${idx + 1}`,
+
+            const mainData = (mainSnap && mainSnap.exists()) ? mainSnap.data() : {};
+
+            // 1) Promo Slides: prefer content/mainSite.promoSlides -> legacy promoSlide1/2 -> data/promo-slides.json
+            let rawPromos = [];
+            if (Array.isArray(mainData.promoSlides) && mainData.promoSlides.length > 0) {
+                rawPromos = mainData.promoSlides;
+            } else if (mainData.promoSlide1 || mainData.promoSlide2) {
+                if (mainData.promoSlide1) rawPromos.push(mainData.promoSlide1);
+                if (mainData.promoSlide2) rawPromos.push(mainData.promoSlide2);
+            } else if (Array.isArray(promoRes?.slides)) {
+                rawPromos = promoRes.slides;
+            }
+            const promoSlides = rawPromos.map((s, idx) => ({
+                id: String(s.id || `promo-${idx + 1}`),
                 active: s.active !== false,
-                order: idx + 1,
-                badge: s.badge || "",
-                headline: s.headline || "",
-                subtext: s.subtext || "",
-                ctaLabel: s.ctaLabel || "",
-                ctaHref: s.ctaHref || "",
-                imageUrl: s.imageUrl || "",
+                order: Number(s.order) || (idx + 1),
+                badge: String(s.badge || "").trim(),
+                headline: String(s.headline || "").trim(),
+                subtext: String(s.subtext || "").trim(),
+                ctaLabel: String(s.ctaLabel || "").trim(),
+                ctaHref: String(s.ctaHref || "").trim(),
+                imageUrl: resolveAdminAssetUrl(s.imageUrl || ""),
                 overlayOpacity: s.overlayOpacity ?? 82,
-                updatedAt: nowIso()
+                updatedAt: s.updatedAt || nowIso()
             }));
-            const faqs = (faqRes?.faqs || []).map((f, idx) => ({
-                id: f.id || `faq-${idx + 1}`,
+
+            // 2) FAQs: prefer content/mainSite.faqs -> data/faqs.json
+            const rawFaqs = (Array.isArray(mainData.faqs) && mainData.faqs.length > 0)
+                ? mainData.faqs
+                : (Array.isArray(faqRes?.faqs) ? faqRes.faqs : []);
+            const faqs = rawFaqs.map((f, idx) => ({
+                id: String(f.id || `faq-${idx + 1}`),
                 active: f.active !== false,
-                order: idx + 1,
-                question: f.question || "",
-                answer: f.answer || "",
-                updatedAt: nowIso()
+                order: Number(f.order) || (idx + 1),
+                question: String(f.question || "").trim(),
+                answer: String(f.answer || "").trim(),
+                updatedAt: f.updatedAt || nowIso()
             }));
-            const gallery = (galRes?.photos || []).map((g, idx) => ({
-                id: g.id || `gal-${idx + 1}`,
+
+            // 3) Gallery: merge content/mainSite.galleryPhotos + gallery.json photos (and featuredPhotos if needed)
+            const cloudPhotos = Array.isArray(mainData.galleryPhotos) ? mainData.galleryPhotos : [];
+            const jsonPhotos = Array.isArray(galRes?.photos) ? galRes.photos : [];
+            const mergedRawPhotos = [];
+            const seenSrc = new Set();
+            [...cloudPhotos, ...jsonPhotos].forEach((p) => {
+                if (!p || !p.src) return;
+                const normSrc = resolveAdminAssetUrl(p.src);
+                if (seenSrc.has(normSrc)) return;
+                seenSrc.add(normSrc);
+                mergedRawPhotos.push({ ...p, src: normSrc });
+            });
+            const gallery = mergedRawPhotos.map((g, idx) => ({
+                id: String(g.id || `gal-${idx + 1}`),
                 active: g.active !== false,
-                order: idx + 1,
-                title: g.caption || g.category || `Photo ${idx + 1}`,
-                category: g.category || "Interior",
-                album: g.album || "",
-                stage: g.stage || "",
-                imageUrl: g.src || "",
-                updatedAt: g.createdAt || nowIso()
+                order: Number(g.order) || (idx + 1),
+                title: String(g.caption || g.title || g.category || `Photo ${idx + 1}`).trim(),
+                category: String(g.category || "Interior").trim(),
+                album: String(g.album || "").trim(),
+                stage: String(g.stage || "").trim(),
+                imageUrl: resolveAdminAssetUrl(g.src || g.imageUrl || ""),
+                updatedAt: g.createdAt || g.updatedAt || nowIso()
             }));
-            const services = [
+
+            // 4) Services: prefer content/mainSite.services -> default 4 services
+            const defaultServices = [
                 { id: "svc-1", active: true, order: 1, title: "Interior Painting", description: "Professional wall, ceiling, trim, and door painting using premium coatings for flawless, long-lasting interior finishes.", updatedAt: nowIso() },
                 { id: "svc-2", active: true, order: 2, title: "Exterior Painting", description: "Complete surface preparation, priming, and expert exterior painting for siding, trim, doors, and decks to withstand Wisconsin weather.", updatedAt: nowIso() },
                 { id: "svc-3", active: true, order: 3, title: "Drywall Repair & Finishing", description: "Expert patching, taping, mudding, and texture matching to give damaged walls and ceilings a seamless, smooth finish.", updatedAt: nowIso() },
                 { id: "svc-4", active: true, order: 4, title: "Pressure Washing", description: "Safe and effective exterior power washing for siding, gutters, driveways, and walkways to strip away grime, mold, and buildup.", updatedAt: nowIso() }
             ];
+            const rawServices = (Array.isArray(mainData.services) && mainData.services.length > 0)
+                ? mainData.services
+                : defaultServices;
+            const services = rawServices.map((sv, idx) => ({
+                id: String(sv.id || `svc-${idx + 1}`),
+                active: sv.active !== false,
+                order: Number(sv.order) || (idx + 1),
+                title: String(sv.title || "").trim(),
+                description: String(sv.description || "").trim(),
+                updatedAt: sv.updatedAt || nowIso()
+            }));
+
             return { promoSlides, faqs, gallery, services };
         }
 
         async function loadSiteContent(siteId) {
             mount.innerHTML = '<div style="padding: 36px; text-align: center; color: var(--muted);">Loading site content...</div>';
+            let cloudDoc = null;
             try {
                 const snap = await getDoc(doc(db, "sites", siteId, "content", "data"));
                 if (snap.exists()) {
-                    const d = snap.data();
-                    state.data = {
-                        promoSlides: Array.isArray(d.promoSlides) ? d.promoSlides : [],
-                        faqs: Array.isArray(d.faqs) ? d.faqs : [],
-                        gallery: Array.isArray(d.gallery) ? d.gallery : [],
-                        services: Array.isArray(d.services) ? d.services : []
-                    };
-                } else if (siteId === "krueger-painting") {
-                    state.data = await seedDefaultKruegerContent();
-                    await setDoc(doc(db, "sites", siteId, "content", "data"), { ...state.data, updatedAt: nowIso() }, { merge: true });
-                } else {
-                    state.data = { promoSlides: [], faqs: [], gallery: [], services: [] };
+                    cloudDoc = snap.data();
                 }
             } catch (e) {
-                showToast("Load error: " + e.message);
+                console.warn("Firestore read note for sites/" + siteId + "/content/data:", e.message);
+            }
+
+            const existing = {
+                promoSlides: Array.isArray(cloudDoc?.promoSlides) ? cloudDoc.promoSlides : [],
+                faqs: Array.isArray(cloudDoc?.faqs) ? cloudDoc.faqs : [],
+                gallery: Array.isArray(cloudDoc?.gallery) ? cloudDoc.gallery : [],
+                services: Array.isArray(cloudDoc?.services) ? cloudDoc.services : []
+            };
+
+            const needsAnySeed = siteId === "krueger-painting" && (
+                existing.promoSlides.length === 0 ||
+                existing.faqs.length === 0 ||
+                existing.gallery.length === 0 ||
+                existing.services.length === 0
+            );
+
+            if (needsAnySeed) {
+                const seed = await fetchLiveSeedData();
+                state.data = {
+                    promoSlides: existing.promoSlides.length > 0 ? existing.promoSlides : seed.promoSlides,
+                    faqs: existing.faqs.length > 0 ? existing.faqs : seed.faqs,
+                    gallery: existing.gallery.length > 0 ? existing.gallery : seed.gallery,
+                    services: existing.services.length > 0 ? existing.services : seed.services
+                };
+                if (!cloudDoc) {
+                    setDoc(doc(db, "sites", siteId, "content", "data"), { ...state.data, updatedAt: nowIso() }, { merge: true }).catch(() => {});
+                }
+            } else {
+                state.data = existing;
             }
             renderActiveTab();
         }
@@ -959,6 +1032,30 @@
             await setDoc(doc(db, "sites", site.id, "content", "data"), payload, { merge: true });
             showToast(`Saved to ${site.name}`);
         }
+
+        // IMPORT EXISTING LIVE DATA
+        document.getElementById("btn-import-live").addEventListener("click", async () => {
+            const site = getActiveSite();
+            const hasExisting = (state.data.promoSlides.length + state.data.faqs.length + state.data.gallery.length + state.data.services.length) > 0;
+            if (hasExisting && !confirm(`Import existing live Promo Banners, FAQs, Gallery Photos, and Services into "${site.name}"? This will replace unsaved items in the editor until you click Save & Publish Live.`)) {
+                return;
+            }
+            const btn = document.getElementById("btn-import-live");
+            btn.disabled = true;
+            btn.textContent = "Importing...";
+            try {
+                state.data = await fetchLiveSeedData();
+                state.expandedPreviewId = null;
+                Object.values(state.selectedIds).forEach((set) => set.clear());
+                renderActiveTab();
+                showToast(`Imported live data into ${site.name} — click Save & Publish Live`);
+            } catch (err) {
+                showToast("Import failed: " + err.message);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "⬇ Import Existing Live Data";
+            }
+        });
 
         // JSON BACKUP EXPORT
         document.getElementById("btn-export-json").addEventListener("click", () => {
