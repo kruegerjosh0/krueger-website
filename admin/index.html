@@ -377,7 +377,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, signOut, sendPasswordResetEmail, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-        import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getFirestore, doc, getDoc, setDoc, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
         import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
 
         const firebaseConfig = {
@@ -581,19 +581,92 @@
             }
         });
 
-        // MANAGED SITES (admin/sites)
+        // MANAGED SITES (admin/sites + sites collection)
+        function normalizeSiteEntry(raw) {
+            if (!raw) return null;
+            const id = String(typeof raw === "string" ? raw : (raw.id || raw.siteId || "")).trim().toLowerCase();
+            if (!id) return null;
+            return {
+                id,
+                name: String((typeof raw === "object" && (raw.name || raw.bizName)) || id).trim(),
+                domain: String((typeof raw === "object" && raw.domain) || "").trim(),
+                status: String((typeof raw === "object" && raw.status) || "Active").trim()
+            };
+        }
+
         async function loadManagedSites() {
+            const sitesMap = new Map();
+            let adminList = [];
+            let discoveredMissingFromIndex = false;
+
             try {
                 const snap = await getDoc(doc(db, "admin", "sites"));
-                if (snap.exists() && Array.isArray(snap.data().sites) && snap.data().sites.length > 0) {
-                    state.sites = snap.data().sites;
-                } else {
-                    state.sites = [DEFAULT_SITE];
-                    await setDoc(doc(db, "admin", "sites"), { sites: state.sites, updatedAt: nowIso() }, { merge: true });
+                if (snap.exists() && Array.isArray(snap.data().sites)) {
+                    adminList = snap.data().sites;
                 }
-            } catch {
-                state.sites = [DEFAULT_SITE];
+            } catch (e) {
+                console.warn("Could not read admin/sites:", e?.message || e);
             }
+
+            adminList.forEach((entry) => {
+                const norm = normalizeSiteEntry(entry);
+                if (norm && !sitesMap.has(norm.id)) sitesMap.set(norm.id, norm);
+            });
+
+            if (!sitesMap.has(DEFAULT_SITE.id)) {
+                sitesMap.set(DEFAULT_SITE.id, { ...DEFAULT_SITE });
+            }
+
+            // Also scan every document in the `sites` collection so no site is ever hidden
+            try {
+                const sitesSnap = await getDocs(collection(db, "sites"));
+                sitesSnap.forEach((docSnap) => {
+                    const docId = String(docSnap.id || "").trim().toLowerCase();
+                    if (!docId) return;
+                    if (!sitesMap.has(docId)) {
+                        const d = docSnap.data() || {};
+                        sitesMap.set(docId, {
+                            id: docId,
+                            name: String(d.name || d.branding?.bizName || docId).trim(),
+                            domain: String(d.domain || "").trim(),
+                            status: String(d.status || "Active").trim()
+                        });
+                        discoveredMissingFromIndex = true;
+                    }
+                });
+            } catch (e) {
+                console.warn("Could not scan sites collection:", e?.message || e);
+            }
+
+            // Ensure subcollection-only site `sites/test-plumbing` is automatically included if it exists
+            if (!sitesMap.has("test-plumbing")) {
+                try {
+                    const [tpDoc, tpContent] = await Promise.all([
+                        getDoc(doc(db, "sites", "test-plumbing")).catch(() => null),
+                        getDoc(doc(db, "sites", "test-plumbing", "content", "data")).catch(() => null)
+                    ]);
+                    if ((tpDoc && tpDoc.exists()) || (tpContent && tpContent.exists())) {
+                        const d = (tpDoc && tpDoc.exists() ? tpDoc.data() : null) || {};
+                        const c = (tpContent && tpContent.exists() ? tpContent.data() : null) || {};
+                        sitesMap.set("test-plumbing", {
+                            id: "test-plumbing",
+                            name: String(d.name || c.branding?.bizName || "Test Plumbing").trim(),
+                            domain: String(d.domain || "kruegerjosh0.github.io/test-plumbing").trim(),
+                            status: String(d.status || c.overview?.status || "Active").trim()
+                        });
+                        discoveredMissingFromIndex = true;
+                    }
+                } catch (e) {
+                    console.warn("Could not probe sites/test-plumbing:", e?.message || e);
+                }
+            }
+
+            state.sites = Array.from(sitesMap.values());
+
+            if (discoveredMissingFromIndex || adminList.length === 0) {
+                setDoc(doc(db, "admin", "sites"), { sites: state.sites, updatedAt: nowIso() }, { merge: true }).catch(() => {});
+            }
+
             if (!state.sites.some((s) => s.id === state.activeSiteId)) {
                 state.activeSiteId = state.sites[0].id;
             }
@@ -634,12 +707,19 @@
             const domain = document.getElementById("new-site-domain").value.trim();
             if (!name || !id) return;
             if (state.sites.some((s) => s.id === id)) {
-                alert("A site with that Site ID already exists.");
+                state.activeSiteId = id;
+                renderSiteSwitcher();
+                siteModal.classList.remove("is-open");
+                await loadSiteContent(id);
+                showToast(`Site "${id}" already exists — switched to it in Active Website`);
                 return;
             }
             const newSite = { id, name, domain, status: "Active" };
             state.sites.push(newSite);
-            await setDoc(doc(db, "admin", "sites"), { sites: state.sites, updatedAt: nowIso() }, { merge: true });
+            await Promise.all([
+                setDoc(doc(db, "admin", "sites"), { sites: state.sites, updatedAt: nowIso() }, { merge: true }),
+                setDoc(doc(db, "sites", id), { ...newSite, updatedAt: nowIso() }, { merge: true })
+            ]);
 
             const payload = mode === "duplicate"
                 ? JSON.parse(JSON.stringify({ ...state.data, branding: { ...state.data.branding, bizName: name }, updatedAt: nowIso() }))
