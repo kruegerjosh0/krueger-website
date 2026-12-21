@@ -276,7 +276,7 @@
                     <div style="font-size: 0.74rem; color: var(--primary); font-weight: 800;">Private Multi-Site Agency CMS</div>
                 </div>
             </div>
-            <p class="auth-sub">Sign in with your authorized admin account (<code>krueptg@gmail.com</code>) to manage websites.</p>
+            <p class="auth-sub">Sign in with your authorized admin account to manage websites.</p>
 
             <div id="auth-error" class="alert error"></div>
             <div id="auth-success" class="alert success"></div>
@@ -284,7 +284,7 @@
             <form id="login-form">
                 <div class="field-group">
                     <label for="login-email">Admin Email</label>
-                    <input type="email" id="login-email" class="form-control" placeholder="krueptg@gmail.com" required autocomplete="email">
+                    <input type="email" id="login-email" class="form-control" placeholder="Enter email" value="" required autocomplete="off">
                 </div>
                 <div class="field-group">
                     <label for="login-password">Password</label>
@@ -402,19 +402,19 @@
             return {
                 overview: { status: "Active", clientNotes: "" },
                 branding: {
-                    bizName: "Krueger Painting",
-                    tagline: "Quality Craftsmanship. Flawless Finishes.",
+                    bizName: "",
+                    tagline: "",
                     logoUrl: "",
-                    colorPrimary: "#ffcc00",
-                    colorAccent: "#38bdf8",
-                    colorBg: "#111111",
-                    phone: "262-443-1199",
-                    email: "krueptg@gmail.com",
-                    address: "N630 Moraine Dr., Campbellsport, WI 53010",
-                    serviceAreas: "Washington County, Southern Fond du Lac County, and neighboring Southeast Wisconsin communities",
-                    facebookUrl: "https://www.facebook.com/share/1EySXfm7FM/",
+                    colorPrimary: "#2563EB",
+                    colorAccent: "#38BDF8",
+                    colorBg: "#0F172A",
+                    phone: "",
+                    email: "",
+                    address: "",
+                    serviceAreas: "",
+                    facebookUrl: "",
                     instagramUrl: "",
-                    googleReviewUrl: "https://g.page/r/CWTldyeVglKDEBM/review",
+                    googleReviewUrl: "",
                     bannerActive: false,
                     bannerText: ""
                 },
@@ -431,19 +431,19 @@
                     buttonStyle: "solid"
                 },
                 hero: {
-                    heroWhite: "Quality Craftsmanship.",
-                    heroYellow: "Flawless Finishes.",
-                    heroDesc: "Professional interior and exterior painting, drywall repair, and pressure washing with quality craftsmanship and durable finishes.",
-                    primaryCtaLabel: "Tap for Free Estimate",
-                    primaryCtaHref: "estimate.html",
-                    secondaryCtaLabel: "View Gallery",
-                    secondaryCtaHref: "gallery.html",
+                    heroWhite: "",
+                    heroYellow: "",
+                    heroDesc: "",
+                    primaryCtaLabel: "",
+                    primaryCtaHref: "",
+                    secondaryCtaLabel: "",
+                    secondaryCtaHref: "",
                     heroBg: "",
                     heroOpacity: 80,
                     giftCertHeroBg: "",
                     giftCertHeroOpacity: 78,
-                    textPhotoLabel: "Text Us a Photo for a Fast Quote",
-                    textPhotoNote: "Tap to text a quick picture of your room, cabinets, or deck for a fast ballpark quote.",
+                    textPhotoLabel: "",
+                    textPhotoNote: "",
                     sections: {
                         promoSlider: true,
                         featuredProjects: true,
@@ -455,10 +455,10 @@
                     }
                 },
                 seo: {
-                    pageTitle: "Krueger Painting | Professional Painting",
-                    metaDescription: "Interior and exterior painting, deck staining, drywall repair, and pressure washing serving Washington County and Southern Fond du Lac County, WI. Free written estimates.",
-                    schemaType: "HousePainter",
-                    schemaCityState: "Campbellsport, WI",
+                    pageTitle: "",
+                    metaDescription: "",
+                    schemaType: "LocalBusiness",
+                    schemaCityState: "",
                     schemaPriceRange: "$$"
                 },
                 promoSlides: [],
@@ -820,6 +820,7 @@
         }
 
         async function loadSiteContent(siteId) {
+            state.data = createEmptySiteData();
             mount.innerHTML = '<div style="padding: 36px; text-align: center; color: var(--muted);">Loading site content...</div>';
 
             if (siteId === DEFAULT_SITE.id) {
