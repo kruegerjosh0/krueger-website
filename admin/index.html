@@ -581,91 +581,29 @@
             }
         });
 
-        // MANAGED SITES (admin/sites + sites collection)
-        function normalizeSiteEntry(raw) {
-            if (!raw) return null;
-            const id = String(typeof raw === "string" ? raw : (raw.id || raw.siteId || "")).trim().toLowerCase();
-            if (!id) return null;
-            return {
-                id,
-                name: String((typeof raw === "object" && (raw.name || raw.bizName)) || id).trim(),
-                domain: String((typeof raw === "object" && raw.domain) || "").trim(),
-                status: String((typeof raw === "object" && raw.status) || "Active").trim()
-            };
-        }
-
+        // MANAGED SITES (DEFAULT_SITE via content/mainSite + client sites in `sites` collection)
         async function loadManagedSites() {
             const sitesMap = new Map();
-            let adminList = [];
-            let discoveredMissingFromIndex = false;
+            sitesMap.set(DEFAULT_SITE.id, { ...DEFAULT_SITE });
 
-            try {
-                const snap = await getDoc(doc(db, "admin", "sites"));
-                if (snap.exists() && Array.isArray(snap.data().sites)) {
-                    adminList = snap.data().sites;
-                }
-            } catch (e) {
-                console.warn("Could not read admin/sites:", e?.message || e);
-            }
-
-            adminList.forEach((entry) => {
-                const norm = normalizeSiteEntry(entry);
-                if (norm && !sitesMap.has(norm.id)) sitesMap.set(norm.id, norm);
-            });
-
-            if (!sitesMap.has(DEFAULT_SITE.id)) {
-                sitesMap.set(DEFAULT_SITE.id, { ...DEFAULT_SITE });
-            }
-
-            // Also scan every document in the `sites` collection so no site is ever hidden
             try {
                 const sitesSnap = await getDocs(collection(db, "sites"));
                 sitesSnap.forEach((docSnap) => {
                     const docId = String(docSnap.id || "").trim().toLowerCase();
-                    if (!docId) return;
-                    if (!sitesMap.has(docId)) {
-                        const d = docSnap.data() || {};
-                        sitesMap.set(docId, {
-                            id: docId,
-                            name: String(d.name || d.branding?.bizName || docId).trim(),
-                            domain: String(d.domain || "").trim(),
-                            status: String(d.status || "Active").trim()
-                        });
-                        discoveredMissingFromIndex = true;
-                    }
+                    if (!docId || docId === DEFAULT_SITE.id) return;
+                    const d = docSnap.data() || {};
+                    sitesMap.set(docId, {
+                        id: docId,
+                        name: String(d.name || d.branding?.bizName || docId).trim(),
+                        domain: String(d.domain || "").trim(),
+                        status: String(d.status || d.overview?.status || "Active").trim()
+                    });
                 });
             } catch (e) {
-                console.warn("Could not scan sites collection:", e?.message || e);
-            }
-
-            // Ensure subcollection-only site `sites/test-plumbing` is automatically included if it exists
-            if (!sitesMap.has("test-plumbing")) {
-                try {
-                    const [tpDoc, tpContent] = await Promise.all([
-                        getDoc(doc(db, "sites", "test-plumbing")).catch(() => null),
-                        getDoc(doc(db, "sites", "test-plumbing", "content", "data")).catch(() => null)
-                    ]);
-                    if ((tpDoc && tpDoc.exists()) || (tpContent && tpContent.exists())) {
-                        const d = (tpDoc && tpDoc.exists() ? tpDoc.data() : null) || {};
-                        const c = (tpContent && tpContent.exists() ? tpContent.data() : null) || {};
-                        sitesMap.set("test-plumbing", {
-                            id: "test-plumbing",
-                            name: String(d.name || c.branding?.bizName || "Test Plumbing").trim(),
-                            domain: String(d.domain || "kruegerjosh0.github.io/test-plumbing").trim(),
-                            status: String(d.status || c.overview?.status || "Active").trim()
-                        });
-                        discoveredMissingFromIndex = true;
-                    }
-                } catch (e) {
-                    console.warn("Could not probe sites/test-plumbing:", e?.message || e);
-                }
+                console.warn("Could not load sites collection:", e?.message || e);
             }
 
             state.sites = Array.from(sitesMap.values());
-
-            if (discoveredMissingFromIndex || adminList.length === 0) {
-                setDoc(doc(db, "admin", "sites"), { sites: state.sites, updatedAt: nowIso() }, { merge: true }).catch(() => {});
-            }
 
             if (!state.sites.some((s) => s.id === state.activeSiteId)) {
                 state.activeSiteId = state.sites[0].id;
@@ -706,32 +644,54 @@
             const id = document.getElementById("new-site-id").value.trim().toLowerCase().replace(/[^a-z0-9-]/g, "-");
             const domain = document.getElementById("new-site-domain").value.trim();
             if (!name || !id) return;
-            if (state.sites.some((s) => s.id === id)) {
+
+            const submitBtn = document.getElementById("site-modal-submit");
+            const prevLabel = submitBtn.textContent;
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Creating...";
+
+            try {
+                // Check directly against Firestore `sites` collection (and default site ID)
+                const existingSnap = id === DEFAULT_SITE.id ? null : await getDoc(doc(db, "sites", id));
+                if (id === DEFAULT_SITE.id || (existingSnap && existingSnap.exists())) {
+                    await loadManagedSites();
+                    state.activeSiteId = id;
+                    renderSiteSwitcher();
+                    siteModal.classList.remove("is-open");
+                    await loadSiteContent(id);
+                    showToast(`Site "${id}" already exists in Firestore — switched to it.`);
+                    return;
+                }
+
+                const baseData = createEmptySiteData();
+                const payload = mode === "duplicate"
+                    ? JSON.parse(JSON.stringify({ ...state.data, branding: { ...state.data.branding, bizName: name } }))
+                    : { ...baseData, branding: { ...baseData.branding, bizName: name } };
+
+                const newSiteDoc = {
+                    id,
+                    name,
+                    domain,
+                    status: "Active",
+                    ...payload,
+                    updatedAt: nowIso()
+                };
+
+                await setDoc(doc(db, "sites", id), newSiteDoc);
+
                 state.activeSiteId = id;
-                renderSiteSwitcher();
+                await loadManagedSites();
                 siteModal.classList.remove("is-open");
+                e.target.reset();
                 await loadSiteContent(id);
-                showToast(`Site "${id}" already exists — switched to it in Active Website`);
-                return;
+                showToast(`${mode === "duplicate" ? "Duplicated" : "Created"} ${name}`);
+            } catch (err) {
+                console.error("Error creating site:", err);
+                alert("Could not create site in Firestore: " + (err?.message || err));
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = prevLabel;
             }
-            const newSite = { id, name, domain, status: "Active" };
-            state.sites.push(newSite);
-            await Promise.all([
-                setDoc(doc(db, "admin", "sites"), { sites: state.sites, updatedAt: nowIso() }, { merge: true }),
-                setDoc(doc(db, "sites", id), { ...newSite, updatedAt: nowIso() }, { merge: true })
-            ]);
-
-            const payload = mode === "duplicate"
-                ? JSON.parse(JSON.stringify({ ...state.data, branding: { ...state.data.branding, bizName: name }, updatedAt: nowIso() }))
-                : { ...createEmptySiteData(), branding: { ...createEmptySiteData().branding, bizName: name }, updatedAt: nowIso() };
-
-            await setDoc(doc(db, "sites", id, "content", "data"), payload);
-            state.activeSiteId = id;
-            siteModal.classList.remove("is-open");
-            e.target.reset();
-            renderSiteSwitcher();
-            await loadSiteContent(id);
-            showToast(`${mode === "duplicate" ? "Duplicated" : "Created"} ${name}`);
         });
 
         // LIVE SEED DATA (content/mainSite + JSON files)
@@ -861,16 +821,29 @@
 
         async function loadSiteContent(siteId) {
             mount.innerHTML = '<div style="padding: 36px; text-align: center; color: var(--muted);">Loading site content...</div>';
+
+            if (siteId === DEFAULT_SITE.id) {
+                const seed = await fetchLiveSeedData();
+                state.data = seed;
+                renderActiveTab();
+                return;
+            }
+
             let cloudDoc = null;
             try {
-                const snap = await getDoc(doc(db, "sites", siteId, "content", "data"));
-                if (snap.exists()) cloudDoc = snap.data();
+                const snap = await getDoc(doc(db, "sites", siteId));
+                if (snap.exists()) {
+                    cloudDoc = snap.data();
+                } else {
+                    const legacySnap = await getDoc(doc(db, "sites", siteId, "content", "data"));
+                    if (legacySnap.exists()) cloudDoc = legacySnap.data();
+                }
             } catch (e) {
                 console.warn("Firestore read note:", e.message);
             }
 
             const base = createEmptySiteData();
-            const merged = {
+            state.data = {
                 overview: { ...base.overview, ...(cloudDoc?.overview || {}) },
                 branding: { ...base.branding, ...(cloudDoc?.branding || {}) },
                 theme: { ...base.theme, ...(cloudDoc?.theme || {}) },
@@ -882,37 +855,44 @@
                 services: Array.isArray(cloudDoc?.services) ? cloudDoc.services : [],
                 reviews: Array.isArray(cloudDoc?.reviews) ? cloudDoc.reviews : []
             };
-
-            const needsSeed = siteId === "krueger-painting" && (
-                !merged.promoSlides.length || !merged.faqs.length || !merged.gallery.length || !merged.services.length || !merged.reviews.length
-            );
-
-            if (needsSeed) {
-                const seed = await fetchLiveSeedData();
-                if (!cloudDoc) {
-                    merged.overview = seed.overview;
-                    merged.branding = seed.branding;
-                    merged.hero = seed.hero;
-                    merged.seo = seed.seo;
-                }
-                if (!merged.promoSlides.length) merged.promoSlides = seed.promoSlides;
-                if (!merged.faqs.length) merged.faqs = seed.faqs;
-                if (!merged.gallery.length) merged.gallery = seed.gallery;
-                if (!merged.services.length) merged.services = seed.services;
-                if (!merged.reviews.length) merged.reviews = seed.reviews;
-                if (!cloudDoc) {
-                    setDoc(doc(db, "sites", siteId, "content", "data"), { ...merged, updatedAt: nowIso() }, { merge: true }).catch(() => {});
-                }
-            }
-
-            state.data = merged;
             renderActiveTab();
         }
 
         async function saveActiveSiteContent() {
             const site = getActiveSite();
-            await setDoc(doc(db, "sites", site.id, "content", "data"), { ...state.data, updatedAt: nowIso() }, { merge: true });
-            await setDoc(doc(db, "admin", "sites"), { sites: state.sites, updatedAt: nowIso() }, { merge: true });
+            const updatedAt = nowIso();
+
+            if (site.id === DEFAULT_SITE.id) {
+                const b = state.data.branding || {};
+                const h = state.data.hero || {};
+                await setDoc(doc(db, "content", "mainSite"), {
+                    ...state.data,
+                    bizName: b.bizName || "Krueger Painting",
+                    phone: b.phone || "",
+                    logoUrl: b.logoUrl || "",
+                    bannerActive: !!b.bannerActive,
+                    bannerText: b.bannerText || "",
+                    heroWhite: h.heroWhite || "",
+                    heroYellow: h.heroYellow || "",
+                    heroDesc: h.heroDesc || "",
+                    heroBg: h.heroBg || "",
+                    heroOpacity: h.heroOpacity ?? 80,
+                    giftCertHeroBg: h.giftCertHeroBg || "",
+                    giftCertHeroOpacity: h.giftCertHeroOpacity ?? 78,
+                    updatedAt
+                }, { merge: true });
+                showToast(`Saved to ${site.name} (content/mainSite)`);
+                return;
+            }
+
+            await setDoc(doc(db, "sites", site.id), {
+                id: site.id,
+                name: site.name,
+                domain: site.domain || "",
+                status: site.status || "Active",
+                ...state.data,
+                updatedAt
+            }, { merge: true });
             showToast(`Saved to ${site.name}`);
         }
 
