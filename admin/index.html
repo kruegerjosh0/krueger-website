@@ -402,16 +402,16 @@
             return {
                 overview: { status: "Active", clientNotes: "" },
                 branding: {
-                    bizName: "",
-                    tagline: "",
+                    bizName: "Example Business",
+                    tagline: "Reliable Local Service",
                     logoUrl: "",
                     colorPrimary: "#2563EB",
                     colorAccent: "#38BDF8",
                     colorBg: "#0F172A",
-                    phone: "",
-                    email: "",
-                    address: "",
-                    serviceAreas: "",
+                    phone: "555-0199",
+                    email: "contact@example.com",
+                    address: "123 Main St, Anytown, USA 12345",
+                    serviceAreas: "Greater Metro Area & Surrounding Communities",
                     facebookUrl: "",
                     instagramUrl: "",
                     googleReviewUrl: "",
@@ -431,13 +431,13 @@
                     buttonStyle: "solid"
                 },
                 hero: {
-                    heroWhite: "",
-                    heroYellow: "",
-                    heroDesc: "",
-                    primaryCtaLabel: "",
-                    primaryCtaHref: "",
-                    secondaryCtaLabel: "",
-                    secondaryCtaHref: "",
+                    heroWhite: "Quality Service.",
+                    heroYellow: "Done Right First Time.",
+                    heroDesc: "Dependable residential and commercial service backed by upfront estimates and clean workmanship.",
+                    primaryCtaLabel: "Call for Service",
+                    primaryCtaHref: "tel:5550199",
+                    secondaryCtaLabel: "View Services",
+                    secondaryCtaHref: "#services",
                     heroBg: "",
                     heroOpacity: 80,
                     giftCertHeroBg: "",
@@ -552,7 +552,12 @@
         document.getElementById("btn-reset-pw").addEventListener("click", async () => {
             authErr.style.display = "none";
             authOk.style.display = "none";
-            const email = document.getElementById("login-email").value.trim() || ADMIN_EMAIL;
+            const email = document.getElementById("login-email").value.trim();
+            if (!email) {
+                authErr.textContent = "Please enter your admin email address first.";
+                authErr.style.display = "block";
+                return;
+            }
             try {
                 await sendPasswordResetEmail(auth, email);
                 authOk.textContent = `Password reset email sent to ${email}.`;
@@ -611,10 +616,20 @@
             renderSiteSwitcher();
         }
 
+        function updateImportBtnVisibility() {
+            const importBtn = document.getElementById("btn-import-live");
+            if (importBtn) {
+                const isMainSite = state.activeSiteId === DEFAULT_SITE.id;
+                importBtn.hidden = !isMainSite;
+                importBtn.disabled = !isMainSite;
+            }
+        }
+
         function renderSiteSwitcher() {
             siteSelect.innerHTML = state.sites
                 .map((s) => `<option value="${esc(s.id)}"${s.id === state.activeSiteId ? " selected" : ""}>${esc(s.name)} (${esc(s.domain || s.id)})</option>`)
                 .join("");
+            updateImportBtnVisibility();
         }
 
         siteSelect.addEventListener("change", async () => {
@@ -821,6 +836,7 @@
 
         async function loadSiteContent(siteId) {
             state.data = createEmptySiteData();
+            updateImportBtnVisibility();
             mount.innerHTML = '<div style="padding: 36px; text-align: center; color: var(--muted);">Loading site content...</div>';
 
             if (siteId === DEFAULT_SITE.id) {
