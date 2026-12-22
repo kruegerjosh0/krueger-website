@@ -2231,7 +2231,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                     </div>
                     <div class="upload-dropzone-box" onclick="document.getElementById('hero-img-file').click()">
                         <div style="font-weight: 800;">🌄 Tap to Upload Background Image</div>
-                        <input type="file" id="hero-img-file" accept="image/*" style="display: none;" onchange="window.compressAndSaveImage(this, 'hero')">
+                        <input type="file" id="hero-img-file" accept="image/jpeg,image/png,image/webp" style="display: none;" onchange="window.compressAndSaveImage(this, 'hero')">
                     </div>
 
                     <div class="form-group">
@@ -2262,8 +2262,8 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
 
                         <div class="upload-dropzone-box" onclick="document.getElementById('gc-hero-img-file').click()" style="margin-bottom: 10px;">
                             <div style="font-weight: 800; color: #fff;">🎁 Tap to Upload Gift Certificate Hero Image</div>
-                            <div style="font-size: 0.74rem; color: #a1a1aa; margin-top: 4px;">Auto-compressed &amp; published live to /gift-certificates/</div>
-                            <input type="file" id="gc-hero-img-file" accept="image/*" style="display: none;" onchange="window.compressAndSaveImage(this, 'giftCertHero')">
+                            <div style="font-size: 0.74rem; color: #a1a1aa; margin-top: 4px;">JPEG, PNG, or WebP up to 5 MB · Published live to /gift-certificates/</div>
+                            <input type="file" id="gc-hero-img-file" accept="image/jpeg,image/png,image/webp" style="display: none;" onchange="window.compressAndSaveImage(this, 'giftCertHero')">
                         </div>
 
                         <details class="gh-sync-box" id="gc-hero-picker-details" style="margin-bottom: 12px;">
@@ -2295,7 +2295,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                     </div>
                     <div class="upload-dropzone-box" onclick="document.getElementById('logo-img-file').click()">
                         <div style="font-weight: 800;">🖼️ Tap to Upload Company Logo</div>
-                        <input type="file" id="logo-img-file" accept="image/*" style="display: none;" onchange="window.compressAndSaveImage(this, 'logo')">
+                        <input type="file" id="logo-img-file" accept="image/jpeg,image/png,image/webp" style="display: none;" onchange="window.compressAndSaveImage(this, 'logo')">
                     </div>
 
                     <button type="button" class="btn-primary" onclick="window.saveContentEdits()" style="max-width: 100%; border: none; cursor: pointer; margin-top: 10px;">Save Live to Cloud Database</button>
@@ -3369,8 +3369,36 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             renderSite();
         }
 
+        function sanitizeCloudImageUrl(url) {
+            const val = String(url || "").trim();
+            if (!val) return "";
+            if (/^data:image\//i.test(val) || /^blob:/i.test(val)) return "";
+            return val;
+        }
+
+        function sanitizeSiteDataForFirestore(raw) {
+            const data = { ...(raw || {}) };
+            data.heroBg = sanitizeCloudImageUrl(data.heroBg);
+            data.giftCertHeroBg = sanitizeCloudImageUrl(data.giftCertHeroBg);
+            data.logoUrl = sanitizeCloudImageUrl(data.logoUrl);
+            if (Array.isArray(data.promoSlides)) {
+                data.promoSlides = data.promoSlides.map((s) => ({
+                    ...s,
+                    imageUrl: sanitizeCloudImageUrl(s?.imageUrl)
+                }));
+            }
+            if (data.promoSlide1 && typeof data.promoSlide1 === "object") {
+                data.promoSlide1 = { ...data.promoSlide1, imageUrl: sanitizeCloudImageUrl(data.promoSlide1.imageUrl) };
+            }
+            if (data.promoSlide2 && typeof data.promoSlide2 === "object") {
+                data.promoSlide2 = { ...data.promoSlide2, imageUrl: sanitizeCloudImageUrl(data.promoSlide2.imageUrl) };
+            }
+            return data;
+        }
+
         window.saveSiteDataToCloud = async function(silent = false) {
             try {
+                window.siteData = sanitizeSiteDataForFirestore(window.siteData);
                 await setDoc(doc(db, "content", "mainSite"), window.siteData, { merge: true });
                 renderSite();
                 if (!silent) alert("Changes saved live to Cloud Firestore database!");
@@ -4205,7 +4233,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                             <input type="text" class="form-control admin-promo-img-input" value="${escapeHtml(slide.imageUrl || "")}" placeholder="https://... or upload" style="flex: 1; min-width: 180px;">
                             <label class="admin-mini-btn gold" style="cursor: pointer; margin: 0;">
                                 📸 Upload
-                                <input type="file" accept="image/*" style="display: none;" onchange="window.uploadPromoSlideImage(${idx}, this)">
+                                <input type="file" accept="image/jpeg,image/png,image/webp" style="display: none;" onchange="window.uploadPromoSlideImage(${idx}, this)">
                             </label>
                         </div>
                     </div>
@@ -4284,35 +4312,88 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             window.renderAdminPromoManager();
         };
 
-        window.uploadPromoSlideImage = function(idx, inputEl) {
+        const CLOUDINARY_UPLOAD_URL = "https://api.cloudinary.com/v1_1/pkdavezy/image/upload";
+        const CLOUDINARY_UPLOAD_PRESET = "Admin-media-upload";
+        const ALLOWED_UPLOAD_MIME_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
+        const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
+
+        async function uploadCommandPortalImageToCloudinary(file) {
+            if (!file) throw new Error("No file selected.");
+            const mime = String(file.type || "").toLowerCase();
+            if (!ALLOWED_UPLOAD_MIME_TYPES.has(mime)) {
+                throw new Error(`Unsupported file type (${mime || "unknown"}). Please upload a JPEG, PNG, or WebP image.`);
+            }
+            if (file.size > MAX_UPLOAD_BYTES) {
+                const mb = (file.size / (1024 * 1024)).toFixed(2);
+                throw new Error(`File is ${mb} MB, which exceeds the 5 MB limit.`);
+            }
+
+            const formData = new FormData();
+            formData.append("file", file);
+            formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+
+            const res = await fetch(CLOUDINARY_UPLOAD_URL, {
+                method: "POST",
+                body: formData
+            });
+
+            let data = null;
+            let rawText = "";
+            try {
+                rawText = await res.text();
+                data = rawText ? JSON.parse(rawText) : null;
+            } catch (parseErr) {
+                data = null;
+            }
+
+            if (!res.ok) {
+                const apiMsg = data?.error?.message || data?.message || rawText || res.statusText || "Upload failed";
+                throw new Error(`HTTP ${res.status}: ${apiMsg}`);
+            }
+
+            if (!data || !data.secure_url) {
+                throw new Error("Cloudinary response did not include secure_url.");
+            }
+            return String(data.secure_url);
+        }
+
+        window.uploadPromoSlideImage = async function(idx, inputEl) {
             const file = inputEl?.files?.[0];
             if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(evt) {
-                const img = new Image();
-                img.onload = function() {
-                    const canvas = document.createElement("canvas");
-                    const maxW = 1280;
-                    const scale = img.width > maxW ? (maxW / img.width) : 1;
-                    canvas.width = Math.round(img.width * scale);
-                    canvas.height = Math.round(img.height * scale);
-                    canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-                    const dataUrl = canvas.toDataURL("image/jpeg", 0.78);
-                    const list = syncAdminPromoInputsToState();
-                    if (list[idx]) {
-                        list[idx].imageUrl = dataUrl;
-                        window.siteData.promoSlides = list;
-                        window.renderAdminPromoManager();
-                        const statusEl = document.getElementById("admin-promo-status");
-                        if (statusEl) {
-                            statusEl.style.color = "#ffcc00";
-                            statusEl.textContent = "Image uploaded to slide — click 'Save & Publish Promo Slides' to go live.";
-                        }
-                    }
-                };
-                img.src = evt.target.result;
-            };
-            reader.readAsDataURL(file);
+            const statusEl = document.getElementById("admin-promo-status");
+            const labelEl = inputEl.closest("label");
+            const textNode = labelEl ? Array.from(labelEl.childNodes).find((n) => n.nodeType === 3) : null;
+            const originalText = textNode ? textNode.textContent : "";
+
+            if (textNode) textNode.textContent = "⏳ Uploading... ";
+            if (statusEl) {
+                statusEl.style.color = "#94a3b8";
+                statusEl.textContent = "Uploading slide background image...";
+            }
+
+            try {
+                const secureUrl = await uploadCommandPortalImageToCloudinary(file);
+                const list = syncAdminPromoInputsToState();
+                if (list[idx]) {
+                    list[idx].imageUrl = secureUrl;
+                    window.siteData.promoSlides = list;
+                    window.renderAdminPromoManager();
+                }
+                if (statusEl) {
+                    statusEl.style.color = "#ffcc00";
+                    statusEl.textContent = "Image uploaded to slide — click 'Save & Publish Promo Slides' to go live.";
+                }
+            } catch (err) {
+                const msg = err?.message || "Unknown upload error";
+                if (statusEl) {
+                    statusEl.style.color = "#ff6b6b";
+                    statusEl.textContent = "Upload failed: " + msg;
+                }
+                alert("Slide image upload failed:\n" + msg);
+            } finally {
+                if (inputEl) inputEl.value = "";
+                if (textNode) textNode.textContent = originalText;
+            }
         };
 
         window.savePromoSlideEdits = async function() {
@@ -4530,63 +4611,51 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
         }
 
         window.compressAndSaveImage = async function(input, type) {
-            if (input.files && input.files[0]) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    const img = new Image();
-                    img.onload = async function() {
-                        const canvas = document.createElement('canvas');
-                        const isWideBanner = type === 'giftCertHero' || type === 'promoSlide1' || type === 'promoSlide2';
-                        const MAX_WIDTH = isWideBanner ? 1200 : 800;
-                        const MAX_HEIGHT = isWideBanner ? 1200 : 800;
-                        let width = img.width;
-                        let height = img.height;
+            const file = input?.files?.[0];
+            if (!file) return;
+            const dropbox = input.closest('.upload-dropzone-box');
+            const titleEl = dropbox ? dropbox.querySelector('div') : null;
+            const originalText = titleEl ? titleEl.textContent : '';
+            if (titleEl) titleEl.textContent = '⏳ Uploading image...';
+            if (dropbox) dropbox.style.pointerEvents = 'none';
 
-                        if (width > height) {
-                            if (width > MAX_WIDTH) { height *= MAX_WIDTH / width; width = MAX_WIDTH; }
-                        } else {
-                            if (height > MAX_HEIGHT) { width *= MAX_HEIGHT / height; height = MAX_HEIGHT; }
-                        }
-
-                        canvas.width = width;
-                        canvas.height = height;
-                        const ctx = canvas.getContext('2d');
-                        ctx.drawImage(img, 0, 0, width, height);
-
-                        const quality = isWideBanner ? 0.72 : 0.65;
-                        const compressedDataUrl = canvas.toDataURL('image/jpeg', quality);
-
-                        if (type === 'hero') {
-                            window.siteData.heroBg = compressedDataUrl;
-                            document.getElementById('edit-hero-bg').value = compressedDataUrl;
-                            await window.saveSiteDataToCloud();
-                        } else if (type === 'giftCertHero') {
-                            window.siteData.giftCertHeroBg = compressedDataUrl;
-                            const gcInput = document.getElementById('edit-gc-hero-bg');
-                            if (gcInput) gcInput.value = compressedDataUrl;
-                            await window.saveSiteDataToCloud();
-                        } else if (type === 'promoSlide1' || type === 'promoSlide2') {
-                            const prefix = type === 'promoSlide2' ? 's2' : 's1';
-                            if (!window.siteData[type] || typeof window.siteData[type] !== 'object') {
-                                window.siteData[type] = {};
-                            }
-                            window.siteData[type].imageUrl = compressedDataUrl;
-                            const slideInput = document.getElementById(`edit-promo-${prefix}-bg`);
-                            if (slideInput) slideInput.value = compressedDataUrl;
-                            if (typeof window.renderSeasonalPromoSlider === 'function') {
-                                window.renderSeasonalPromoSlider(window.siteData);
-                            }
-                            await window.saveSiteDataToCloud();
-                        } else if (type === 'logo') {
-                            window.siteData.logoUrl = compressedDataUrl;
-                            document.getElementById('edit-logo-url').value = compressedDataUrl;
-                            await window.saveSiteDataToCloud();
-                        }
-                        input.value = "";
-                    };
-                    img.src = e.target.result;
-                };
-                reader.readAsDataURL(input.files[0]);
+            try {
+                const secureUrl = await uploadCommandPortalImageToCloudinary(file);
+                if (type === 'hero') {
+                    window.siteData.heroBg = secureUrl;
+                    const heroInput = document.getElementById('edit-hero-bg');
+                    if (heroInput) heroInput.value = secureUrl;
+                    await window.saveSiteDataToCloud();
+                } else if (type === 'giftCertHero') {
+                    window.siteData.giftCertHeroBg = secureUrl;
+                    const gcInput = document.getElementById('edit-gc-hero-bg');
+                    if (gcInput) gcInput.value = secureUrl;
+                    await window.saveSiteDataToCloud();
+                } else if (type === 'promoSlide1' || type === 'promoSlide2') {
+                    const prefix = type === 'promoSlide2' ? 's2' : 's1';
+                    if (!window.siteData[type] || typeof window.siteData[type] !== 'object') {
+                        window.siteData[type] = {};
+                    }
+                    window.siteData[type].imageUrl = secureUrl;
+                    const slideInput = document.getElementById(`edit-promo-${prefix}-bg`);
+                    if (slideInput) slideInput.value = secureUrl;
+                    if (typeof window.renderSeasonalPromoSlider === 'function') {
+                        window.renderSeasonalPromoSlider(window.siteData);
+                    }
+                    await window.saveSiteDataToCloud();
+                } else if (type === 'logo') {
+                    window.siteData.logoUrl = secureUrl;
+                    const logoInput = document.getElementById('edit-logo-url');
+                    if (logoInput) logoInput.value = secureUrl;
+                    await window.saveSiteDataToCloud();
+                }
+            } catch (err) {
+                console.error('Command Portal image upload failed:', err);
+                alert('Image upload failed:\n' + (err?.message || 'Unknown upload error'));
+            } finally {
+                if (input) input.value = '';
+                if (titleEl) titleEl.textContent = originalText;
+                if (dropbox) dropbox.style.pointerEvents = '';
             }
         }
 

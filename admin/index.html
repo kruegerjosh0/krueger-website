@@ -347,6 +347,14 @@
             <button type="button" class="tab-btn" data-tab="seo">⚙️ SEO &amp; Settings</button>
         </nav>
 
+        <div id="mainsite-warning-banner" hidden style="display:none;background:rgba(245,158,11,0.14);border-bottom:1px solid rgba(245,158,11,0.45);padding:10px 20px;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:0.84rem;color:#fef3c7;">
+            <div>⚠️ <strong>LIVE PRODUCTION SITE (<code>content/mainSite</code>):</strong> Changes published here overwrite the live Krueger Painting website.</div>
+            <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:800;color:#fbbf24;">
+                <input type="checkbox" id="confirm-mainsite-publish" style="width:16px;height:16px;accent-color:#f59e0b;">
+                <span>Unlock publishing to content/mainSite</span>
+            </label>
+        </div>
+
         <main class="workspace">
             <div id="tab-content-mount"></div>
         </main>
@@ -657,6 +665,30 @@
             renderSiteSwitcher();
         }
 
+        function updateMainSiteSafetyLock(resetConfirm = false) {
+            const isMainSite = state.activeSiteId === DEFAULT_SITE.id;
+            const banner = document.getElementById("mainsite-warning-banner");
+            const confirmBox = document.getElementById("confirm-mainsite-publish");
+            const saveBtn = document.getElementById("btn-save-all");
+
+            if (resetConfirm && confirmBox) confirmBox.checked = false;
+            if (banner) {
+                banner.hidden = !isMainSite;
+                banner.style.display = isMainSite ? "flex" : "none";
+            }
+            const unlocked = !isMainSite || !!confirmBox?.checked;
+            if (saveBtn && saveBtn.textContent !== "Saving & Publishing...") {
+                saveBtn.disabled = !unlocked;
+                saveBtn.textContent = unlocked
+                    ? "Save & Publish All Changes"
+                    : "🔒 Unlock content/mainSite above to Publish";
+            }
+        }
+
+        document.getElementById("confirm-mainsite-publish")?.addEventListener("change", () => {
+            updateMainSiteSafetyLock(false);
+        });
+
         function updateImportBtnVisibility() {
             const importBtn = document.getElementById("btn-import-live");
             if (importBtn) {
@@ -664,6 +696,7 @@
                 importBtn.hidden = !isMainSite;
                 importBtn.disabled = !isMainSite;
             }
+            updateMainSiteSafetyLock(true);
         }
 
         function renderSiteSwitcher() {
@@ -677,6 +710,7 @@
             state.activeSiteId = siteSelect.value;
             state.expandedPreviewId = null;
             Object.values(state.selectedIds).forEach((s) => s.clear());
+            updateImportBtnVisibility();
             await loadSiteContent(state.activeSiteId);
             showToast(`Switched to ${getActiveSite().name}`);
         });
@@ -1224,6 +1258,11 @@
         }
 
         async function saveAllChanges() {
+            if (state.activeSiteId === DEFAULT_SITE.id && !document.getElementById("confirm-mainsite-publish")?.checked) {
+                alert("Publishing to live Krueger Painting (content/mainSite) is locked.\n\nCheck 'Unlock publishing to content/mainSite' in the warning banner first.");
+                updateMainSiteSafetyLock(false);
+                return;
+            }
             syncCurrentTabToState();
             if (saveAllBtn) {
                 saveAllBtn.disabled = true;
@@ -1244,6 +1283,7 @@
                     saveAllBtn.disabled = false;
                     saveAllBtn.textContent = "Save & Publish All Changes";
                 }
+                updateMainSiteSafetyLock(false);
             }
         }
 
