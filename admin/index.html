@@ -457,6 +457,7 @@
                     bizName: "Example Business",
                     tagline: "Reliable Local Service",
                     logoUrl: "",
+                    faviconUrl: "",
                     colorPrimary: "#2563EB",
                     colorAccent: "#38BDF8",
                     colorBg: "#0F172A",
@@ -1576,6 +1577,7 @@
                     bizName: b.bizName || "Krueger Painting",
                     phone: b.phone || "",
                     logoUrl: resolveAssetUrl(b.logoUrl || ""),
+                    faviconUrl: resolveAssetUrl(b.faviconUrl || b.logoUrl || ""),
                     bannerActive: !!b.bannerActive,
                     bannerText: b.bannerText || "",
                     heroWhite: h.heroWhite || "",
@@ -1924,6 +1926,7 @@
             const f = d.features || (d.features = { ...defaults.features });
             const booking = d.booking || (d.booking = { ...defaults.booking });
             const mon = d.monetization || (d.monetization = { ...defaults.monetization });
+            const sec = (d.hero && d.hero.sections) || {};
             const liveUrl = site.domain ? (site.domain.startsWith("http") ? site.domain : `https://${site.domain}`) : "/";
             const featureDefs = [
                 ["rotatingPromo", "Rotating Promo Slides", "Hero & seasonal promo banner carousel"],
@@ -1949,6 +1952,29 @@
                     <div class="stat-box"><div class="stat-num">${d.gallery.length}</div><div class="stat-label">Gallery Photos</div></div>
                     <div class="stat-box"><div class="stat-num">${d.services.length}</div><div class="stat-label">Services</div></div>
                     <div class="stat-box"><div class="stat-num">${d.reviews.length}</div><div class="stat-label">Google Reviews</div></div>
+                </div>
+                <div class="section-card">
+                    <h3>Active Sections &amp; Capabilities on ${esc(site.name)} (Read-Only Snapshot)</h3>
+                    <p style="margin:0 0 10px 0;font-size:0.82rem;color:var(--muted);">Reflects what is currently toggled on in this site&#39;s data without auto-enabling anything. Toggle items below or in Site Features if you want to change them.</p>
+                    <div style="display:flex;flex-wrap:wrap;gap:7px;">
+                        ${[
+                            ["Rotating Promo Slides", f.rotatingPromo !== false],
+                            ["Gift Certificates", !!(f.giftCertificates ?? mon.enableGiftCertificates)],
+                            ["Stripe Payments", !!(f.stripePayments ?? mon.enablePayments)],
+                            ["Photo Gallery & Sliders", f.photoGallery !== false],
+                            ["Booking Button", !!f.bookingButton],
+                            ["Reviews Section", f.reviewsSection !== false],
+                            ["Estimate Form", f.estimateForm !== false],
+                            ["Promo Slider Block", sec.promoSlider !== false],
+                            ["Featured Projects", sec.featuredProjects !== false],
+                            ["Before / After Slider", sec.beforeAfterSlider !== false],
+                            ["Services Block", sec.services !== false],
+                            ["FAQ Link", sec.faqLink !== false],
+                            ["Sales Showcase Slides", Array.isArray(d.showcaseSlides) && d.showcaseSlides.length > 0]
+                        ].map(([lbl, on]) => `
+                            <span class="status-pill ${on ? "active" : "inactive"}" style="cursor:default;">${on ? "●" : "○"} ${lbl}</span>
+                        `).join("")}
+                    </div>
                 </div>
                 <div class="section-card">
                     <h3>Site Features (On/Off)</h3>
@@ -2106,6 +2132,14 @@
                             <label class="btn btn-dark btn-sm" style="cursor: pointer;">📸 Upload Logo<input type="file" id="br-logo-file" accept="image/jpeg,image/png,image/webp" hidden></label>
                         </div>
                         <div style="font-size: 0.75rem; color: var(--muted); margin-top: 5px;">Uploads to Cloudinary (JPEG, PNG, WebP up to 5 MB) or paste an image URL / repo path.</div>
+                    </div>
+                    <div class="field-group" style="margin-bottom:0; margin-top:12px;">
+                        <label for="br-favicon">Square Icon / Favicon URL (Optional — falls back to Logo)</label>
+                        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                            ${b.faviconUrl ? `<img src="${esc(b.faviconUrl)}" alt="Favicon" style="width: 32px; height: 32px; border-radius: 6px; object-fit: cover; border: 2px solid var(--primary);">` : ""}
+                            <input id="br-favicon" class="form-control" style="flex: 1;" value="${esc(b.faviconUrl || "")}" placeholder="Square PNG/SVG/ICO URL (leave blank to use Logo)">
+                            <label class="btn btn-dark btn-sm" style="cursor: pointer;">✨ Upload Icon<input type="file" id="br-favicon-file" accept="image/jpeg,image/png,image/webp" hidden></label>
+                        </div>
                     </div>
                 </details>
 
@@ -2291,10 +2325,17 @@
                 renderBrandingTab();
                 showToast("Logo uploaded — click Save & Publish All Changes");
             });
+            bindCloudinaryFileInput("br-favicon-file", (secureUrl) => {
+                b.faviconUrl = secureUrl;
+                markDirty(true);
+                renderBrandingTab();
+                showToast("Square icon uploaded — click Save & Publish All Changes");
+            });
             bindSaveBtn(() => {
                 b.bizName = document.getElementById("br-name").value.trim();
                 b.tagline = document.getElementById("br-tagline").value.trim();
                 b.logoUrl = resolveAssetUrl(document.getElementById("br-logo").value);
+                b.faviconUrl = resolveAssetUrl(document.getElementById("br-favicon").value);
                 const nextTheme = readThemeFromDom();
                 state.data.theme = nextTheme;
                 state.data.layoutStyle = nextTheme.layoutStyle;
@@ -2689,7 +2730,10 @@
             mount.innerHTML = `
                 <div class="panel-header">
                     <h2>Sales Site Controls</h2>
-                    <div class="panel-header-actions">${renderSaveBtnHtml()}</div>
+                    <div class="panel-header-actions">
+                        <button type="button" id="btn-sync-branding-all" class="btn btn-blue btn-sm">🔁 Push Logo, Icon &amp; Colors to All Sites</button>
+                        ${renderSaveBtnHtml()}
+                    </div>
                 </div>
 
                 <details class="section-card" open>
@@ -2835,6 +2879,49 @@
                         input.value = "";
                     }
                 });
+            });
+
+            document.getElementById("btn-sync-branding-all")?.addEventListener("click", async () => {
+                const targets = (state.sites || []).filter((s) => s.id && s.id !== DEFAULT_SITE.id);
+                if (!targets.length) {
+                    showToast("No client sites in sites/ to sync.");
+                    return;
+                }
+                if (!confirm(`Push current Logo, Square Icon, and Theme Colors to ${targets.length} site(s) in Firestore?`)) return;
+                const b = state.data.branding || {};
+                const t = state.data.theme || {};
+                const sharedBranding = {
+                    logoUrl: resolveAssetUrl(b.logoUrl || ""),
+                    faviconUrl: resolveAssetUrl(b.faviconUrl || b.logoUrl || ""),
+                    colorPrimary: b.colorPrimary || t.primaryColor || "",
+                    colorAccent: b.colorAccent || t.accentColor || "",
+                    colorBg: b.colorBg || t.bgColor || ""
+                };
+                const sharedTheme = {
+                    primaryColor: t.primaryColor || sharedBranding.colorPrimary,
+                    accentColor: t.accentColor || sharedBranding.colorAccent,
+                    accentHover: t.accentHover || "",
+                    bgColor: t.bgColor || sharedBranding.colorBg,
+                    cardColor: t.cardColor || "",
+                    textColor: t.textColor || "",
+                    mutedColor: t.mutedColor || "",
+                    buttonRadius: t.buttonRadius || "10px",
+                    buttonStyle: t.buttonStyle || "solid"
+                };
+                let okCount = 0;
+                for (const s of targets) {
+                    try {
+                        await setDoc(doc(db, "sites", s.id), {
+                            branding: sharedBranding,
+                            theme: sharedTheme,
+                            updatedAt: nowIso()
+                        }, { merge: true });
+                        okCount++;
+                    } catch (err) {
+                        console.warn("Sync failed for", s.id, err);
+                    }
+                }
+                showToast(`Synced branding & icon to ${okCount} / ${targets.length} site(s)`);
             });
 
             const parseLines = (raw, mapper) =>
