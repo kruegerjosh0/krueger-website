@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T17:08:09.459Z",
+  "updatedAt": "2026-12-22T00:11:10.852Z",
   "categories": [
     "Interior",
     "Cabinets",
@@ -7,6 +7,7 @@
     "Wood & Handrails",
     "Drywall & Repairs"
   ],
+  "albums": [],
   "photos": [
     {
       "id": "gh-1796567789727",
@@ -14,6 +15,7 @@
       "category": "Drywall & Repairs",
       "stage": "",
       "caption": "",
+      "album": "",
       "createdAt": "2026-12-06T14:36:31.673Z"
     },
     {
@@ -22,6 +24,7 @@
       "category": "Drywall & Repairs",
       "stage": "",
       "caption": "",
+      "album": "",
       "createdAt": "2026-12-06T14:36:34.224Z"
     },
     {
@@ -30,6 +33,7 @@
       "category": "Drywall & Repairs",
       "stage": "",
       "caption": "",
+      "album": "",
       "createdAt": "2026-12-06T14:36:36.277Z"
     },
     {
@@ -38,6 +42,7 @@
       "category": "Drywall & Repairs",
       "stage": "",
       "caption": "",
+      "album": "",
       "createdAt": "2026-12-06T14:36:38.224Z"
     },
     {
@@ -46,6 +51,7 @@
       "category": "Drywall & Repairs",
       "stage": "",
       "caption": "",
+      "album": "",
       "createdAt": "2026-12-06T14:36:40.272Z"
     },
     {
@@ -54,6 +60,7 @@
       "category": "Drywall & Repairs",
       "stage": "",
       "caption": "",
+      "album": "",
       "createdAt": "2026-12-06T14:36:42.420Z"
     },
     {
@@ -62,22 +69,36 @@
       "category": "Drywall & Repairs",
       "stage": "",
       "caption": "",
+      "album": "",
       "createdAt": "2026-12-06T14:36:44.467Z"
     }
   ],
   "featuredPhotos": [
     {
+      "id": "feat-1797898268396",
+      "src": "images/gallery/featured-1797898268396-81fe2fa2-22a0-4718-a854-ce263cf021b2.jpg",
+      "category": "Interior",
+      "stage": "",
+      "caption": "",
+      "album": "",
+      "createdAt": "2026-12-22T00:11:10.423Z"
+    },
+    {
+      "id": "photo-1797898270852",
       "src": "images/81fe2fa2-22a0-4718-a854-ce263cf021b2-1_all_116.jpg",
-      "category": "Cabinets & Trim",
+      "category": "Cabinets",
       "stage": "After",
       "caption": "Custom Built-In Cabinets & Interior Finish",
+      "album": "",
       "createdAt": "2026-12-21T17:00:00.000Z"
     },
     {
+      "id": "photo-1797898270852",
       "src": "images/3095.jpg",
       "category": "Exterior",
       "stage": "After",
       "caption": "Exterior Siding & Porch Trim Refresh",
+      "album": "",
       "createdAt": "2026-12-21T17:00:00.000Z"
     },
     {
@@ -86,13 +107,16 @@
       "category": "Interior",
       "stage": "",
       "caption": "Finished Interior Painting",
+      "album": "",
       "createdAt": "2026-12-06T19:59:32.781Z"
     },
     {
+      "id": "photo-1797898270852",
       "src": "images/gallery/1796567802426-81fe2fa2-22a0-4718-a854-ce263cf021b2.jpg",
       "category": "Interior",
       "stage": "After",
       "caption": "Seamless Drywall Repair & Painted Finish",
+      "album": "",
       "createdAt": "2026-12-21T17:00:00.000Z"
     }
   ]
