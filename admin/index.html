@@ -403,7 +403,6 @@
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, signOut, sendPasswordResetEmail, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
         import { getFirestore, doc, getDoc, setDoc, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
-        import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyBBFi6XGAsdENyNGzHlIAjxlcqwGA9f0Cc",
@@ -421,7 +420,6 @@
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getFirestore(app);
-        const storage = getStorage(app);
 
         function createEmptySiteData() {
             return {
@@ -547,25 +545,17 @@
         function getActiveSite() {
             return state.sites.find((s) => s.id === state.activeSiteId) || state.sites[0] || DEFAULT_SITE;
         }
-        const MAX_INLINE_DATA_URI_BYTES = 51200; // ~50 KB
-
         function resolveAssetUrl(rawUrl) {
             const url = String(rawUrl || "").trim();
             if (!url) return "";
-            if (/^blob:/i.test(url)) return "";
-            if (/^data:image\//i.test(url)) {
-                return url.length <= MAX_INLINE_DATA_URI_BYTES ? url : "";
-            }
+            if (/^(data:|blob:)/i.test(url)) return "";
             if (/^(https?:|\/)/i.test(url)) return url;
             return "/" + url.replace(/^\.?\//, "");
         }
 
         function stripBase64Images(val) {
             if (typeof val === "string") {
-                const trimmed = val.trim();
-                if (/^blob:/i.test(trimmed)) return "";
-                if (/^data:image\//i.test(trimmed) && trimmed.length > MAX_INLINE_DATA_URI_BYTES) return "";
-                return val;
+                return /^\s*(data:image\/|blob:)/i.test(val) ? "" : val;
             }
             if (Array.isArray(val)) {
                 return val.map(stripBase64Images);
@@ -1050,10 +1040,10 @@
                     giftCertHeroOpacity: h.giftCertHeroOpacity ?? 78,
                     updatedAt
                 };
-                assertPayloadSizeSafe(payload);
+                const byteSize = assertPayloadSizeSafe(payload);
                 await setDoc(doc(db, "content", "mainSite"), payload, { merge: true });
-                showToast(`Saved to ${site.name} (content/mainSite)`);
-                return;
+                showToast(`Saved to ${site.name} (${byteSize.toLocaleString()} bytes)`);
+                return byteSize;
             }
 
             const payload = {
@@ -1064,9 +1054,10 @@
                 ...cleanData,
                 updatedAt
             };
-            assertPayloadSizeSafe(payload);
+            const byteSize = assertPayloadSizeSafe(payload);
             await setDoc(doc(db, "sites", site.id), payload, { merge: true });
-            showToast(`Saved to ${site.name}`);
+            showToast(`Saved to ${site.name} (${byteSize.toLocaleString()} bytes)`);
+            return byteSize;
         }
 
         // IMPORT EXISTING LIVE DATA & JSON BACKUP EXPORT
@@ -1119,30 +1110,32 @@
         });
 
         document.getElementById("btn-export-json").addEventListener("click", () => {
-            const site = getActiveSite();
-            const blob = new Blob([JSON.stringify({ site, exportedAt: nowIso(), ...state.data }, null, 2)], { type: "application/json" });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = `${site.id}-backup-${new Date().toISOString().slice(0, 10)}.json`;
-            a.click();
-            URL.revokeObjectURL(url);
-            showToast(`Exported backup for ${site.name}`);
+            const btn = document.getElementById("btn-export-json");
+            btn.disabled = true;
+            try {
+                syncCurrentTabToState();
+                const site = getActiveSite();
+                const cleanExport = stripBase64Images(JSON.parse(JSON.stringify(state.data)));
+                const blob = new Blob([JSON.stringify({ site, exportedAt: nowIso(), ...cleanExport }, null, 2)], { type: "application/json" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = `${site.id}-backup-${new Date().toISOString().slice(0, 10)}.json`;
+                a.click();
+                URL.revokeObjectURL(url);
+                showToast(`Exported backup for ${site.name} (${blob.size.toLocaleString()} bytes)`);
+            } catch (err) {
+                console.error("JSON export error:", err);
+                alert("JSON Backup Export failed: " + (err?.message || err));
+            } finally {
+                btn.disabled = false;
+            }
         });
-
-        // FIREBASE STORAGE UPLOAD
-        async function uploadImageToStorage(file, folder) {
-            const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-            const path = `sites/${state.activeSiteId}/${folder}/${Date.now()}-${safeName}`;
-            const fileRef = storageRef(storage, path);
-            await uploadBytes(fileRef, file);
-            return await getDownloadURL(fileRef);
-        }
 
         const unsavedIndicator = document.getElementById("unsaved-indicator");
         const saveAllBtn = document.getElementById("btn-save-all");
 
-        function markDirty(isDirty = true) {
+        function markDirty(isDirty = true, savedBytes = null) {
             state.dirty = !!isDirty;
             if (!unsavedIndicator) return;
             if (state.dirty) {
@@ -1150,7 +1143,9 @@
                 unsavedIndicator.classList.add("is-dirty");
                 unsavedIndicator.classList.remove("is-saved");
             } else {
-                unsavedIndicator.textContent = "✓ All changes published";
+                unsavedIndicator.textContent = savedBytes !== null
+                    ? `✓ All changes published (${savedBytes.toLocaleString()} bytes)`
+                    : "✓ All changes published";
                 unsavedIndicator.classList.remove("is-dirty");
                 unsavedIndicator.classList.add("is-saved");
             }
@@ -1169,10 +1164,15 @@
                 saveAllBtn.textContent = "Saving & Publishing...";
             }
             try {
-                await saveActiveSiteContent();
-                markDirty(false);
+                const savedBytes = await saveActiveSiteContent();
+                markDirty(false, savedBytes);
             } catch (err) {
-                showToast("Save error: " + (err?.message || err));
+                console.error("Save failed:", err);
+                const msg = err?.message || String(err);
+                showToast("Save error: " + msg);
+                if (!/Payload too large/i.test(msg)) {
+                    alert("Save & Publish failed:\n" + msg);
+                }
             } finally {
                 if (saveAllBtn) {
                     saveAllBtn.disabled = false;
@@ -1342,9 +1342,9 @@
                         <label for="br-logo">Company Logo URL</label>
                         <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
                             ${b.logoUrl ? `<img src="${esc(b.logoUrl)}" alt="Logo" style="width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary);">` : ""}
-                            <input id="br-logo" class="form-control" style="flex: 1;" value="${esc(b.logoUrl)}" placeholder="https://...">
-                            <label class="btn btn-dark btn-sm" style="cursor: pointer;">📸 Upload Logo<input type="file" id="br-logo-file" accept="image/*" hidden></label>
+                            <input id="br-logo" class="form-control" style="flex: 1;" value="${esc(b.logoUrl)}" placeholder="https://... or images/logo.png">
                         </div>
+                        <div style="font-size: 0.75rem; color: var(--muted); margin-top: 5px;">Paste an image URL (<code>https://...</code>) or repo path (<code>images/...</code>). Direct media uploads will be wired to object storage (Cloudflare R2 / Cloudinary) next.</div>
                     </div>
                     <div class="grid-3">
                         <div class="field-group"><label>Primary Color</label><div style="display:flex;gap:8px;align-items:center;"><input type="color" id="br-c1" class="color-picker" value="${esc(b.colorPrimary || "#ffcc00")}"><span style="font-size:0.8rem;color:var(--muted);">${esc(b.colorPrimary)}</span></div></div>
@@ -1374,44 +1374,10 @@
                     <div class="field-group" style="margin-bottom: 0;"><label for="br-banner-txt">Banner Message Text</label><input id="br-banner-txt" class="form-control" value="${esc(b.bannerText)}" placeholder="e.g., Now booking interior for winter!"></div>
                 </div>
             `;
-            document.getElementById("br-logo-file").addEventListener("change", async (e) => {
-                const input = e.target;
-                const f = input.files?.[0];
-                if (!f) return;
-                const labelEl = input.closest("label");
-                const textNode = labelEl ? Array.from(labelEl.childNodes).find((n) => n.nodeType === 3) : null;
-                const originalText = textNode ? textNode.textContent : "";
-                if (labelEl) {
-                    labelEl.style.pointerEvents = "none";
-                    labelEl.style.opacity = "0.7";
-                    if (textNode) textNode.textContent = "⏳ Uploading...";
-                }
-                showToast("Uploading logo...");
-                try {
-                    const url = await uploadImageToStorage(f, "branding");
-                    b.logoUrl = url;
-                    markDirty(true);
-                    renderBrandingTab();
-                    showToast("Logo uploaded — click Save & Publish All Changes");
-                } catch (err) {
-                    console.error("Logo upload failed:", err);
-                    const code = err?.code || "upload-error";
-                    const msg = err?.message || String(err);
-                    showToast(`Upload failed (${code}): ${msg}`);
-                    alert(`Logo upload failed (${code}):\n${msg}`);
-                } finally {
-                    input.value = "";
-                    if (labelEl && labelEl.isConnected) {
-                        labelEl.style.pointerEvents = "";
-                        labelEl.style.opacity = "";
-                        if (textNode) textNode.textContent = originalText;
-                    }
-                }
-            });
             bindSaveBtn(() => {
                 b.bizName = document.getElementById("br-name").value.trim();
                 b.tagline = document.getElementById("br-tagline").value.trim();
-                b.logoUrl = document.getElementById("br-logo").value.trim();
+                b.logoUrl = resolveAssetUrl(document.getElementById("br-logo").value);
                 b.colorPrimary = document.getElementById("br-c1").value;
                 b.colorAccent = document.getElementById("br-c2").value;
                 b.colorBg = document.getElementById("br-c3").value;
@@ -1640,18 +1606,14 @@
                     <h3>Hero &amp; Gift Certificate Background Images</h3>
                     <div class="field-group">
                         <label for="hr-bg">Homepage Hero Background URL</label>
-                        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-                            <input id="hr-bg" class="form-control" style="flex:1;" value="${esc(h.heroBg)}" placeholder="https://...">
-                            <label class="btn btn-dark btn-sm" style="cursor:pointer;">📸 Upload<input type="file" id="hr-bg-file" accept="image/*" hidden></label>
-                        </div>
+                        <input id="hr-bg" class="form-control" value="${esc(h.heroBg)}" placeholder="https://... or images/hero-bg.svg">
+                        <div style="font-size: 0.75rem; color: var(--muted); margin-top: 5px;">Paste an image URL (<code>https://...</code>) or repo path (<code>images/...</code>). Direct media uploads will be wired to object storage (Cloudflare R2 / Cloudinary) next.</div>
                     </div>
                     <div class="field-group"><label>Hero Overlay Darkness: <span id="hr-op-val">${h.heroOpacity}%</span></label><input type="range" id="hr-op" min="40" max="95" value="${h.heroOpacity}" style="width:100%;accent-color:var(--primary);" oninput="document.getElementById('hr-op-val').textContent=this.value+'%'"></div>
                     <div class="field-group">
                         <label for="hr-gc">Gift Certificates Hero Background URL</label>
-                        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-                            <input id="hr-gc" class="form-control" style="flex:1;" value="${esc(h.giftCertHeroBg)}" placeholder="https://...">
-                            <label class="btn btn-dark btn-sm" style="cursor:pointer;">🎁 Upload<input type="file" id="hr-gc-file" accept="image/*" hidden></label>
-                        </div>
+                        <input id="hr-gc" class="form-control" value="${esc(h.giftCertHeroBg)}" placeholder="https://... or images/hero-bg.svg">
+                        <div style="font-size: 0.75rem; color: var(--muted); margin-top: 5px;">Paste an image URL (<code>https://...</code>) or repo path (<code>images/...</code>). Direct media uploads will be wired to object storage (Cloudflare R2 / Cloudinary) next.</div>
                     </div>
                     <div class="field-group" style="margin-bottom:0;"><label>Gift Cert Overlay Darkness: <span id="hr-gcop-val">${h.giftCertHeroOpacity}%</span></label><input type="range" id="hr-gcop" min="40" max="95" value="${h.giftCertHeroOpacity}" style="width:100%;accent-color:var(--primary);" oninput="document.getElementById('hr-gcop-val').textContent=this.value+'%'"></div>
                 </div>
@@ -1674,41 +1636,6 @@
                     </div>
                 </div>
             `;
-            async function handleHeroFileUpload(e, fieldKey, folder, labelName) {
-                const input = e.target;
-                const f = input.files?.[0];
-                if (!f) return;
-                const labelEl = input.closest("label");
-                const textNode = labelEl ? Array.from(labelEl.childNodes).find((n) => n.nodeType === 3) : null;
-                const originalText = textNode ? textNode.textContent : "";
-                if (labelEl) {
-                    labelEl.style.pointerEvents = "none";
-                    labelEl.style.opacity = "0.7";
-                    if (textNode) textNode.textContent = "⏳ Uploading...";
-                }
-                showToast(`Uploading ${labelName}...`);
-                try {
-                    h[fieldKey] = await uploadImageToStorage(f, folder);
-                    markDirty(true);
-                    renderHeroTab();
-                    showToast(`${labelName} uploaded — click Save & Publish All Changes`);
-                } catch (err) {
-                    console.error(`${labelName} upload failed:`, err);
-                    const code = err?.code || "upload-error";
-                    const msg = err?.message || String(err);
-                    showToast(`Upload failed (${code}): ${msg}`);
-                    alert(`${labelName} upload failed (${code}):\n${msg}`);
-                } finally {
-                    input.value = "";
-                    if (labelEl && labelEl.isConnected) {
-                        labelEl.style.pointerEvents = "";
-                        labelEl.style.opacity = "";
-                        if (textNode) textNode.textContent = originalText;
-                    }
-                }
-            }
-            document.getElementById("hr-bg-file").addEventListener("change", (e) => handleHeroFileUpload(e, "heroBg", "hero", "Hero image"));
-            document.getElementById("hr-gc-file").addEventListener("change", (e) => handleHeroFileUpload(e, "giftCertHeroBg", "gift-cert", "Gift Cert image"));
             bindSaveBtn(() => {
                 h.heroWhite = document.getElementById("hr-w").value;
                 h.heroYellow = document.getElementById("hr-y").value;
@@ -1717,9 +1644,9 @@
                 h.primaryCtaHref = document.getElementById("hr-c1h").value.trim();
                 h.secondaryCtaLabel = document.getElementById("hr-c2l").value.trim();
                 h.secondaryCtaHref = document.getElementById("hr-c2h").value.trim();
-                h.heroBg = document.getElementById("hr-bg").value.trim();
+                h.heroBg = resolveAssetUrl(document.getElementById("hr-bg").value);
                 h.heroOpacity = parseInt(document.getElementById("hr-op").value, 10) || 80;
-                h.giftCertHeroBg = document.getElementById("hr-gc").value.trim();
+                h.giftCertHeroBg = resolveAssetUrl(document.getElementById("hr-gc").value);
                 h.giftCertHeroOpacity = parseInt(document.getElementById("hr-gcop").value, 10) || 78;
                 h.textPhotoLabel = document.getElementById("hr-tpl").value.trim();
                 h.textPhotoNote = document.getElementById("hr-tpn").value.trim();
@@ -1874,10 +1801,8 @@
             return `
                 <div class="preview-drawer" data-drawer-id="${esc(item.id)}">
                     ${item.imageUrl ? `<img src="${esc(item.imageUrl)}" alt="Preview">` : `<div style="padding:14px;color:var(--muted);font-size:0.8rem;">No image set yet</div>`}
-                    <div class="dropzone" data-drop-id="${esc(item.id)}">
-                        <div style="font-weight:800;color:var(--primary);font-size:0.82rem;">📸 Drag &amp; Drop or Tap to Upload Image</div>
-                        <div style="font-size:0.72rem;color:var(--muted);margin-top:4px;">Uploads directly to Firebase Storage</div>
-                        <input type="file" accept="image/*" hidden>
+                    <div style="flex:1;min-width:220px;font-size:0.78rem;color:var(--muted);line-height:1.45;">
+                        Use <strong>Edit</strong> to set an image URL (<code>https://...</code>) or repo path (<code>images/...</code>). Direct media uploads will be wired to object storage (Cloudflare R2 / Cloudinary) next.
                     </div>
                 </div>
             `;
@@ -2173,7 +2098,7 @@
                     base.subtext = String(fd.get("subtext") || "").trim();
                     base.ctaLabel = String(fd.get("ctaLabel") || "").trim();
                     base.ctaHref = String(fd.get("ctaHref") || "").trim();
-                    base.imageUrl = String(fd.get("imageUrl") || "").trim();
+                    base.imageUrl = resolveAssetUrl(fd.get("imageUrl") || "");
                     base.overlayOpacity = base.overlayOpacity ?? 82;
                 } else if (tab === "faqs") {
                     base.question = String(fd.get("question") || "").trim();
@@ -2183,7 +2108,7 @@
                     base.category = String(fd.get("category") || "").trim();
                     base.stage = String(fd.get("stage") || "").trim();
                     base.album = String(fd.get("album") || "").trim();
-                    base.imageUrl = String(fd.get("imageUrl") || "").trim();
+                    base.imageUrl = resolveAssetUrl(fd.get("imageUrl") || "");
                     base.featured = fd.get("featured") === "on";
                 } else if (tab === "reviews") {
                     base.author = String(fd.get("author") || "").trim();
