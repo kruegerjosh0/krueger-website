@@ -326,6 +326,8 @@
                     <label for="active-site-select">Active Website:</label>
                     <select id="active-site-select" aria-label="Active Website"></select>
                     <button type="button" id="btn-add-site" class="btn btn-dark btn-sm">+ Add New Site</button>
+                    <button type="button" id="btn-delete-site" class="btn btn-danger btn-sm" hidden disabled>Delete Site</button>
+                    <span id="site-action-status" role="status" aria-live="polite" style="font-size:0.78rem;color:#f87171;font-weight:700;" hidden></span>
                 </div>
             </div>
             <div class="topbar-actions">
@@ -428,7 +430,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, signOut, sendPasswordResetEmail, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-        import { getFirestore, doc, getDoc, setDoc, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getFirestore, doc, getDoc, setDoc, deleteDoc, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyBBFi6XGAsdENyNGzHlIAjxlcqwGA9f0Cc",
@@ -1029,12 +1031,30 @@
             updateMainSiteSafetyLock(false);
         });
 
+        function setSiteActionStatus(msg = "", isError = true) {
+            const el = document.getElementById("site-action-status");
+            if (!el) return;
+            if (!msg) {
+                el.hidden = true;
+                el.textContent = "";
+                return;
+            }
+            el.style.color = isError ? "#f87171" : "#4ade80";
+            el.textContent = msg;
+            el.hidden = false;
+        }
+
         function updateImportBtnVisibility() {
+            const isMainSite = state.activeSiteId === DEFAULT_SITE.id;
             const importBtn = document.getElementById("btn-import-live");
             if (importBtn) {
-                const isMainSite = state.activeSiteId === DEFAULT_SITE.id;
                 importBtn.hidden = !isMainSite;
                 importBtn.disabled = !isMainSite;
+            }
+            const delBtn = document.getElementById("btn-delete-site");
+            if (delBtn) {
+                delBtn.hidden = isMainSite;
+                delBtn.disabled = isMainSite;
             }
             updateMainSiteSafetyLock(true);
         }
@@ -1047,12 +1067,58 @@
         }
 
         siteSelect.addEventListener("change", async () => {
+            setSiteActionStatus("");
             state.activeSiteId = siteSelect.value;
             state.expandedPreviewId = null;
             Object.values(state.selectedIds).forEach((s) => s.clear());
             updateImportBtnVisibility();
             await loadSiteContent(state.activeSiteId);
             showToast(`Switched to ${getActiveSite().name}`);
+        });
+
+        document.getElementById("btn-delete-site")?.addEventListener("click", async () => {
+            const site = getActiveSite();
+            const siteId = state.activeSiteId;
+            if (!siteId || siteId === DEFAULT_SITE.id) {
+                setSiteActionStatus("Live Krueger Painting (mainSite) cannot be deleted.");
+                return;
+            }
+            if (!confirm(`Delete site "${site.name}" (${siteId})?\n\nThis removes sites/${siteId} from Firestore and cannot be undone.`)) {
+                return;
+            }
+            const delBtn = document.getElementById("btn-delete-site");
+            const prevText = delBtn ? delBtn.textContent : "Delete Site";
+            setSiteActionStatus("");
+            if (delBtn) {
+                delBtn.disabled = true;
+                delBtn.textContent = "Deleting...";
+            }
+            try {
+                await deleteDoc(doc(db, "sites", siteId));
+                try {
+                    localStorage.removeItem(`siteData_${siteId}`);
+                } catch (storageErr) {
+                    // Ignore storage errors
+                }
+                state.activeSiteId = DEFAULT_SITE.id;
+                state.expandedPreviewId = null;
+                Object.values(state.selectedIds).forEach((s) => s.clear());
+                await loadManagedSites();
+                await loadSiteContent(DEFAULT_SITE.id);
+                setSiteActionStatus(`Deleted "${site.name}"`, false);
+                showToast(`Deleted site "${site.name}"`);
+            } catch (err) {
+                console.error("Error deleting site:", err);
+                const code = err?.code ? ` (${err.code})` : "";
+                const msg = `Delete failed${code}: ${err?.message || "Firestore permissions blocked deletion."}`;
+                setSiteActionStatus(msg, true);
+                showToast(msg);
+            } finally {
+                if (delBtn) {
+                    delBtn.textContent = prevText;
+                    updateImportBtnVisibility();
+                }
+            }
         });
 
         // ADD / DUPLICATE SITE MODAL
