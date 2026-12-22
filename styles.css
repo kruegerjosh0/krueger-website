@@ -117,29 +117,33 @@ header::after {
     line-height: 1;
 }
 
-/* HEADER CENTER ANNOUNCEMENT BANNER */
+/* HEADER TOP ANNOUNCEMENT BANNER */
 .header-center-banner {
-    flex: 1;
-    display: flex;
-    justify-content: center;
-    padding: 0 8px;
+    display: none;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+}
+.header-center-banner.has-banner {
+    display: block;
 }
 #header-announcement-banner {
     display: none;
     background: var(--primary);
     color: #000000;
-    padding: 6px 12px;
+    padding: 7px 14px;
     font-weight: 900;
-    font-size: 0.75rem;
+    font-size: 0.78rem;
     text-transform: uppercase;
-    border-radius: var(--btn-radius);
-    letter-spacing: 0.3px;
+    border-radius: 0;
+    letter-spacing: 0.4px;
     text-align: center;
     width: 100%;
     box-sizing: border-box;
     text-decoration: none;
     cursor: pointer;
     transition: filter 0.15s ease;
+    line-height: 1.35;
 }
 #header-announcement-banner:hover {
     filter: brightness(1.08);
@@ -272,16 +276,6 @@ header::after {
     .header-actions {
         order: 2;
         margin-left: auto;
-    }
-    .header-center-banner {
-        order: 3;
-        flex: 0 0 100%;
-        width: 100%;
-        padding: 2px 0 0 0;
-        display: none;
-    }
-    .header-center-banner.has-banner {
-        display: flex;
     }
     #header-announcement-banner {
         font-size: 0.72rem;

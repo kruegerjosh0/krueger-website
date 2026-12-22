@@ -1836,6 +1836,9 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
 <body>
     <!-- TWO-TIER STACKED HEADER -->
     <header>
+        <div class="header-center-banner" id="header-center-banner">
+            <a id="header-announcement-banner" href="/gift-certificates/"></a>
+        </div>
         <div class="header-top-row">
             <div class="logo-row">
                 <a href="#top" id="header-logo-link">
@@ -1847,9 +1850,6 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                     </div>
                     <span class="logo-brand-text">KRUEGER PAINTING</span>
                 </a>
-            </div>
-            <div class="header-center-banner">
-                <a id="header-announcement-banner" href="/gift-certificates/" data-feature="giftCertificates"></a>
             </div>
             <div class="header-actions">
                 <a href="tel:262-443-1199" class="btn-header-action btn-header-phone" id="header-phone-link" aria-label="Call Now">
@@ -3586,8 +3586,8 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             const heroDesc = window.siteData.heroDesc || heroObj.heroDesc || "Professional interior and exterior painting, drywall repair, and pressure washing with quality craftsmanship and durable finishes.";
             const heroBg = String(window.siteData.heroBg || heroObj.heroBg || "").trim() || "/images/hero-bg.svg";
             const heroOpacityRaw = window.siteData.heroOpacity || heroObj.heroOpacity || "80%";
-            const bannerActive = ("bannerActive" in window.siteData) ? !!window.siteData.bannerActive : !!brandingObj.bannerActive;
-            const bannerText = window.siteData.bannerText || brandingObj.bannerText || "";
+            const bannerActive = !!(window.siteData.bannerActive || brandingObj.bannerActive);
+            const bannerText = String(window.siteData.bannerText || brandingObj.bannerText || "").trim();
             const logoUrl = window.siteData.logoUrl || brandingObj.logoUrl || "";
 
             document.title = bizName + " | Professional Painting";
@@ -4200,6 +4200,10 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             window.siteData.logoUrl = document.getElementById('edit-logo-url').value;
             window.siteData.bannerActive = document.getElementById('edit-banner-active').checked;
             window.siteData.bannerText = document.getElementById('edit-banner-text').value;
+            if (window.siteData.branding && typeof window.siteData.branding === 'object') {
+                window.siteData.branding.bannerActive = window.siteData.bannerActive;
+                window.siteData.branding.bannerText = window.siteData.bannerText;
+            }
 
             await window.saveSiteDataToCloud();
         }
