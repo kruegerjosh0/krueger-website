@@ -346,6 +346,7 @@
             <button type="button" class="tab-btn" data-tab="gallery">🖼️ Project Gallery</button>
             <button type="button" class="tab-btn" data-tab="monetization">💳 Payments &amp; Gift Cards</button>
             <button type="button" class="tab-btn" data-tab="hero">📝 Content &amp; Contact</button>
+            <button type="button" class="tab-btn" data-tab="sales-site">🚀 Sales Site</button>
             <button type="button" class="tab-btn" data-tab="services">🛠️ Services &amp; Reviews</button>
             <button type="button" class="tab-btn" data-tab="faqs">❓ FAQ Manager</button>
             <button type="button" class="tab-btn" data-tab="seo">⚙️ SEO &amp; Settings</button>
@@ -515,6 +516,7 @@
                     primaryCtaHref: "tel:5550199",
                     secondaryCtaLabel: "View Services",
                     secondaryCtaHref: "#services",
+                    proof: [],
                     heroBg: "",
                     heroOpacity: 80,
                     giftCertHeroBg: "",
@@ -543,7 +545,27 @@
                 faqs: [],
                 gallery: [],
                 services: [],
-                reviews: []
+                reviews: [],
+                featuredDemosLabel: "Featured live demos:",
+                featuredDemos: [],
+                templatesSection: {
+                    heading: "",
+                    sub: ""
+                },
+                pricing: {
+                    heading: "",
+                    sub: "",
+                    note: "",
+                    addonsHeading: "Flat-fee add-ons",
+                    addonsSub: "Add extra capabilities at launch or anytime down the road.",
+                    tiers: [],
+                    addons: []
+                },
+                process: {
+                    heading: "",
+                    sub: ""
+                },
+                steps: []
             };
         }
 
@@ -1492,7 +1514,18 @@
                 faqs: Array.isArray(cloudDoc?.faqs) ? cloudDoc.faqs : [],
                 gallery: Array.isArray(cloudDoc?.gallery) ? cloudDoc.gallery : [],
                 services: Array.isArray(cloudDoc?.services) ? cloudDoc.services : [],
-                reviews: Array.isArray(cloudDoc?.reviews) ? cloudDoc.reviews : []
+                reviews: Array.isArray(cloudDoc?.reviews) ? cloudDoc.reviews : [],
+                featuredDemosLabel: cloudDoc?.featuredDemosLabel || "Featured live demos:",
+                featuredDemos: Array.isArray(cloudDoc?.featuredDemos) ? cloudDoc.featuredDemos : [],
+                templatesSection: { ...base.templatesSection, ...(cloudDoc?.templatesSection || {}) },
+                pricing: {
+                    ...base.pricing,
+                    ...(cloudDoc?.pricing || {}),
+                    tiers: Array.isArray(cloudDoc?.pricing?.tiers) ? cloudDoc.pricing.tiers : [],
+                    addons: Array.isArray(cloudDoc?.pricing?.addons) ? cloudDoc.pricing.addons : []
+                },
+                process: { ...base.process, ...(cloudDoc?.process || {}) },
+                steps: Array.isArray(cloudDoc?.steps) ? cloudDoc.steps : []
             };
             markDirty(false);
             renderActiveTab();
@@ -1875,6 +1908,7 @@
             if (tab === "theme") return renderThemeTab();
             if (tab === "monetization") return renderMonetizationTab();
             if (tab === "hero") return renderHeroTab();
+            if (tab === "sales-site") return renderSalesSiteTab();
             if (tab === "seo") return renderSeoTab();
             if (tab === "services") return renderCollectionTab(state.servicesSubTab, true);
             return renderCollectionTab(tab, false);
@@ -2577,6 +2611,158 @@
                 document.querySelectorAll("[data-sec-toggle]").forEach((cb) => {
                     h.sections[cb.getAttribute("data-sec-toggle")] = cb.checked;
                 });
+            });
+        }
+
+        // TAB: SALES SITE (hero.proof, featuredDemos, templatesSection, pricing, process, steps)
+        function renderSalesSiteTab() {
+            const d = state.data;
+            const h = d.hero || (d.hero = {});
+            const ts = d.templatesSection || (d.templatesSection = { heading: "", sub: "" });
+            const pr = d.pricing || (d.pricing = { heading: "", sub: "", note: "", addonsHeading: "", addonsSub: "", tiers: [], addons: [] });
+            const proc = d.process || (d.process = { heading: "", sub: "" });
+
+            const proofText = (Array.isArray(h.proof) ? h.proof : [])
+                .map((x) => `${x.value || ""} | ${x.label || ""}`)
+                .join("\n");
+
+            const demosText = (Array.isArray(d.featuredDemos) ? d.featuredDemos : [])
+                .map((x) => `${x.title || ""} | ${x.note || ""} | ${x.url || ""}`)
+                .join("\n");
+
+            const addonsText = (Array.isArray(pr.addons) ? pr.addons : [])
+                .map((x) => `${x.name || ""} | ${x.price || ""} | ${x.desc || ""}`)
+                .join("\n");
+
+            const stepsText = (Array.isArray(d.steps) ? d.steps : [])
+                .map((x) => `${x.title || ""} | ${x.meta || ""} | ${x.desc || ""}`)
+                .join("\n");
+
+            const tiersJson = JSON.stringify(Array.isArray(pr.tiers) ? pr.tiers : [], null, 2);
+
+            mount.innerHTML = `
+                <div class="panel-header">
+                    <h2>Sales Site Controls</h2>
+                    <div class="panel-header-actions">${renderSaveBtnHtml()}</div>
+                </div>
+
+                <details class="section-card" open>
+                    <summary style="cursor:pointer;font-weight:900;font-size:1rem;color:#fff;margin-bottom:12px;">⚡ Hero Proof Stats</summary>
+                    <div class="field-group" style="margin-bottom:0;">
+                        <label for="ss-proof">One per line: <code>Value | Label</code></label>
+                        <textarea id="ss-proof" class="form-control" rows="4" placeholder="90/100 | Mobile speed (Google tested)&#10;100/100 | SEO score (Google tested)&#10;7–10 days | Typical launch window">${esc(proofText)}</textarea>
+                    </div>
+                </details>
+
+                <details class="section-card" open>
+                    <summary style="cursor:pointer;font-weight:900;font-size:1rem;color:#fff;margin-bottom:12px;">🧩 Starting Points Section &amp; Featured Demos</summary>
+                    <div class="field-group">
+                        <label for="ss-ts-heading">Section Heading</label>
+                        <input id="ss-ts-heading" class="form-control" value="${esc(ts.heading || "")}" placeholder="Start with a proven layout. Built around your trade.">
+                    </div>
+                    <div class="field-group">
+                        <label for="ss-ts-sub">Section Subcopy</label>
+                        <textarea id="ss-ts-sub" class="form-control" rows="3" placeholder="Starting layouts customized to your trade—not a hard cap on what we can build.">${esc(ts.sub || "")}</textarea>
+                    </div>
+                    <div class="field-group">
+                        <label for="ss-demos-label">Featured Demos Label</label>
+                        <input id="ss-demos-label" class="form-control" value="${esc(d.featuredDemosLabel || "Featured live demos:")}">
+                    </div>
+                    <div class="field-group" style="margin-bottom:0;">
+                        <label for="ss-demos">One per line: <code>Title | Note | URL</code></label>
+                        <textarea id="ss-demos" class="form-control" rows="4" placeholder="Krueger Painting | Production build + estimator | https://kruegerpaintingwi.com/">${esc(demosText)}</textarea>
+                    </div>
+                </details>
+
+                <details class="section-card">
+                    <summary style="cursor:pointer;font-weight:900;font-size:1rem;color:#fff;margin-bottom:12px;">💲 Pricing Tiers &amp; Flat-Fee Add-Ons</summary>
+                    <div class="grid-2">
+                        <div class="field-group"><label for="ss-pr-heading">Pricing Heading</label><input id="ss-pr-heading" class="form-control" value="${esc(pr.heading || "")}"></div>
+                        <div class="field-group"><label for="ss-pr-note">Footer Note</label><input id="ss-pr-note" class="form-control" value="${esc(pr.note || "")}"></div>
+                    </div>
+                    <div class="field-group">
+                        <label for="ss-pr-sub">Pricing Subcopy</label>
+                        <textarea id="ss-pr-sub" class="form-control" rows="2">${esc(pr.sub || "")}</textarea>
+                    </div>
+                    <div class="field-group">
+                        <label for="ss-pr-tiers">Pricing Tiers (JSON Array — leave empty <code>[]</code> to use site-builder defaults)</label>
+                        <textarea id="ss-pr-tiers" class="form-control" rows="8" style="font-family:monospace;font-size:0.78rem;">${esc(tiersJson)}</textarea>
+                    </div>
+                    <div class="grid-2">
+                        <div class="field-group"><label for="ss-addons-heading">Add-Ons Heading</label><input id="ss-addons-heading" class="form-control" value="${esc(pr.addonsHeading || "Flat-fee add-ons")}"></div>
+                        <div class="field-group"><label for="ss-addons-sub">Add-Ons Subcopy</label><input id="ss-addons-sub" class="form-control" value="${esc(pr.addonsSub || "")}"></div>
+                    </div>
+                    <div class="field-group" style="margin-bottom:0;">
+                        <label for="ss-addons">Add-Ons (one per line: <code>Name | Price | Description</code>)</label>
+                        <textarea id="ss-addons" class="form-control" rows="5" placeholder="Additional service or city page | $75 | SEO-structured local page">${esc(addonsText)}</textarea>
+                    </div>
+                </details>
+
+                <details class="section-card">
+                    <summary style="cursor:pointer;font-weight:900;font-size:1rem;color:#fff;margin-bottom:12px;">📋 How It Works Steps</summary>
+                    <div class="grid-2">
+                        <div class="field-group"><label for="ss-proc-heading">Process Heading</label><input id="ss-proc-heading" class="form-control" value="${esc(proc.heading || "")}"></div>
+                        <div class="field-group"><label for="ss-proc-sub">Process Subcopy</label><input id="ss-proc-sub" class="form-control" value="${esc(proc.sub || "")}"></div>
+                    </div>
+                    <div class="field-group" style="margin-bottom:0;">
+                        <label for="ss-steps">One per line: <code>Title | Meta | Description</code></label>
+                        <textarea id="ss-steps" class="form-control" rows="4" placeholder="Pick a starting point & scope | Step 1 • Day 1 | Browse our live starting layouts...">${esc(stepsText)}</textarea>
+                    </div>
+                </details>
+            `;
+
+            const parseLines = (raw, mapper) =>
+                String(raw || "")
+                    .split("\n")
+                    .map((line) => line.trim())
+                    .filter(Boolean)
+                    .map((line) => mapper(line.split("|").map((p) => p.trim())));
+
+            bindSaveBtn(() => {
+                h.proof = parseLines(document.getElementById("ss-proof").value, ([value, label]) => ({
+                    value: value || "",
+                    label: label || ""
+                })).filter((x) => x.value);
+
+                ts.heading = document.getElementById("ss-ts-heading").value.trim();
+                ts.sub = document.getElementById("ss-ts-sub").value.trim();
+                d.featuredDemosLabel = document.getElementById("ss-demos-label").value.trim();
+                d.featuredDemos = parseLines(document.getElementById("ss-demos").value, ([title, note, url]) => ({
+                    title: title || "",
+                    note: note || "",
+                    url: url || ""
+                })).filter((x) => x.title && x.url);
+
+                pr.heading = document.getElementById("ss-pr-heading").value.trim();
+                pr.sub = document.getElementById("ss-pr-sub").value.trim();
+                pr.note = document.getElementById("ss-pr-note").value.trim();
+                pr.addonsHeading = document.getElementById("ss-addons-heading").value.trim();
+                pr.addonsSub = document.getElementById("ss-addons-sub").value.trim();
+                pr.addons = parseLines(document.getElementById("ss-addons").value, ([name, price, desc]) => ({
+                    name: name || "",
+                    price: price || "",
+                    desc: desc || ""
+                })).filter((x) => x.name);
+
+                const rawTiers = document.getElementById("ss-pr-tiers").value.trim();
+                if (!rawTiers) {
+                    pr.tiers = [];
+                } else {
+                    try {
+                        const parsed = JSON.parse(rawTiers);
+                        if (Array.isArray(parsed)) pr.tiers = parsed;
+                    } catch (e) {
+                        console.warn("Pricing Tiers JSON ignored while typing:", e.message);
+                    }
+                }
+
+                proc.heading = document.getElementById("ss-proc-heading").value.trim();
+                proc.sub = document.getElementById("ss-proc-sub").value.trim();
+                d.steps = parseLines(document.getElementById("ss-steps").value, ([title, meta, desc]) => ({
+                    title: title || "",
+                    meta: meta || "",
+                    desc: desc || ""
+                })).filter((x) => x.title);
             });
         }
 
