@@ -1132,6 +1132,72 @@
             }
         });
 
+        const CLOUDINARY_UPLOAD_URL = "https://api.cloudinary.com/v1_1/pkdavezy/image/upload";
+        const CLOUDINARY_UPLOAD_PRESET = "Admin-media-upload";
+        const ALLOWED_UPLOAD_MIME_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
+        const MAX_UPLOAD_BYTES = 5 * 1024 * 1024; // 5 MB
+
+        async function uploadImageToCloudinary(file) {
+            if (!file) throw new Error("No file selected.");
+            if (!ALLOWED_UPLOAD_MIME_TYPES.has(file.type)) {
+                throw new Error(`Unsupported file type "${file.type || "unknown"}". Please choose a JPEG, PNG, or WebP image.`);
+            }
+            if (file.size > MAX_UPLOAD_BYTES) {
+                const mb = (file.size / (1024 * 1024)).toFixed(2);
+                throw new Error(`File is too large (${mb} MB). Maximum allowed size is 5 MB.`);
+            }
+
+            const formData = new FormData();
+            formData.append("file", file);
+            formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+
+            const res = await fetch(CLOUDINARY_UPLOAD_URL, {
+                method: "POST",
+                body: formData
+            });
+
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || !data.secure_url) {
+                const detail = data?.error?.message || res.statusText || "Upload rejected";
+                throw new Error(`HTTP ${res.status}: ${detail}`);
+            }
+            return String(data.secure_url);
+        }
+
+        function bindCloudinaryFileInput(fileInputId, onSuccess) {
+            const input = document.getElementById(fileInputId);
+            if (!input) return;
+            input.addEventListener("change", async (e) => {
+                const f = e.target.files?.[0];
+                if (!f) return;
+                const labelEl = input.closest("label");
+                const textNode = labelEl ? Array.from(labelEl.childNodes).find((n) => n.nodeType === 3) : null;
+                const originalText = textNode ? textNode.textContent : "";
+                if (labelEl) {
+                    labelEl.style.pointerEvents = "none";
+                    labelEl.style.opacity = "0.7";
+                    if (textNode) textNode.textContent = "⏳ Uploading...";
+                }
+                showToast("Uploading image to Cloudinary...");
+                try {
+                    const secureUrl = await uploadImageToCloudinary(f);
+                    onSuccess(secureUrl);
+                } catch (err) {
+                    console.error("Cloudinary upload failed:", err);
+                    const msg = err?.message || String(err);
+                    showToast("Upload failed: " + msg);
+                    alert("Image upload failed:\n" + msg);
+                } finally {
+                    input.value = "";
+                    if (labelEl && labelEl.isConnected) {
+                        labelEl.style.pointerEvents = "";
+                        labelEl.style.opacity = "";
+                        if (textNode) textNode.textContent = originalText;
+                    }
+                }
+            });
+        }
+
         const unsavedIndicator = document.getElementById("unsaved-indicator");
         const saveAllBtn = document.getElementById("btn-save-all");
 
@@ -1343,8 +1409,9 @@
                         <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
                             ${b.logoUrl ? `<img src="${esc(b.logoUrl)}" alt="Logo" style="width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary);">` : ""}
                             <input id="br-logo" class="form-control" style="flex: 1;" value="${esc(b.logoUrl)}" placeholder="https://... or images/logo.png">
+                            <label class="btn btn-dark btn-sm" style="cursor: pointer;">📸 Upload Logo<input type="file" id="br-logo-file" accept="image/jpeg,image/png,image/webp" hidden></label>
                         </div>
-                        <div style="font-size: 0.75rem; color: var(--muted); margin-top: 5px;">Paste an image URL (<code>https://...</code>) or repo path (<code>images/...</code>). Direct media uploads will be wired to object storage (Cloudflare R2 / Cloudinary) next.</div>
+                        <div style="font-size: 0.75rem; color: var(--muted); margin-top: 5px;">Uploads to Cloudinary (JPEG, PNG, WebP up to 5 MB) or paste an image URL / repo path.</div>
                     </div>
                     <div class="grid-3">
                         <div class="field-group"><label>Primary Color</label><div style="display:flex;gap:8px;align-items:center;"><input type="color" id="br-c1" class="color-picker" value="${esc(b.colorPrimary || "#ffcc00")}"><span style="font-size:0.8rem;color:var(--muted);">${esc(b.colorPrimary)}</span></div></div>
@@ -1374,6 +1441,12 @@
                     <div class="field-group" style="margin-bottom: 0;"><label for="br-banner-txt">Banner Message Text</label><input id="br-banner-txt" class="form-control" value="${esc(b.bannerText)}" placeholder="e.g., Now booking interior for winter!"></div>
                 </div>
             `;
+            bindCloudinaryFileInput("br-logo-file", (secureUrl) => {
+                b.logoUrl = secureUrl;
+                markDirty(true);
+                renderBrandingTab();
+                showToast("Logo uploaded — click Save & Publish All Changes");
+            });
             bindSaveBtn(() => {
                 b.bizName = document.getElementById("br-name").value.trim();
                 b.tagline = document.getElementById("br-tagline").value.trim();
@@ -1606,14 +1679,20 @@
                     <h3>Hero &amp; Gift Certificate Background Images</h3>
                     <div class="field-group">
                         <label for="hr-bg">Homepage Hero Background URL</label>
-                        <input id="hr-bg" class="form-control" value="${esc(h.heroBg)}" placeholder="https://... or images/hero-bg.svg">
-                        <div style="font-size: 0.75rem; color: var(--muted); margin-top: 5px;">Paste an image URL (<code>https://...</code>) or repo path (<code>images/...</code>). Direct media uploads will be wired to object storage (Cloudflare R2 / Cloudinary) next.</div>
+                        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                            <input id="hr-bg" class="form-control" style="flex:1;" value="${esc(h.heroBg)}" placeholder="https://... or images/hero-bg.svg">
+                            <label class="btn btn-dark btn-sm" style="cursor:pointer;">📸 Upload<input type="file" id="hr-bg-file" accept="image/jpeg,image/png,image/webp" hidden></label>
+                        </div>
+                        <div style="font-size: 0.75rem; color: var(--muted); margin-top: 5px;">Uploads to Cloudinary (JPEG, PNG, WebP up to 5 MB) or paste an image URL / repo path.</div>
                     </div>
                     <div class="field-group"><label>Hero Overlay Darkness: <span id="hr-op-val">${h.heroOpacity}%</span></label><input type="range" id="hr-op" min="40" max="95" value="${h.heroOpacity}" style="width:100%;accent-color:var(--primary);" oninput="document.getElementById('hr-op-val').textContent=this.value+'%'"></div>
                     <div class="field-group">
                         <label for="hr-gc">Gift Certificates Hero Background URL</label>
-                        <input id="hr-gc" class="form-control" value="${esc(h.giftCertHeroBg)}" placeholder="https://... or images/hero-bg.svg">
-                        <div style="font-size: 0.75rem; color: var(--muted); margin-top: 5px;">Paste an image URL (<code>https://...</code>) or repo path (<code>images/...</code>). Direct media uploads will be wired to object storage (Cloudflare R2 / Cloudinary) next.</div>
+                        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                            <input id="hr-gc" class="form-control" style="flex:1;" value="${esc(h.giftCertHeroBg)}" placeholder="https://... or images/hero-bg.svg">
+                            <label class="btn btn-dark btn-sm" style="cursor:pointer;">🎁 Upload<input type="file" id="hr-gc-file" accept="image/jpeg,image/png,image/webp" hidden></label>
+                        </div>
+                        <div style="font-size: 0.75rem; color: var(--muted); margin-top: 5px;">Uploads to Cloudinary (JPEG, PNG, WebP up to 5 MB) or paste an image URL / repo path.</div>
                     </div>
                     <div class="field-group" style="margin-bottom:0;"><label>Gift Cert Overlay Darkness: <span id="hr-gcop-val">${h.giftCertHeroOpacity}%</span></label><input type="range" id="hr-gcop" min="40" max="95" value="${h.giftCertHeroOpacity}" style="width:100%;accent-color:var(--primary);" oninput="document.getElementById('hr-gcop-val').textContent=this.value+'%'"></div>
                 </div>
@@ -1636,6 +1715,18 @@
                     </div>
                 </div>
             `;
+            bindCloudinaryFileInput("hr-bg-file", (secureUrl) => {
+                h.heroBg = secureUrl;
+                markDirty(true);
+                renderHeroTab();
+                showToast("Hero image uploaded — click Save & Publish All Changes");
+            });
+            bindCloudinaryFileInput("hr-gc-file", (secureUrl) => {
+                h.giftCertHeroBg = secureUrl;
+                markDirty(true);
+                renderHeroTab();
+                showToast("Gift Cert image uploaded — click Save & Publish All Changes");
+            });
             bindSaveBtn(() => {
                 h.heroWhite = document.getElementById("hr-w").value;
                 h.heroYellow = document.getElementById("hr-y").value;
@@ -1801,8 +1892,10 @@
             return `
                 <div class="preview-drawer" data-drawer-id="${esc(item.id)}">
                     ${item.imageUrl ? `<img src="${esc(item.imageUrl)}" alt="Preview">` : `<div style="padding:14px;color:var(--muted);font-size:0.8rem;">No image set yet</div>`}
-                    <div style="flex:1;min-width:220px;font-size:0.78rem;color:var(--muted);line-height:1.45;">
-                        Use <strong>Edit</strong> to set an image URL (<code>https://...</code>) or repo path (<code>images/...</code>). Direct media uploads will be wired to object storage (Cloudflare R2 / Cloudinary) next.
+                    <div class="dropzone" data-drop-id="${esc(item.id)}">
+                        <div style="font-weight:800;color:#fff;margin-bottom:4px;">📸 Drop or tap to upload image</div>
+                        <div style="font-size:0.75rem;color:var(--muted);">JPEG, PNG, or WebP up to 5 MB · Saves secure Cloudinary URL</div>
+                        <input type="file" accept="image/jpeg,image/png,image/webp" hidden>
                     </div>
                 </div>
             `;
@@ -1992,15 +2085,20 @@
                 const fileInput = dz.querySelector("input[type='file']");
                 const handleFile = async (file) => {
                     if (!file) return;
-                    dz.innerHTML = '<div style="color:var(--primary);font-weight:800;">Uploading to Firebase Storage...</div>';
+                    dz.innerHTML = '<div style="color:var(--primary);font-weight:800;">Uploading image...</div>';
                     try {
-                        const url = await uploadImageToStorage(file, meta.folder);
+                        const url = await uploadImageToCloudinary(file);
                         const item = list.find((x) => x.id === id);
                         if (item) { item.imageUrl = url; item.updatedAt = nowIso(); }
-                        showToast("Image uploaded! Click Save & Publish Live.");
-                        renderItemsOnly(tab);
+                        markDirty(true);
+                        showToast("Image uploaded! Click Save & Publish All Changes.");
                     } catch (err) {
-                        showToast("Upload failed: " + err.message);
+                        console.error("Dropzone image upload failed:", err);
+                        const msg = err?.message || "Unknown upload error";
+                        showToast("Upload failed: " + msg);
+                        alert("Image upload failed:\n" + msg);
+                    } finally {
+                        if (fileInput) fileInput.value = "";
                         renderItemsOnly(tab);
                     }
                 };
@@ -2035,7 +2133,7 @@
                         <div class="field-group"><label>Button Label</label><input name="ctaLabel" class="form-control" value="${esc(it.ctaLabel || "")}"></div>
                         <div class="field-group"><label>Button Link</label><input name="ctaHref" class="form-control" value="${esc(it.ctaHref || "")}" placeholder="estimate.html"></div>
                     </div>
-                    <div class="field-group"><label>Background Image URL (Optional)</label><input name="imageUrl" class="form-control" value="${esc(it.imageUrl || "")}"></div>
+                    <div class="field-group"><label>Background Image URL (Optional)</label><div style="display:flex;gap:8px;"><input name="imageUrl" class="form-control" value="${esc(it.imageUrl || "")}" placeholder="https://... or images/..."><label class="btn btn-dark" style="cursor:pointer;white-space:nowrap;margin:0;">📸 Upload<input type="file" id="modal-img-file" accept="image/jpeg,image/png,image/webp" hidden></label></div></div>
                 `;
             } else if (tab === "faqs") {
                 fieldsHtml = `
@@ -2050,7 +2148,7 @@
                         <div class="field-group"><label>Stage</label><select name="stage" class="form-control"><option value="" ${!it.stage ? "selected" : ""}>None</option><option value="Before" ${it.stage === "Before" ? "selected" : ""}>Before</option><option value="In Progress" ${it.stage === "In Progress" ? "selected" : ""}>In Progress</option><option value="After" ${it.stage === "After" ? "selected" : ""}>After</option></select></div>
                         <div class="field-group"><label>Album</label><input name="album" class="form-control" value="${esc(it.album || "")}"></div>
                     </div>
-                    <div class="field-group"><label>Image URL</label><input name="imageUrl" class="form-control" value="${esc(it.imageUrl || "")}"></div>
+                    <div class="field-group"><label>Image URL</label><div style="display:flex;gap:8px;"><input name="imageUrl" class="form-control" value="${esc(it.imageUrl || "")}" placeholder="https://... or images/..."><label class="btn btn-dark" style="cursor:pointer;white-space:nowrap;margin:0;">📸 Upload<input type="file" id="modal-img-file" accept="image/jpeg,image/png,image/webp" hidden></label></div></div>
                     <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.84rem;font-weight:800;cursor:pointer;margin-bottom:10px;margin-right:16px;"><input type="checkbox" name="featured" ${it.featured ? "checked" : ""} style="width:16px;height:16px;accent-color:var(--primary);"><span>★ Featured on Homepage</span></label>
                 `;
             } else if (tab === "reviews") {
@@ -2084,6 +2182,11 @@
                 </div>
             `;
             document.getElementById("item-modal-cancel").addEventListener("click", () => itemModal.classList.remove("is-open"));
+            bindCloudinaryFileInput("modal-img-file", (secureUrl) => {
+                const input = itemModalForm.querySelector('input[name="imageUrl"]');
+                if (input) input.value = secureUrl;
+                showToast("Image uploaded! Click Update/Add Item and Save & Publish All Changes.");
+            });
             itemModalForm.onsubmit = (e) => {
                 e.preventDefault();
                 const fd = new FormData(itemModalForm);
