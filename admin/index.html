@@ -336,12 +336,13 @@
         </header>
 
         <nav class="tabs-bar" aria-label="Agency Manager Tabs">
-            <button type="button" class="tab-btn active" data-tab="overview">📊 Overview &amp; Notes</button>
-            <button type="button" class="tab-btn" data-tab="branding">🎨 Branding &amp; Contact</button>
-            <button type="button" class="tab-btn" data-tab="theme">🖌️ Theme &amp; Branding</button>
-            <button type="button" class="tab-btn" data-tab="hero">🏠 Hero &amp; Sections</button>
-            <button type="button" class="tab-btn" data-tab="promo">🎯 Promo Banners</button>
+            <button type="button" class="tab-btn active" data-tab="overview">📊 Overview</button>
+            <button type="button" class="tab-btn" data-tab="branding">🎨 Branding &amp; Colors</button>
+            <button type="button" class="tab-btn" data-tab="promo">🎯 Rotating Promo Slides</button>
+            <button type="button" class="tab-btn" data-tab="sliders">🎞️ Photo Sliders</button>
             <button type="button" class="tab-btn" data-tab="gallery">🖼️ Project Gallery</button>
+            <button type="button" class="tab-btn" data-tab="monetization">💳 Payments &amp; Gift Cards</button>
+            <button type="button" class="tab-btn" data-tab="hero">📝 Content &amp; Contact</button>
             <button type="button" class="tab-btn" data-tab="services">🛠️ Services &amp; Reviews</button>
             <button type="button" class="tab-btn" data-tab="faqs">❓ FAQ Manager</button>
             <button type="button" class="tab-btn" data-tab="seo">⚙️ SEO &amp; Settings</button>
@@ -429,7 +430,7 @@
         const auth = getAuth(app);
         const db = getFirestore(app);
 
-        function createEmptySiteData() {
+        function createEmptySiteData(isMainSite = false) {
             return {
                 overview: { status: "Active", clientNotes: "" },
                 branding: {
@@ -450,16 +451,28 @@
                     bannerText: ""
                 },
                 theme: {
+                    primaryColor: "#2563EB",
                     accentColor: "#2563EB",
                     accentHover: "#38BDF8",
                     bgColor: "#0F172A",
                     cardColor: "#1E293B",
                     textColor: "#F8FAFC",
                     mutedColor: "#94A3B8",
+                    fontFamily: "Inter",
                     headingFont: "Inter",
                     bodyFont: "Inter",
                     buttonRadius: "10px",
                     buttonStyle: "solid"
+                },
+                monetization: {
+                    enableGiftCertificates: !!isMainSite,
+                    giftCertHeading: isMainSite ? "Give the Gift of a Freshly Painted Home" : "Gift Certificates",
+                    giftCertCopy: "Instant digital & printable gift certificates for any project.",
+                    giftCertStripeUrls: "",
+                    enablePayments: false,
+                    paymentsHeading: "Pay Your Invoice Online",
+                    paymentsNote: "Pay securely online via Stripe.",
+                    paymentsStripeUrl: ""
                 },
                 hero: {
                     heroWhite: "Quality Service.",
@@ -481,7 +494,7 @@
                         beforeAfterSlider: true,
                         services: true,
                         reviews: true,
-                        giftCertificates: true,
+                        giftCertificates: !!isMainSite,
                         faqLink: true
                     }
                 },
@@ -493,6 +506,7 @@
                     schemaPriceRange: "$$"
                 },
                 promoSlides: [],
+                photoSliders: [],
                 faqs: [],
                 gallery: [],
                 services: [],
@@ -508,17 +522,18 @@
             servicesSubTab: "services",
             viewMode: window.innerWidth < 760 ? "list" : "table",
             galleryCatFilter: "All",
-            search: { promo: "", faqs: "", gallery: "", services: "", reviews: "" },
+            search: { promo: "", sliders: "", faqs: "", gallery: "", services: "", reviews: "" },
             sort: {
                 promo: { key: "order", dir: "asc" },
+                sliders: { key: "order", dir: "asc" },
                 faqs: { key: "order", dir: "asc" },
                 gallery: { key: "order", dir: "asc" },
                 services: { key: "order", dir: "asc" },
                 reviews: { key: "order", dir: "asc" }
             },
-            selectedIds: { promo: new Set(), faqs: new Set(), gallery: new Set(), services: new Set(), reviews: new Set() },
+            selectedIds: { promo: new Set(), sliders: new Set(), faqs: new Set(), gallery: new Set(), services: new Set(), reviews: new Set() },
             expandedPreviewId: null,
-            data: createEmptySiteData()
+            data: createEmptySiteData(true)
         };
 
         const authGate = document.getElementById("auth-gate");
@@ -794,7 +809,7 @@
             ]);
 
             const m = (mainSnap && mainSnap.exists()) ? mainSnap.data() : {};
-            const base = createEmptySiteData();
+            const base = createEmptySiteData(true);
 
             // Hydrate Krueger Painting strictly from content/mainSite (with Krueger Painting defaults for fields not yet in content/mainSite)
             base.overview = { status: "Active", clientNotes: "", ...(m.overview || {}) };
@@ -818,12 +833,35 @@
             };
             base.theme = {
                 ...base.theme,
+                primaryColor: "#ffcc00",
                 accentColor: "#ffcc00",
                 accentHover: "#38bdf8",
                 bgColor: "#111111",
                 cardColor: "#1a1a1a",
+                fontFamily: "Inter",
                 ...(m.theme || {})
             };
+            base.monetization = {
+                ...base.monetization,
+                ...(m.monetization || {}),
+                enableGiftCertificates: m.monetization?.enableGiftCertificates !== undefined
+                    ? !!m.monetization.enableGiftCertificates
+                    : (m.enableGiftCertificates !== undefined ? !!m.enableGiftCertificates : true),
+                enablePayments: m.monetization?.enablePayments !== undefined
+                    ? !!m.monetization.enablePayments
+                    : !!m.enablePayments
+            };
+            base.photoSliders = Array.isArray(m.photoSliders)
+                ? m.photoSliders.map((s, idx) => ({
+                    id: String(s.id || `slider-${idx + 1}`),
+                    active: s.active !== false,
+                    order: Number(s.order) || (idx + 1),
+                    title: String(s.title || `Slide ${idx + 1}`).trim(),
+                    caption: String(s.caption || "").trim(),
+                    imageUrl: resolveAssetUrl(s.imageUrl || ""),
+                    updatedAt: s.updatedAt || nowIso()
+                })).filter((s) => s.imageUrl)
+                : [];
             base.hero = {
                 ...base.hero,
                 heroWhite: "Quality Craftsmanship.",
@@ -1013,14 +1051,26 @@
                 console.warn("Firestore read note:", e.message);
             }
 
-            const base = createEmptySiteData();
+            const base = createEmptySiteData(false);
+            const cloudMon = cloudDoc?.monetization || {};
             state.data = {
                 overview: { ...base.overview, ...(cloudDoc?.overview || {}) },
                 branding: { ...base.branding, ...(cloudDoc?.branding || {}) },
                 theme: { ...base.theme, ...(cloudDoc?.theme || {}) },
+                monetization: {
+                    ...base.monetization,
+                    ...cloudMon,
+                    enableGiftCertificates: cloudMon.enableGiftCertificates !== undefined
+                        ? !!cloudMon.enableGiftCertificates
+                        : (cloudDoc?.enableGiftCertificates !== undefined ? !!cloudDoc.enableGiftCertificates : false),
+                    enablePayments: cloudMon.enablePayments !== undefined
+                        ? !!cloudMon.enablePayments
+                        : !!cloudDoc?.enablePayments
+                },
                 hero: { ...base.hero, ...(cloudDoc?.hero || {}), sections: { ...base.hero.sections, ...(cloudDoc?.hero?.sections || {}) } },
                 seo: { ...base.seo, ...(cloudDoc?.seo || {}) },
                 promoSlides: Array.isArray(cloudDoc?.promoSlides) ? cloudDoc.promoSlides : [],
+                photoSliders: Array.isArray(cloudDoc?.photoSliders) ? cloudDoc.photoSliders : [],
                 faqs: Array.isArray(cloudDoc?.faqs) ? cloudDoc.faqs : [],
                 gallery: Array.isArray(cloudDoc?.gallery) ? cloudDoc.gallery : [],
                 services: Array.isArray(cloudDoc?.services) ? cloudDoc.services : [],
@@ -1054,6 +1104,10 @@
             const updatedAt = nowIso();
             const cleanData = stripBase64Images(JSON.parse(JSON.stringify(state.data)));
             state.data = cleanData;
+            const mon = cleanData.monetization || {};
+            if (cleanData.hero && cleanData.hero.sections) {
+                cleanData.hero.sections.giftCertificates = !!mon.enableGiftCertificates;
+            }
 
             if (site.id === DEFAULT_SITE.id) {
                 const b = cleanData.branding || {};
@@ -1072,6 +1126,8 @@
                     heroOpacity: h.heroOpacity ?? 80,
                     giftCertHeroBg: resolveAssetUrl(h.giftCertHeroBg || ""),
                     giftCertHeroOpacity: h.giftCertHeroOpacity ?? 78,
+                    enableGiftCertificates: !!mon.enableGiftCertificates,
+                    enablePayments: !!mon.enablePayments,
                     updatedAt
                 };
                 const byteSize = assertPayloadSizeSafe(payload);
@@ -1086,6 +1142,8 @@
                 domain: site.domain || "",
                 status: site.status || "Active",
                 ...cleanData,
+                enableGiftCertificates: !!mon.enableGiftCertificates,
+                enablePayments: !!mon.enablePayments,
                 updatedAt
             };
             const byteSize = assertPayloadSizeSafe(payload);
@@ -1322,7 +1380,8 @@
 
         // COLLECTION TAB METADATA
         const TAB_META = {
-            promo: { key: "promoSlides", label: "Promo Banners", singular: "Promo Slide", hasImage: true, folder: "promo" },
+            promo: { key: "promoSlides", label: "Rotating Promo Slides", singular: "Promo Slide", hasImage: true, folder: "promo" },
+            sliders: { key: "photoSliders", label: "Photo Sliders", singular: "Slider Photo", hasImage: true, folder: "sliders" },
             faqs: { key: "faqs", label: "FAQ Manager", singular: "FAQ", hasImage: false },
             gallery: { key: "gallery", label: "Project Gallery", singular: "Gallery Photo", hasImage: true, folder: "gallery" },
             services: { key: "services", label: "Services", singular: "Service", hasImage: false },
@@ -1331,6 +1390,7 @@
 
         function getItemTitle(tab, it) {
             if (tab === "promo") return it.headline || it.badge || "Untitled Slide";
+            if (tab === "sliders") return it.title || "Untitled Slider Photo";
             if (tab === "faqs") return it.question || "Untitled Question";
             if (tab === "reviews") return `${it.author || "Customer"} (${"★".repeat(it.rating || 5)})`;
             return it.title || "Untitled";
@@ -1338,6 +1398,7 @@
 
         function getItemSubtitle(tab, it) {
             if (tab === "promo") return `${it.badge ? it.badge + " • " : ""}${it.subtext || ""}`;
+            if (tab === "sliders") return it.caption || it.imageUrl || "";
             if (tab === "faqs") return it.answer || "";
             if (tab === "gallery") return [it.category, it.album, it.stage].filter(Boolean).join(" • ");
             if (tab === "reviews") return it.quote || "";
@@ -1373,6 +1434,7 @@
             if (tab === "overview") return renderOverviewTab();
             if (tab === "branding") return renderBrandingTab();
             if (tab === "theme") return renderThemeTab();
+            if (tab === "monetization") return renderMonetizationTab();
             if (tab === "hero") return renderHeroTab();
             if (tab === "seo") return renderSeoTab();
             if (tab === "services") return renderCollectionTab(state.servicesSubTab, true);
@@ -1430,21 +1492,41 @@
             });
         }
 
-        // TAB 2: BRANDING & CONTACT
+        // TAB 2: BRANDING & COLORS
         function renderBrandingTab() {
             const b = state.data.branding;
+            const defaults = createEmptySiteData(state.activeSiteId === DEFAULT_SITE.id).theme;
+            const t = state.data.theme || (state.data.theme = { ...defaults });
+            const fontOptions = ["Inter", "Montserrat", "Poppins", "Oswald", "Roboto", "DM Sans"];
+            const renderFontOpts = (selected) => fontOptions.map((f) => `<option value="${f}" ${selected === f ? "selected" : ""}>${f}</option>`).join("");
+            const primaryVal = t.primaryColor || b.colorPrimary || defaults.primaryColor;
+            const accentVal = t.accentColor || b.colorAccent || defaults.accentColor;
+            const bgVal = t.bgColor || b.colorBg || defaults.bgColor;
+            const colorFields = [
+                { id: "primaryColor", label: "Primary Color", def: primaryVal },
+                { id: "accentColor", label: "Accent Color", def: accentVal },
+                { id: "accentHover", label: "Hover / Bright Accent", def: t.accentHover || defaults.accentHover },
+                { id: "bgColor", label: "Page Background", def: bgVal },
+                { id: "cardColor", label: "Card Background", def: t.cardColor || defaults.cardColor },
+                { id: "textColor", label: "Main Text", def: t.textColor || defaults.textColor },
+                { id: "mutedColor", label: "Muted Text", def: t.mutedColor || defaults.mutedColor }
+            ];
+
             mount.innerHTML = `
                 <div class="panel-header">
-                    <h2>Branding &amp; Contact</h2>
-                    <div class="panel-header-actions">${renderSaveBtnHtml()}</div>
+                    <h2>Branding &amp; Colors</h2>
+                    <div class="panel-header-actions">
+                        <button type="button" id="br-theme-reset-btn" class="btn btn-dark btn-sm">↺ Reset Theme Defaults</button>
+                        ${renderSaveBtnHtml()}
+                    </div>
                 </div>
-                <div class="section-card">
-                    <h3>Identity &amp; Theme Colors</h3>
+                <details class="section-card" open>
+                    <summary style="cursor:pointer;font-weight:900;font-size:1rem;color:#fff;margin-bottom:12px;">🏷️ Business Identity &amp; Logo</summary>
                     <div class="grid-2">
                         <div class="field-group"><label for="br-name">Business Name</label><input id="br-name" class="form-control" value="${esc(b.bizName)}"></div>
                         <div class="field-group"><label for="br-tagline">Tagline</label><input id="br-tagline" class="form-control" value="${esc(b.tagline)}"></div>
                     </div>
-                    <div class="field-group">
+                    <div class="field-group" style="margin-bottom:0;">
                         <label for="br-logo">Company Logo URL</label>
                         <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
                             ${b.logoUrl ? `<img src="${esc(b.logoUrl)}" alt="Logo" style="width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary);">` : ""}
@@ -1453,34 +1535,166 @@
                         </div>
                         <div style="font-size: 0.75rem; color: var(--muted); margin-top: 5px;">Uploads to Cloudinary (JPEG, PNG, WebP up to 5 MB) or paste an image URL / repo path.</div>
                     </div>
+                </details>
+
+                <details class="section-card" open>
+                    <summary style="cursor:pointer;font-weight:900;font-size:1rem;color:#fff;margin-bottom:12px;">🎨 Theme Colors, Fonts &amp; Buttons</summary>
                     <div class="grid-3">
-                        <div class="field-group"><label>Primary Color</label><div style="display:flex;gap:8px;align-items:center;"><input type="color" id="br-c1" class="color-picker" value="${esc(b.colorPrimary || "#ffcc00")}"><span style="font-size:0.8rem;color:var(--muted);">${esc(b.colorPrimary)}</span></div></div>
-                        <div class="field-group"><label>Accent Blue</label><div style="display:flex;gap:8px;align-items:center;"><input type="color" id="br-c2" class="color-picker" value="${esc(b.colorAccent || "#38bdf8")}"><span style="font-size:0.8rem;color:var(--muted);">${esc(b.colorAccent)}</span></div></div>
-                        <div class="field-group"><label>Background</label><div style="display:flex;gap:8px;align-items:center;"><input type="color" id="br-c3" class="color-picker" value="${esc(b.colorBg || "#111111")}"><span style="font-size:0.8rem;color:var(--muted);">${esc(b.colorBg)}</span></div></div>
+                        ${colorFields.map((cf) => {
+                            const val = /^#[0-9a-f]{6}$/i.test(t[cf.id] || "") ? t[cf.id] : cf.def;
+                            return `
+                                <div class="field-group">
+                                    <label for="br-th-${cf.id}-hex">${esc(cf.label)}</label>
+                                    <div style="display:flex;gap:8px;align-items:center;">
+                                        <input type="color" id="br-th-${cf.id}-picker" class="color-picker" value="${esc(val)}" aria-label="${esc(cf.label)} picker">
+                                        <input type="text" id="br-th-${cf.id}-hex" class="form-control" value="${esc(val.toUpperCase())}" maxlength="7" style="font-family:monospace;">
+                                    </div>
+                                </div>
+                            `;
+                        }).join("")}
                     </div>
-                </div>
-                <div class="section-card">
-                    <h3>Contact &amp; Social Links</h3>
+                    <div class="grid-3" style="margin-top:8px;">
+                        <div class="field-group">
+                            <label for="br-th-fontFamily">Primary Font Family</label>
+                            <select id="br-th-fontFamily" class="form-control">${renderFontOpts(t.fontFamily || t.bodyFont || defaults.fontFamily)}</select>
+                        </div>
+                        <div class="field-group">
+                            <label for="br-th-headingFont">Heading Font</label>
+                            <select id="br-th-headingFont" class="form-control">${renderFontOpts(t.headingFont || t.fontFamily || defaults.headingFont)}</select>
+                        </div>
+                        <div class="field-group">
+                            <label for="br-th-bodyFont">Body Font</label>
+                            <select id="br-th-bodyFont" class="form-control">${renderFontOpts(t.bodyFont || t.fontFamily || defaults.bodyFont)}</select>
+                        </div>
+                    </div>
                     <div class="grid-2">
-                        <div class="field-group"><label for="br-phone">Phone (tel: &amp; sms:)</label><input id="br-phone" class="form-control" value="${esc(b.phone)}"></div>
-                        <div class="field-group"><label for="br-email">Email (mailto:)</label><input id="br-email" class="form-control" value="${esc(b.email)}"></div>
+                        <div class="field-group" style="margin-bottom:0;">
+                            <label for="br-th-buttonRadius">Button Shape</label>
+                            <select id="br-th-buttonRadius" class="form-control">
+                                <option value="4px" ${t.buttonRadius === "4px" ? "selected" : ""}>Sharp (4px)</option>
+                                <option value="10px" ${(t.buttonRadius || "10px") === "10px" ? "selected" : ""}>Rounded (10px)</option>
+                                <option value="999px" ${t.buttonRadius === "999px" ? "selected" : ""}>Pill (999px)</option>
+                            </select>
+                        </div>
+                        <div class="field-group" style="margin-bottom:0;">
+                            <label for="br-th-buttonStyle">Button Fill Style</label>
+                            <select id="br-th-buttonStyle" class="form-control">
+                                <option value="solid" ${(t.buttonStyle || "solid") === "solid" ? "selected" : ""}>Solid Fill</option>
+                                <option value="outline" ${t.buttonStyle === "outline" ? "selected" : ""}>Dark Glass Outline</option>
+                            </select>
+                        </div>
                     </div>
-                    <div class="grid-2">
-                        <div class="field-group"><label for="br-addr">Address</label><input id="br-addr" class="form-control" value="${esc(b.address)}"></div>
-                        <div class="field-group"><label for="br-areas">Service Areas</label><input id="br-areas" class="form-control" value="${esc(b.serviceAreas)}"></div>
+                </details>
+
+                <details class="section-card" open>
+                    <summary style="cursor:pointer;font-weight:900;font-size:1rem;color:#fff;margin-bottom:12px;">👁️ Live Theme Preview</summary>
+                    <div id="br-th-preview-box" style="padding:20px;border-radius:10px;border:1px solid #334155;transition:all 0.15s ease;">
+                        <div id="br-th-preview-swatches" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;"></div>
+                        <div id="br-th-preview-card" style="padding:18px;border-radius:8px;border:1px solid rgba(255,255,255,0.1);">
+                            <h4 id="br-th-preview-heading" style="margin:0 0 6px 0;font-size:1.15rem;font-weight:900;">Reliable Service, Styled Your Way</h4>
+                            <p id="br-th-preview-body" style="margin:0 0 14px 0;font-size:0.9rem;">This live preview reflects your chosen colors, typography, and button styling.</p>
+                            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                                <span id="br-th-preview-btn-primary" style="display:inline-block;padding:9px 18px;font-weight:800;font-size:0.85rem;cursor:default;">Primary Action</span>
+                                <span id="br-th-preview-btn-secondary" style="display:inline-block;padding:9px 18px;font-weight:800;font-size:0.85rem;cursor:default;">Secondary Action</span>
+                            </div>
+                        </div>
                     </div>
-                    <div class="grid-3">
-                        <div class="field-group"><label for="br-fb">Facebook URL</label><input id="br-fb" class="form-control" value="${esc(b.facebookUrl)}"></div>
-                        <div class="field-group"><label for="br-ig">Instagram URL</label><input id="br-ig" class="form-control" value="${esc(b.instagramUrl)}"></div>
-                        <div class="field-group"><label for="br-google">Google Review URL</label><input id="br-google" class="form-control" value="${esc(b.googleReviewUrl)}"></div>
-                    </div>
-                </div>
-                <div class="section-card">
-                    <h3>Top Yellow Announcement Banner</h3>
-                    <label class="toggle-row" style="margin-bottom: 10px;"><span>Enable Header Announcement Banner</span><input type="checkbox" id="br-banner-on" ${b.bannerActive ? "checked" : ""}></label>
-                    <div class="field-group" style="margin-bottom: 0;"><label for="br-banner-txt">Banner Message Text</label><input id="br-banner-txt" class="form-control" value="${esc(b.bannerText)}" placeholder="e.g., Now booking interior for winter!"></div>
-                </div>
+                </details>
             `;
+
+            const readThemeFromDom = () => {
+                const next = {};
+                colorFields.forEach((cf) => {
+                    const hexVal = document.getElementById(`br-th-${cf.id}-hex`).value.trim();
+                    next[cf.id] = /^#[0-9a-f]{6}$/i.test(hexVal) ? hexVal.toUpperCase() : cf.def;
+                });
+                next.fontFamily = document.getElementById("br-th-fontFamily").value;
+                next.headingFont = document.getElementById("br-th-headingFont").value;
+                next.bodyFont = document.getElementById("br-th-bodyFont").value;
+                next.buttonRadius = document.getElementById("br-th-buttonRadius").value;
+                next.buttonStyle = document.getElementById("br-th-buttonStyle").value;
+                return next;
+            };
+
+            const updatePreview = () => {
+                const cur = readThemeFromDom();
+                const box = document.getElementById("br-th-preview-box");
+                const card = document.getElementById("br-th-preview-card");
+                const h = document.getElementById("br-th-preview-heading");
+                const p = document.getElementById("br-th-preview-body");
+                const b1 = document.getElementById("br-th-preview-btn-primary");
+                const b2 = document.getElementById("br-th-preview-btn-secondary");
+                const swatches = document.getElementById("br-th-preview-swatches");
+
+                box.style.background = cur.bgColor;
+                card.style.background = cur.cardColor;
+                card.style.borderTop = `3px solid ${cur.primaryColor}`;
+                h.style.color = cur.textColor;
+                h.style.fontFamily = `'${cur.headingFont}', '${cur.fontFamily}', system-ui, sans-serif`;
+                p.style.color = cur.mutedColor;
+                p.style.fontFamily = `'${cur.bodyFont}', '${cur.fontFamily}', system-ui, sans-serif`;
+
+                b1.style.borderRadius = cur.buttonRadius;
+                b2.style.borderRadius = cur.buttonRadius;
+                if (cur.buttonStyle === "outline") {
+                    b1.style.background = "rgba(15, 23, 42, 0.72)";
+                    b1.style.color = cur.accentHover;
+                    b1.style.border = `1.5px solid ${cur.primaryColor}`;
+                    b2.style.background = "transparent";
+                    b2.style.color = cur.textColor;
+                    b2.style.border = `1.5px solid ${cur.mutedColor}`;
+                } else {
+                    b1.style.background = cur.primaryColor;
+                    b1.style.color = "#111111";
+                    b1.style.border = `1.5px solid ${cur.primaryColor}`;
+                    b2.style.background = "transparent";
+                    b2.style.color = cur.accentColor;
+                    b2.style.border = `1.5px solid ${cur.accentColor}`;
+                }
+
+                swatches.innerHTML = colorFields.map((cf) => `
+                    <span style="display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:6px;background:rgba(0,0,0,0.35);border:1px solid rgba(255,255,255,0.12);font-size:0.72rem;color:#e2e8f0;">
+                        <span style="width:12px;height:12px;border-radius:3px;background:${esc(cur[cf.id])};border:1px solid rgba(255,255,255,0.25);"></span>
+                        ${esc(cf.label)}: <code>${esc(cur[cf.id])}</code>
+                    </span>
+                `).join("");
+            };
+
+            colorFields.forEach((cf) => {
+                const picker = document.getElementById(`br-th-${cf.id}-picker`);
+                const hex = document.getElementById(`br-th-${cf.id}-hex`);
+                picker.addEventListener("input", () => {
+                    hex.value = picker.value.toUpperCase();
+                    updatePreview();
+                });
+                hex.addEventListener("input", () => {
+                    const v = hex.value.trim();
+                    if (/^#[0-9a-f]{6}$/i.test(v)) picker.value = v;
+                    updatePreview();
+                });
+            });
+
+            document.getElementById("br-th-fontFamily").addEventListener("change", (e) => {
+                document.getElementById("br-th-headingFont").value = e.target.value;
+                document.getElementById("br-th-bodyFont").value = e.target.value;
+                updatePreview();
+            });
+            ["br-th-headingFont", "br-th-bodyFont", "br-th-buttonRadius", "br-th-buttonStyle"].forEach((id) => {
+                document.getElementById(id).addEventListener("change", updatePreview);
+            });
+
+            document.getElementById("br-theme-reset-btn").addEventListener("click", () => {
+                state.data.theme = { ...defaults };
+                b.colorPrimary = defaults.primaryColor;
+                b.colorAccent = defaults.accentColor;
+                b.colorBg = defaults.bgColor;
+                markDirty(true);
+                renderBrandingTab();
+                showToast("Theme reset to defaults — click Save & Publish All Changes");
+            });
+
+            updatePreview();
+
             bindCloudinaryFileInput("br-logo-file", (secureUrl) => {
                 b.logoUrl = secureUrl;
                 markDirty(true);
@@ -1491,18 +1705,11 @@
                 b.bizName = document.getElementById("br-name").value.trim();
                 b.tagline = document.getElementById("br-tagline").value.trim();
                 b.logoUrl = resolveAssetUrl(document.getElementById("br-logo").value);
-                b.colorPrimary = document.getElementById("br-c1").value;
-                b.colorAccent = document.getElementById("br-c2").value;
-                b.colorBg = document.getElementById("br-c3").value;
-                b.phone = document.getElementById("br-phone").value.trim();
-                b.email = document.getElementById("br-email").value.trim();
-                b.address = document.getElementById("br-addr").value.trim();
-                b.serviceAreas = document.getElementById("br-areas").value.trim();
-                b.facebookUrl = document.getElementById("br-fb").value.trim();
-                b.instagramUrl = document.getElementById("br-ig").value.trim();
-                b.googleReviewUrl = document.getElementById("br-google").value.trim();
-                b.bannerActive = document.getElementById("br-banner-on").checked;
-                b.bannerText = document.getElementById("br-banner-txt").value.trim();
+                const nextTheme = readThemeFromDom();
+                state.data.theme = nextTheme;
+                b.colorPrimary = nextTheme.primaryColor;
+                b.colorAccent = nextTheme.accentColor;
+                b.colorBg = nextTheme.bgColor;
             });
         }
 
@@ -1690,20 +1897,21 @@
             });
         }
 
-        // TAB 3: HERO & SECTIONS
+        // TAB 3: CONTENT & CONTACT
         function renderHeroTab() {
             const h = state.data.hero;
+            const b = state.data.branding;
             const sec = h.sections || {};
             mount.innerHTML = `
                 <div class="panel-header">
-                    <h2>Hero &amp; Homepage Sections</h2>
+                    <h2>Content &amp; Contact</h2>
                     <div class="panel-header-actions">${renderSaveBtnHtml()}</div>
                 </div>
-                <div class="section-card">
-                    <h3>Main Hero Copy &amp; Buttons</h3>
+                <details class="section-card" open>
+                    <summary style="cursor:pointer;font-weight:900;font-size:1rem;color:#fff;margin-bottom:12px;">🏠 Main Hero Copy &amp; Buttons</summary>
                     <div class="grid-2">
                         <div class="field-group"><label for="hr-w">Headline Line 1 (White)</label><input id="hr-w" class="form-control" value="${esc(h.heroWhite)}"></div>
-                        <div class="field-group"><label for="hr-y">Headline Line 2 (Yellow)</label><input id="hr-y" class="form-control" value="${esc(h.heroYellow)}"></div>
+                        <div class="field-group"><label for="hr-y">Headline Line 2 (Accent)</label><input id="hr-y" class="form-control" value="${esc(h.heroYellow)}"></div>
                     </div>
                     <div class="field-group"><label for="hr-desc">Hero Subtext</label><textarea id="hr-desc" class="form-control">${esc(h.heroDesc)}</textarea></div>
                     <div class="grid-2">
@@ -1711,12 +1919,12 @@
                         <div class="field-group"><label for="hr-c1h">Primary Button Link</label><input id="hr-c1h" class="form-control" value="${esc(h.primaryCtaHref)}"></div>
                     </div>
                     <div class="grid-2">
-                        <div class="field-group"><label for="hr-c2l">Secondary Button Label</label><input id="hr-c2l" class="form-control" value="${esc(h.secondaryCtaLabel)}"></div>
-                        <div class="field-group"><label for="hr-c2h">Secondary Button Link</label><input id="hr-c2h" class="form-control" value="${esc(h.secondaryCtaHref)}"></div>
+                        <div class="field-group" style="margin-bottom:0;"><label for="hr-c2l">Secondary Button Label</label><input id="hr-c2l" class="form-control" value="${esc(h.secondaryCtaLabel)}"></div>
+                        <div class="field-group" style="margin-bottom:0;"><label for="hr-c2h">Secondary Button Link</label><input id="hr-c2h" class="form-control" value="${esc(h.secondaryCtaHref)}"></div>
                     </div>
-                </div>
-                <div class="section-card">
-                    <h3>Hero &amp; Gift Certificate Background Images</h3>
+                </details>
+                <details class="section-card" open>
+                    <summary style="cursor:pointer;font-weight:900;font-size:1rem;color:#fff;margin-bottom:12px;">🌄 Hero &amp; Gift Certificate Background Images</summary>
                     <div class="field-group">
                         <label for="hr-bg">Homepage Hero Background URL</label>
                         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
@@ -1735,9 +1943,30 @@
                         <div style="font-size: 0.75rem; color: var(--muted); margin-top: 5px;">Uploads to Cloudinary (JPEG, PNG, WebP up to 5 MB) or paste an image URL / repo path.</div>
                     </div>
                     <div class="field-group" style="margin-bottom:0;"><label>Gift Cert Overlay Darkness: <span id="hr-gcop-val">${h.giftCertHeroOpacity}%</span></label><input type="range" id="hr-gcop" min="40" max="95" value="${h.giftCertHeroOpacity}" style="width:100%;accent-color:var(--primary);" oninput="document.getElementById('hr-gcop-val').textContent=this.value+'%'"></div>
-                </div>
-                <div class="section-card">
-                    <h3>"Text a Photo" Callout &amp; Section Visibility Toggles</h3>
+                </details>
+                <details class="section-card" open>
+                    <summary style="cursor:pointer;font-weight:900;font-size:1rem;color:#fff;margin-bottom:12px;">📞 Contact &amp; Social Links</summary>
+                    <div class="grid-2">
+                        <div class="field-group"><label for="br-phone">Phone (tel: &amp; sms:)</label><input id="br-phone" class="form-control" value="${esc(b.phone)}"></div>
+                        <div class="field-group"><label for="br-email">Email (mailto:)</label><input id="br-email" class="form-control" value="${esc(b.email)}"></div>
+                    </div>
+                    <div class="grid-2">
+                        <div class="field-group"><label for="br-addr">Address</label><input id="br-addr" class="form-control" value="${esc(b.address)}"></div>
+                        <div class="field-group"><label for="br-areas">Service Areas</label><input id="br-areas" class="form-control" value="${esc(b.serviceAreas)}"></div>
+                    </div>
+                    <div class="grid-3">
+                        <div class="field-group" style="margin-bottom:0;"><label for="br-fb">Facebook URL</label><input id="br-fb" class="form-control" value="${esc(b.facebookUrl)}"></div>
+                        <div class="field-group" style="margin-bottom:0;"><label for="br-ig">Instagram URL</label><input id="br-ig" class="form-control" value="${esc(b.instagramUrl)}"></div>
+                        <div class="field-group" style="margin-bottom:0;"><label for="br-google">Google Review URL</label><input id="br-google" class="form-control" value="${esc(b.googleReviewUrl)}"></div>
+                    </div>
+                </details>
+                <details class="section-card">
+                    <summary style="cursor:pointer;font-weight:900;font-size:1rem;color:#fff;margin-bottom:12px;">📢 Announcement Banner</summary>
+                    <label class="toggle-row" style="margin-bottom: 10px;"><span>Enable Header Announcement Banner</span><input type="checkbox" id="br-banner-on" ${b.bannerActive ? "checked" : ""}></label>
+                    <div class="field-group" style="margin-bottom: 0;"><label for="br-banner-txt">Banner Message Text</label><input id="br-banner-txt" class="form-control" value="${esc(b.bannerText)}" placeholder="e.g., Now booking interior for winter!"></div>
+                </details>
+                <details class="section-card">
+                    <summary style="cursor:pointer;font-weight:900;font-size:1rem;color:#fff;margin-bottom:12px;">🧩 "Text a Photo" Callout &amp; Section Visibility Toggles</summary>
                     <div class="grid-2">
                         <div class="field-group"><label for="hr-tpl">Text a Photo Button Label</label><input id="hr-tpl" class="form-control" value="${esc(h.textPhotoLabel)}"></div>
                         <div class="field-group"><label for="hr-tpn">1-Line Note</label><input id="hr-tpn" class="form-control" value="${esc(h.textPhotoNote)}"></div>
@@ -1753,7 +1982,7 @@
                             ["faqLink", "FAQ Menu Link"]
                         ].map(([k, lbl]) => `<label class="toggle-row"><span>${lbl}</span><input type="checkbox" data-sec-toggle="${k}" ${sec[k] !== false ? "checked" : ""}></label>`).join("")}
                     </div>
-                </div>
+                </details>
             `;
             bindCloudinaryFileInput("hr-bg-file", (secureUrl) => {
                 h.heroBg = secureUrl;
@@ -1781,9 +2010,69 @@
                 h.giftCertHeroOpacity = parseInt(document.getElementById("hr-gcop").value, 10) || 78;
                 h.textPhotoLabel = document.getElementById("hr-tpl").value.trim();
                 h.textPhotoNote = document.getElementById("hr-tpn").value.trim();
+                b.phone = document.getElementById("br-phone").value.trim();
+                b.email = document.getElementById("br-email").value.trim();
+                b.address = document.getElementById("br-addr").value.trim();
+                b.serviceAreas = document.getElementById("br-areas").value.trim();
+                b.facebookUrl = document.getElementById("br-fb").value.trim();
+                b.instagramUrl = document.getElementById("br-ig").value.trim();
+                b.googleReviewUrl = document.getElementById("br-google").value.trim();
+                b.bannerActive = document.getElementById("br-banner-on").checked;
+                b.bannerText = document.getElementById("br-banner-txt").value.trim();
                 document.querySelectorAll("[data-sec-toggle]").forEach((cb) => {
                     h.sections[cb.getAttribute("data-sec-toggle")] = cb.checked;
                 });
+            });
+        }
+
+        // TAB: PAYMENTS & GIFT CARDS
+        function renderMonetizationTab() {
+            const defaults = createEmptySiteData(state.activeSiteId === DEFAULT_SITE.id).monetization;
+            const mon = state.data.monetization || (state.data.monetization = { ...defaults });
+            mount.innerHTML = `
+                <div class="panel-header">
+                    <h2>Payments &amp; Gift Cards</h2>
+                    <div class="panel-header-actions">${renderSaveBtnHtml()}</div>
+                </div>
+                <details class="section-card" open>
+                    <summary style="cursor:pointer;font-weight:900;font-size:1rem;color:#fff;margin-bottom:12px;">🎁 Gift Certificates</summary>
+                    <label class="toggle-row" style="margin-bottom: 12px;">
+                        <span>Enable Gift Certificates Section (<code>enableGiftCertificates</code>)</span>
+                        <input type="checkbox" id="mon-gc-on" ${mon.enableGiftCertificates ? "checked" : ""}>
+                    </label>
+                    <div class="field-group"><label for="mon-gc-heading">Gift Certificates Heading</label><input id="mon-gc-heading" class="form-control" value="${esc(mon.giftCertHeading || "")}" placeholder="Give the Gift of a Freshly Painted Home"></div>
+                    <div class="field-group"><label for="mon-gc-copy">Gift Certificates Copy</label><textarea id="mon-gc-copy" class="form-control" rows="3">${esc(mon.giftCertCopy || "")}</textarea></div>
+                    <div class="field-group" style="margin-bottom:0;">
+                        <label for="mon-gc-urls">Stripe Gift Card URL(s) (one per line)</label>
+                        <textarea id="mon-gc-urls" class="form-control" rows="3" placeholder="https://buy.stripe.com/...">${esc(mon.giftCertStripeUrls || "")}</textarea>
+                    </div>
+                </details>
+                <details class="section-card" open>
+                    <summary style="cursor:pointer;font-weight:900;font-size:1rem;color:#fff;margin-bottom:12px;">💳 Online Payments (Stripe)</summary>
+                    <label class="toggle-row" style="margin-bottom: 12px;">
+                        <span>Enable Online Payments Section (<code>enablePayments</code>)</span>
+                        <input type="checkbox" id="mon-pay-on" ${mon.enablePayments ? "checked" : ""}>
+                    </label>
+                    <div class="field-group"><label for="mon-pay-heading">Payments Section Heading</label><input id="mon-pay-heading" class="form-control" value="${esc(mon.paymentsHeading || "")}" placeholder="Pay Your Invoice Online"></div>
+                    <div class="field-group"><label for="mon-pay-note">Payments Note / Instructions</label><textarea id="mon-pay-note" class="form-control" rows="3">${esc(mon.paymentsNote || "")}</textarea></div>
+                    <div class="field-group" style="margin-bottom:0;">
+                        <label for="mon-pay-url">Stripe Payment Link URL(s)</label>
+                        <input id="mon-pay-url" class="form-control" value="${esc(mon.paymentsStripeUrl || "")}" placeholder="https://buy.stripe.com/...">
+                    </div>
+                </details>
+            `;
+            bindSaveBtn(() => {
+                mon.enableGiftCertificates = document.getElementById("mon-gc-on").checked;
+                mon.giftCertHeading = document.getElementById("mon-gc-heading").value.trim();
+                mon.giftCertCopy = document.getElementById("mon-gc-copy").value.trim();
+                mon.giftCertStripeUrls = document.getElementById("mon-gc-urls").value.trim();
+                mon.enablePayments = document.getElementById("mon-pay-on").checked;
+                mon.paymentsHeading = document.getElementById("mon-pay-heading").value.trim();
+                mon.paymentsNote = document.getElementById("mon-pay-note").value.trim();
+                mon.paymentsStripeUrl = document.getElementById("mon-pay-url").value.trim();
+                if (state.data.hero && state.data.hero.sections) {
+                    state.data.hero.sections.giftCertificates = mon.enableGiftCertificates;
+                }
             });
         }
 
@@ -2175,6 +2464,12 @@
                     </div>
                     <div class="field-group"><label>Background Image URL (Optional)</label><div style="display:flex;gap:8px;"><input name="imageUrl" class="form-control" value="${esc(it.imageUrl || "")}" placeholder="https://... or images/..."><label class="btn btn-dark" style="cursor:pointer;white-space:nowrap;margin:0;">📸 Upload<input type="file" id="modal-img-file" accept="image/jpeg,image/png,image/webp" hidden></label></div></div>
                 `;
+            } else if (tab === "sliders") {
+                fieldsHtml = `
+                    <div class="field-group"><label>Slide Title</label><input name="title" class="form-control" value="${esc(it.title || "")}" placeholder="e.g., Exterior Cedar Staining" required></div>
+                    <div class="field-group"><label>Caption (Optional)</label><input name="caption" class="form-control" value="${esc(it.caption || "")}" placeholder="Short caption shown on slider"></div>
+                    <div class="field-group"><label>Slider Image URL</label><div style="display:flex;gap:8px;"><input name="imageUrl" class="form-control" value="${esc(it.imageUrl || "")}" placeholder="https://... or images/..." required><label class="btn btn-dark" style="cursor:pointer;white-space:nowrap;margin:0;">📸 Upload<input type="file" id="modal-img-file" accept="image/jpeg,image/png,image/webp" hidden></label></div></div>
+                `;
             } else if (tab === "faqs") {
                 fieldsHtml = `
                     <div class="field-group"><label>Question</label><input name="question" class="form-control" value="${esc(it.question || "")}" required></div>
@@ -2243,6 +2538,10 @@
                     base.ctaHref = String(fd.get("ctaHref") || "").trim();
                     base.imageUrl = resolveAssetUrl(fd.get("imageUrl") || "");
                     base.overlayOpacity = base.overlayOpacity ?? 82;
+                } else if (tab === "sliders") {
+                    base.title = String(fd.get("title") || "").trim();
+                    base.caption = String(fd.get("caption") || "").trim();
+                    base.imageUrl = resolveAssetUrl(fd.get("imageUrl") || "");
                 } else if (tab === "faqs") {
                     base.question = String(fd.get("question") || "").trim();
                     base.answer = String(fd.get("answer") || "").trim();
