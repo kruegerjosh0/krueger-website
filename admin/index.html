@@ -481,7 +481,8 @@
                     headingFont: "Inter",
                     bodyFont: "Inter",
                     buttonRadius: "10px",
-                    buttonStyle: "solid"
+                    buttonStyle: "solid",
+                    layoutStyle: "trade-bold"
                 },
                 monetization: {
                     enableGiftCertificates: !!isMainSite,
@@ -549,6 +550,7 @@
         const DEMO_TRADE_PRESETS = {
             plumbing: {
                 label: "Plumbing",
+                layoutStyle: "trade-bold",
                 bizName: "Badger Pipe & Drain Co.",
                 tagline: "Fast Leaks Fixed. Clean Work Guaranteed.",
                 primaryColor: "#0077b6",
@@ -567,6 +569,7 @@
             },
             electrical: {
                 label: "Electrical",
+                layoutStyle: "voltage-sharp",
                 bizName: "VoltLine Electric",
                 tagline: "Safe Power Upgrades for Home & Shop.",
                 primaryColor: "#f59e0b",
@@ -585,6 +588,7 @@
             },
             hvac: {
                 label: "HVAC",
+                layoutStyle: "climate-split",
                 bizName: "Four Seasons Comfort Air",
                 tagline: "Heating & Cooling Done Right Year-Round.",
                 primaryColor: "#ef4444",
@@ -603,6 +607,7 @@
             },
             cleaning: {
                 label: "Cleaning",
+                layoutStyle: "modern-clean",
                 bizName: "BrightSpace Commercial Cleaning",
                 tagline: "Spotless Offices. Reliable Night Crews.",
                 primaryColor: "#10b981",
@@ -621,6 +626,7 @@
             },
             landscaping: {
                 label: "Landscaping",
+                layoutStyle: "earth-organic",
                 bizName: "GreenEdge Lawn & Yard",
                 tagline: "Crisp Cuts. Sharp Curb Appeal.",
                 primaryColor: "#65a30d",
@@ -639,6 +645,7 @@
             },
             roofing: {
                 label: "Roofing",
+                layoutStyle: "heavy-slate",
                 bizName: "RidgeTop Roofing & Gutters",
                 tagline: "Built to Handle Midwest Storms.",
                 primaryColor: "#dc2626",
@@ -657,6 +664,7 @@
             },
             handyman: {
                 label: "Handyman",
+                layoutStyle: "industrial-grid",
                 bizName: "FixIt Right Home Repair",
                 tagline: "One Call for Your Whole Punch List.",
                 primaryColor: "#ea580c",
@@ -675,6 +683,7 @@
             },
             detailing: {
                 label: "Auto Detailing",
+                layoutStyle: "chrome-sleek",
                 bizName: "MirrorFinish Mobile Detail",
                 tagline: "Showroom Shine at Your Driveway.",
                 primaryColor: "#06b6d4",
@@ -693,6 +702,7 @@
             },
             salon: {
                 label: "Salon / Beauty",
+                layoutStyle: "salon-soft",
                 bizName: "Studio Glow Hair & Nails",
                 tagline: "Fresh Styles. Relaxed Appointments.",
                 primaryColor: "#ec4899",
@@ -712,6 +722,7 @@
             },
             painting: {
                 label: "Painting",
+                layoutStyle: "craft-block",
                 bizName: "PrimeCoat Painters",
                 tagline: "Clean Lines. Durable Finishes.",
                 primaryColor: "#ffcc00",
@@ -738,7 +749,9 @@
             const tradeSlug = encodeURIComponent(p.label);
             const bizName = String(overrideBizName || p.bizName).trim();
             const now = nowIso();
+            const layoutStyle = p.layoutStyle || "trade-bold";
 
+            base.layoutStyle = layoutStyle;
             base.branding = {
                 ...base.branding,
                 bizName,
@@ -770,7 +783,8 @@
                 headingFont: "Inter",
                 bodyFont: "Inter",
                 buttonRadius: "10px",
-                buttonStyle: "solid"
+                buttonStyle: "solid",
+                layoutStyle
             };
             base.features = {
                 rotatingPromo: false,
@@ -1538,6 +1552,7 @@
                     giftCertHeroOpacity: h.giftCertHeroOpacity ?? 78,
                     enableGiftCertificates: !!mon.enableGiftCertificates,
                     enablePayments: !!mon.enablePayments,
+                    layoutStyle: cleanData.theme?.layoutStyle || cleanData.layoutStyle || "trade-bold",
                     updatedAt
                 };
                 const byteSize = assertPayloadSizeSafe(payload);
@@ -1554,6 +1569,7 @@
                 ...cleanData,
                 enableGiftCertificates: !!mon.enableGiftCertificates,
                 enablePayments: !!mon.enablePayments,
+                layoutStyle: cleanData.theme?.layoutStyle || cleanData.layoutStyle || "trade-bold",
                 updatedAt
             };
             const byteSize = assertPayloadSizeSafe(payload);
@@ -2087,7 +2103,7 @@
                             <select id="br-th-bodyFont" class="form-control">${renderFontOpts(t.bodyFont || t.fontFamily || defaults.bodyFont)}</select>
                         </div>
                     </div>
-                    <div class="grid-2">
+                    <div class="grid-3">
                         <div class="field-group" style="margin-bottom:0;">
                             <label for="br-th-buttonRadius">Button Shape</label>
                             <select id="br-th-buttonRadius" class="form-control">
@@ -2101,6 +2117,23 @@
                             <select id="br-th-buttonStyle" class="form-control">
                                 <option value="solid" ${(t.buttonStyle || "solid") === "solid" ? "selected" : ""}>Solid Fill</option>
                                 <option value="outline" ${t.buttonStyle === "outline" ? "selected" : ""}>Dark Glass Outline</option>
+                            </select>
+                        </div>
+                        <div class="field-group" style="margin-bottom:0;">
+                            <label for="br-th-layoutStyle">Layout Style</label>
+                            <select id="br-th-layoutStyle" class="form-control">
+                                ${[
+                                    ["trade-bold", "Trade Bold (Plumbing)"],
+                                    ["voltage-sharp", "Voltage Sharp (Electrical)"],
+                                    ["climate-split", "Climate Split (HVAC)"],
+                                    ["modern-clean", "Modern Clean (Cleaning)"],
+                                    ["earth-organic", "Earth Organic (Landscaping)"],
+                                    ["heavy-slate", "Heavy Slate (Roofing)"],
+                                    ["industrial-grid", "Industrial Grid (Handyman)"],
+                                    ["chrome-sleek", "Chrome Sleek (Auto Detailing)"],
+                                    ["salon-soft", "Salon Soft (Salon / Beauty)"],
+                                    ["craft-block", "Craft Block (Painting)"]
+                                ].map(([id, lbl]) => `<option value="${id}" ${(t.layoutStyle || state.data.layoutStyle || "trade-bold") === id ? "selected" : ""}>${lbl}</option>`).join("")}
                             </select>
                         </div>
                     </div>
@@ -2133,6 +2166,7 @@
                 next.bodyFont = document.getElementById("br-th-bodyFont").value;
                 next.buttonRadius = document.getElementById("br-th-buttonRadius").value;
                 next.buttonStyle = document.getElementById("br-th-buttonStyle").value;
+                next.layoutStyle = document.getElementById("br-th-layoutStyle").value;
                 return next;
             };
 
@@ -2227,6 +2261,7 @@
                 b.logoUrl = resolveAssetUrl(document.getElementById("br-logo").value);
                 const nextTheme = readThemeFromDom();
                 state.data.theme = nextTheme;
+                state.data.layoutStyle = nextTheme.layoutStyle;
                 b.colorPrimary = nextTheme.primaryColor;
                 b.colorAccent = nextTheme.accentColor;
                 b.colorBg = nextTheme.bgColor;
