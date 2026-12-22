@@ -145,6 +145,10 @@
             }
         }
 
+        if (typeof siteData.features === "object" && siteData.features) {
+            applyFeatureFlags(siteData);
+        }
+
         if (opts && opts.cache) {
             try {
                 const payload = {
@@ -158,6 +162,51 @@
             } catch (e) {
                 // Ignore storage quota or private browsing errors
             }
+        }
+    }
+
+    const OPT_IN_FEATURES = { stripePayments: true, bookingButton: true };
+
+    function applyFeatureFlags(siteData) {
+        if (!siteData || typeof siteData !== "object") return;
+        const features = (siteData.features && typeof siteData.features === "object") ? siteData.features : {};
+        const mon = (siteData.monetization && typeof siteData.monetization === "object") ? siteData.monetization : {};
+        const booking = (siteData.booking && typeof siteData.booking === "object") ? siteData.booking : {};
+
+        const isEnabled = (key) => {
+            if (key === "giftCertificates" && features.giftCertificates === undefined) {
+                if (mon.enableGiftCertificates !== undefined) return !!mon.enableGiftCertificates;
+                if (siteData.enableGiftCertificates !== undefined) return !!siteData.enableGiftCertificates;
+            }
+            if (key === "stripePayments" && features.stripePayments === undefined) {
+                if (mon.enablePayments !== undefined) return !!mon.enablePayments;
+                if (siteData.enablePayments !== undefined) return !!siteData.enablePayments;
+            }
+            if (features[key] !== undefined) return !!features[key];
+            return !OPT_IN_FEATURES[key];
+        };
+
+        document.querySelectorAll("[data-feature]").forEach((el) => {
+            const key = el.getAttribute("data-feature");
+            if (!key) return;
+            let show = isEnabled(key);
+            if (key === "bookingButton" && show && !pickString(booking.url)) show = false;
+            if (key === "stripePayments" && show && !pickString(mon.paymentsStripeUrl)) show = false;
+            el.style.display = show ? "" : "none";
+        });
+
+        const bookingUrl = pickString(booking.url);
+        const bookingLabel = pickString(booking.label) || "Book Now";
+        const drawerBooking = document.getElementById("drawer-booking-link");
+        if (drawerBooking && bookingUrl) {
+            drawerBooking.href = bookingUrl;
+            const span = drawerBooking.querySelector("span");
+            if (span) span.textContent = bookingLabel;
+        }
+        const heroBooking = document.getElementById("hero-booking-btn");
+        if (heroBooking && bookingUrl) {
+            heroBooking.href = bookingUrl;
+            heroBooking.textContent = bookingLabel;
         }
     }
 
@@ -183,11 +232,13 @@
             <nav class="site-nav-drawer-links" aria-label="Drawer Navigation">
                 <a href="/"><span>Home</span><span>→</span></a>
                 <a href="/#services"><span>Services</span><span>→</span></a>
-                <a href="/gallery.html"><span>Project Gallery</span><span>→</span></a>
+                <a href="/gallery.html" data-feature="photoGallery"><span>Project Gallery</span><span>→</span></a>
                 <a href="/#service-area"><span>Service Area</span><span>→</span></a>
                 <a href="/faq.html"><span>FAQ</span><span>→</span></a>
-                <a href="/gift-certificates/"><span>Gift Certificates</span><span>→</span></a>
-                <a href="/estimate.html" class="drawer-cta"><span>Free Written Estimate</span><span>→</span></a>
+                <a href="/gift-certificates/" data-feature="giftCertificates"><span>Gift Certificates</span><span>→</span></a>
+                <a href="/#stripe-payments-section" id="drawer-payments-link" data-feature="stripePayments" style="display:none;"><span>Pay Invoice Online</span><span>→</span></a>
+                <a href="#" id="drawer-booking-link" data-feature="bookingButton" target="_blank" rel="noopener" style="display:none;"><span>Book Now</span><span>→</span></a>
+                <a href="/estimate.html" class="drawer-cta" data-feature="estimateForm"><span>Free Written Estimate</span><span>→</span></a>
             </nav>
         `;
 
@@ -233,6 +284,7 @@
 
     window.kpResolveAssetUrl = resolveAssetUrl;
     window.kpApplyTheme = applyTheme;
+    window.kpApplyFeatures = applyFeatureFlags;
     window.kpApplyHeaderBranding = applyBranding;
 
     // Apply cached theme & branding synchronously right after <header> is parsed

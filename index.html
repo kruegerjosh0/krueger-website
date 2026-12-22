@@ -1848,7 +1848,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                 </a>
             </div>
             <div class="header-center-banner">
-                <a id="header-announcement-banner" href="/gift-certificates/"></a>
+                <a id="header-announcement-banner" href="/gift-certificates/" data-feature="giftCertificates"></a>
             </div>
             <div class="header-actions">
                 <a href="tel:262-443-1199" class="btn-header-action btn-header-phone" id="header-phone-link" aria-label="Call Now">
@@ -1867,7 +1867,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
     <script src="/header-branding.js"></script>
 
     <!-- ROTATING SEASONAL PROMO BANNER -->
-    <section class="promo-carousel" id="seasonal-promo-carousel" aria-label="Seasonal Promotions">
+    <section class="promo-carousel" id="seasonal-promo-carousel" data-feature="rotatingPromo" aria-label="Seasonal Promotions">
         <div id="promo-slides-mount"></div>
         <button type="button" class="promo-arrow promo-prev" id="promo-prev-btn" aria-label="Previous promotion">&#10094;</button>
         <button type="button" class="promo-arrow promo-next" id="promo-next-btn" aria-label="Next promotion">&#10095;</button>
@@ -1879,8 +1879,9 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
         <h2><span class="hero-white" id="hero-title-white">Quality Craftsmanship.</span><br><span class="hero-yellow" id="hero-title-yellow">Flawless Finishes.</span></h2>
         <p id="hero-desc">Professional interior and exterior painting, drywall repair, and pressure washing with quality craftsmanship and durable finishes.</p>
         <div class="hero-btns">
-            <a href="estimate.html" class="btn-primary">Tap for Free Estimate</a>
-            <a href="gallery.html" class="btn-secondary">View Gallery</a>
+            <a href="estimate.html" class="btn-primary" data-feature="estimateForm">Tap for Free Estimate</a>
+            <a href="gallery.html" class="btn-secondary" data-feature="photoGallery">View Gallery</a>
+            <a href="#" id="hero-booking-btn" class="btn-secondary" data-feature="bookingButton" target="_blank" rel="noopener" style="display:none;">Book Now</a>
         </div>
     </section>
 
@@ -1921,7 +1922,7 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
     </section>
 
     <!-- PHOTO GALLERY HIGHLIGHTS SECTION -->
-    <section id="gallery" class="container">
+    <section id="gallery" class="container" data-feature="photoGallery">
         <div class="section-title">
             <h3>Featured Projects</h3>
             <div class="underline"></div>
@@ -2043,12 +2044,12 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
         <div class="gallery-cta-wrap">
             <a href="gallery.html" data-view-full-gallery="true" class="btn-full-gallery">View Full Project Gallery →</a>
             <p id="gallery-cta-sub" class="gallery-cta-sub">Browse all completed project albums &amp; Before / In Progress / After photos</p>
-            <a href="estimate.html" class="btn-secondary" style="margin: 0; max-width: 280px;">Tap for Free Estimate</a>
+            <a href="estimate.html" class="btn-secondary" data-feature="estimateForm" style="margin: 0; max-width: 280px;">Tap for Free Estimate</a>
         </div>
     </section>
 
     <!-- COMPACT CUSTOMER REVIEWS STRIP -->
-    <section id="reviews" class="reviews-section" aria-label="Customer Reviews">
+    <section id="reviews" class="reviews-section" data-feature="reviewsSection" aria-label="Customer Reviews">
         <div class="reviews-inner">
             <div class="reviews-header">
                 <h3>What Homeowners Say</h3>
@@ -2112,6 +2113,16 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                 </div>
             </div>
         </div>
+    </section>
+
+    <!-- OPTIONAL STRIPE PAYMENTS SECTION (controlled by features.stripePayments) -->
+    <section id="stripe-payments-section" class="container" data-feature="stripePayments" style="display:none; text-align:center; padding: 36px 16px;">
+        <div class="section-title">
+            <h3 id="stripe-payments-heading">Pay Your Invoice Online</h3>
+            <div class="underline"></div>
+        </div>
+        <p id="stripe-payments-note" style="color:#cbd5e1; max-width:560px; margin:0 auto 18px;">Pay securely online via Stripe.</p>
+        <a id="stripe-payments-btn" href="#" target="_blank" rel="noopener" class="btn-primary" style="display:inline-block;">Pay Online via Stripe</a>
     </section>
 
     <!-- FOOTER -->
@@ -3633,6 +3644,13 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                 if (gcPromoEl) gcPromoEl.style.display = gcEnabled ? "" : "none";
             }
 
+            const payHeadingEl = document.getElementById("stripe-payments-heading");
+            const payNoteEl = document.getElementById("stripe-payments-note");
+            const payBtnEl = document.getElementById("stripe-payments-btn");
+            if (payHeadingEl && monObj.paymentsHeading) payHeadingEl.textContent = monObj.paymentsHeading;
+            if (payNoteEl && monObj.paymentsNote) payNoteEl.textContent = monObj.paymentsNote;
+            if (payBtnEl && monObj.paymentsStripeUrl) payBtnEl.href = monObj.paymentsStripeUrl;
+
             // Gift Certificates Hero Overlay (for Admin Editor controls)
             const gcOpacityPct = Math.max(40, Math.min(95, parseInt(window.siteData.giftCertHeroOpacity || heroObj.giftCertHeroOpacity, 10) || 78));
 
@@ -3646,6 +3664,9 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             }
             if (window.kpApplyHeaderBranding) {
                 window.kpApplyHeaderBranding(window.siteData, { cache: true });
+            }
+            if (window.kpApplyFeatures) {
+                window.kpApplyFeatures(window.siteData);
             }
 
             // Populate Website Editor form inputs

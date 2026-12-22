@@ -274,6 +274,7 @@
         }
         .sticky-save-status.is-dirty { color: #fbbf24; }
         .sticky-save-status.is-saved { color: #4ade80; }
+        .feature-dimmed, .tab-btn.is-dimmed { opacity: 0.45; filter: grayscale(0.35); transition: opacity 0.15s ease; }
 
         @media (max-width: 720px) {
             .admin-topbar { padding: 10px 12px; }
@@ -473,6 +474,19 @@
                     paymentsHeading: "Pay Your Invoice Online",
                     paymentsNote: "Pay securely online via Stripe.",
                     paymentsStripeUrl: ""
+                },
+                features: {
+                    rotatingPromo: !!isMainSite,
+                    giftCertificates: !!isMainSite,
+                    stripePayments: false,
+                    photoGallery: true,
+                    bookingButton: false,
+                    reviewsSection: true,
+                    estimateForm: true
+                },
+                booking: {
+                    label: "Book Now",
+                    url: ""
                 },
                 hero: {
                     heroWhite: "Quality Service.",
@@ -851,6 +865,14 @@
                     ? !!m.monetization.enablePayments
                     : !!m.enablePayments
             };
+            base.features = {
+                ...base.features,
+                ...(m.features || {})
+            };
+            base.booking = {
+                ...base.booking,
+                ...(m.booking || {})
+            };
             base.photoSliders = Array.isArray(m.photoSliders)
                 ? m.photoSliders.map((s, idx) => ({
                     id: String(s.id || `slider-${idx + 1}`),
@@ -1067,6 +1089,8 @@
                         ? !!cloudMon.enablePayments
                         : !!cloudDoc?.enablePayments
                 },
+                features: { ...base.features, ...(cloudDoc?.features || {}) },
+                booking: { ...base.booking, ...(cloudDoc?.booking || {}) },
                 hero: { ...base.hero, ...(cloudDoc?.hero || {}), sections: { ...base.hero.sections, ...(cloudDoc?.hero?.sections || {}) } },
                 seo: { ...base.seo, ...(cloudDoc?.seo || {}) },
                 promoSlides: Array.isArray(cloudDoc?.promoSlides) ? cloudDoc.promoSlides : [],
@@ -1105,8 +1129,14 @@
             const cleanData = stripBase64Images(JSON.parse(JSON.stringify(state.data)));
             state.data = cleanData;
             const mon = cleanData.monetization || {};
+            const feat = cleanData.features || (cleanData.features = {});
+            feat.giftCertificates = !!mon.enableGiftCertificates;
+            feat.stripePayments = !!mon.enablePayments;
             if (cleanData.hero && cleanData.hero.sections) {
                 cleanData.hero.sections.giftCertificates = !!mon.enableGiftCertificates;
+                cleanData.hero.sections.promoSlider = feat.rotatingPromo !== false;
+                cleanData.hero.sections.featuredProjects = feat.photoGallery !== false;
+                cleanData.hero.sections.reviews = feat.reviewsSection !== false;
             }
 
             if (site.id === DEFAULT_SITE.id) {
@@ -1429,7 +1459,20 @@
             return s.key !== col ? "⇅" : (s.dir === "asc" ? "▲" : "▼");
         }
 
+        function applyFeatureTabDimming() {
+            const f = state.data.features || {};
+            const setTabDim = (tabName, enabled) => {
+                const btn = document.querySelector(`.tab-btn[data-tab="${tabName}"]`);
+                if (btn) btn.classList.toggle("is-dimmed", enabled === false);
+            };
+            setTabDim("promo", f.rotatingPromo !== false);
+            setTabDim("sliders", f.photoGallery !== false);
+            setTabDim("gallery", f.photoGallery !== false);
+            setTabDim("monetization", !!(f.giftCertificates || f.stripePayments));
+        }
+
         function renderActiveTab() {
+            applyFeatureTabDimming();
             const tab = state.activeTab;
             if (tab === "overview") return renderOverviewTab();
             if (tab === "branding") return renderBrandingTab();
@@ -1445,10 +1488,24 @@
         function renderOverviewTab() {
             const site = getActiveSite();
             const d = state.data;
+            const defaults = createEmptySiteData(state.activeSiteId === DEFAULT_SITE.id);
+            const f = d.features || (d.features = { ...defaults.features });
+            const booking = d.booking || (d.booking = { ...defaults.booking });
+            const mon = d.monetization || (d.monetization = { ...defaults.monetization });
             const liveUrl = site.domain ? (site.domain.startsWith("http") ? site.domain : `https://${site.domain}`) : "/";
+            const featureDefs = [
+                ["rotatingPromo", "Rotating Promo Slides", "Hero & seasonal promo banner carousel"],
+                ["giftCertificates", "Gift Certificates", "Gift card promo, section & nav links"],
+                ["stripePayments", "Stripe Payments", "Pay Deposit / Invoice section & Stripe links"],
+                ["photoGallery", "Photo Gallery & Sliders", "Gallery grid, photo sliders & nav link"],
+                ["bookingButton", "External \"Book Now\" Button", "Scheduling app link in nav & hero"],
+                ["reviewsSection", "Reviews Section", "Customer testimonials & Google reviews"],
+                ["estimateForm", "Estimate / Quote Form", "Free estimate CTAs & quote form"]
+            ];
+
             mount.innerHTML = `
                 <div class="panel-header">
-                    <h2>Overview &amp; Client Notes — ${esc(site.name)}</h2>
+                    <h2>Overview &amp; Site Features — ${esc(site.name)}</h2>
                     <div class="panel-header-actions">
                         <a href="${esc(liveUrl)}" target="_blank" rel="noopener" class="btn btn-blue">Open Live Site ↗</a>
                         ${renderSaveBtnHtml()}
@@ -1460,6 +1517,28 @@
                     <div class="stat-box"><div class="stat-num">${d.gallery.length}</div><div class="stat-label">Gallery Photos</div></div>
                     <div class="stat-box"><div class="stat-num">${d.services.length}</div><div class="stat-label">Services</div></div>
                     <div class="stat-box"><div class="stat-num">${d.reviews.length}</div><div class="stat-label">Google Reviews</div></div>
+                </div>
+                <div class="section-card">
+                    <h3>Site Features (On/Off)</h3>
+                    <p style="margin:0 0 12px 0;font-size:0.82rem;color:var(--muted);">Toggle features on or off for this website. Disabled features automatically hide matching sections &amp; nav links on the live site and dim their editor controls.</p>
+                    <div class="grid-2">
+                        ${featureDefs.map(([key, title, desc]) => `
+                            <label class="toggle-row" style="align-items:flex-start;gap:10px;">
+                                <div>
+                                    <div style="font-weight:800;color:#fff;">${title}</div>
+                                    <div style="font-size:0.74rem;color:var(--muted);">${desc}</div>
+                                </div>
+                                <input type="checkbox" data-feature-toggle="${key}" ${f[key] ? "checked" : ""}>
+                            </label>
+                        `).join("")}
+                    </div>
+                    <details id="ov-booking-details" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);" class="${f.bookingButton ? "" : "feature-dimmed"}" ${f.bookingButton ? "open" : ""}>
+                        <summary style="cursor:pointer;font-weight:800;font-size:0.88rem;color:#fff;margin-bottom:8px;">📅 External "Book Now" Scheduling Link</summary>
+                        <div class="grid-2" style="margin-top:8px;">
+                            <div class="field-group" style="margin-bottom:0;"><label for="ov-booking-label">Button Label</label><input id="ov-booking-label" class="form-control" value="${esc(booking.label || "Book Now")}" placeholder="Book Now"></div>
+                            <div class="field-group" style="margin-bottom:0;"><label for="ov-booking-url">Scheduling URL</label><input id="ov-booking-url" class="form-control" value="${esc(booking.url || "")}" placeholder="https://calendly.com/... or https://squareup.com/..."></div>
+                        </div>
+                    </details>
                 </div>
                 <div class="section-card">
                     <h3>Client Status &amp; Internal Notes (Private)</h3>
@@ -1483,7 +1562,39 @@
                     </div>
                 </div>
             `;
+
+            document.querySelectorAll("[data-feature-toggle]").forEach((cb) => {
+                cb.addEventListener("change", () => {
+                    const key = cb.getAttribute("data-feature-toggle");
+                    f[key] = cb.checked;
+                    if (key === "giftCertificates") {
+                        mon.enableGiftCertificates = cb.checked;
+                        if (d.hero?.sections) d.hero.sections.giftCertificates = cb.checked;
+                    }
+                    if (key === "stripePayments") mon.enablePayments = cb.checked;
+                    if (key === "rotatingPromo" && d.hero?.sections) d.hero.sections.promoSlider = cb.checked;
+                    if (key === "photoGallery" && d.hero?.sections) d.hero.sections.featuredProjects = cb.checked;
+                    if (key === "reviewsSection" && d.hero?.sections) d.hero.sections.reviews = cb.checked;
+                    if (key === "bookingButton") {
+                        const det = document.getElementById("ov-booking-details");
+                        if (det) {
+                            det.classList.toggle("feature-dimmed", !cb.checked);
+                            det.open = cb.checked;
+                        }
+                    }
+                    applyFeatureTabDimming();
+                    markDirty(true);
+                });
+            });
+
             bindSaveBtn(() => {
+                document.querySelectorAll("[data-feature-toggle]").forEach((cb) => {
+                    f[cb.getAttribute("data-feature-toggle")] = cb.checked;
+                });
+                mon.enableGiftCertificates = !!f.giftCertificates;
+                mon.enablePayments = !!f.stripePayments;
+                booking.label = document.getElementById("ov-booking-label").value.trim() || "Book Now";
+                booking.url = document.getElementById("ov-booking-url").value.trim();
                 d.overview.status = document.getElementById("ov-status").value;
                 d.overview.clientNotes = document.getElementById("ov-notes").value;
                 site.status = d.overview.status;
@@ -2029,44 +2140,67 @@
         function renderMonetizationTab() {
             const defaults = createEmptySiteData(state.activeSiteId === DEFAULT_SITE.id).monetization;
             const mon = state.data.monetization || (state.data.monetization = { ...defaults });
+            const feat = state.data.features || (state.data.features = createEmptySiteData(state.activeSiteId === DEFAULT_SITE.id).features);
+            const gcOn = !!(mon.enableGiftCertificates ?? feat.giftCertificates);
+            const payOn = !!(mon.enablePayments ?? feat.stripePayments);
             mount.innerHTML = `
                 <div class="panel-header">
                     <h2>Payments &amp; Gift Cards</h2>
                     <div class="panel-header-actions">${renderSaveBtnHtml()}</div>
                 </div>
-                <details class="section-card" open>
-                    <summary style="cursor:pointer;font-weight:900;font-size:1rem;color:#fff;margin-bottom:12px;">🎁 Gift Certificates</summary>
+                <div class="section-card">
                     <label class="toggle-row" style="margin-bottom: 12px;">
-                        <span>Enable Gift Certificates Section (<code>enableGiftCertificates</code>)</span>
-                        <input type="checkbox" id="mon-gc-on" ${mon.enableGiftCertificates ? "checked" : ""}>
+                        <span>🎁 Enable Gift Certificates Section (<code>enableGiftCertificates</code>)</span>
+                        <input type="checkbox" id="mon-gc-on" ${gcOn ? "checked" : ""}>
                     </label>
-                    <div class="field-group"><label for="mon-gc-heading">Gift Certificates Heading</label><input id="mon-gc-heading" class="form-control" value="${esc(mon.giftCertHeading || "")}" placeholder="Give the Gift of a Freshly Painted Home"></div>
-                    <div class="field-group"><label for="mon-gc-copy">Gift Certificates Copy</label><textarea id="mon-gc-copy" class="form-control" rows="3">${esc(mon.giftCertCopy || "")}</textarea></div>
-                    <div class="field-group" style="margin-bottom:0;">
-                        <label for="mon-gc-urls">Stripe Gift Card URL(s) (one per line)</label>
-                        <textarea id="mon-gc-urls" class="form-control" rows="3" placeholder="https://buy.stripe.com/...">${esc(mon.giftCertStripeUrls || "")}</textarea>
+                    <div id="mon-gc-fields" class="${gcOn ? "" : "feature-dimmed"}" ${gcOn ? "" : "hidden"}>
+                        <div class="field-group"><label for="mon-gc-heading">Gift Certificates Heading</label><input id="mon-gc-heading" class="form-control" value="${esc(mon.giftCertHeading || "")}" placeholder="Give the Gift of a Freshly Painted Home"></div>
+                        <div class="field-group"><label for="mon-gc-copy">Gift Certificates Copy</label><textarea id="mon-gc-copy" class="form-control" rows="3">${esc(mon.giftCertCopy || "")}</textarea></div>
+                        <div class="field-group" style="margin-bottom:0;">
+                            <label for="mon-gc-urls">Stripe Gift Card URL(s) (one per line)</label>
+                            <textarea id="mon-gc-urls" class="form-control" rows="3" placeholder="https://buy.stripe.com/...">${esc(mon.giftCertStripeUrls || "")}</textarea>
+                        </div>
                     </div>
-                </details>
-                <details class="section-card" open>
-                    <summary style="cursor:pointer;font-weight:900;font-size:1rem;color:#fff;margin-bottom:12px;">💳 Online Payments (Stripe)</summary>
+                </div>
+                <div class="section-card">
                     <label class="toggle-row" style="margin-bottom: 12px;">
-                        <span>Enable Online Payments Section (<code>enablePayments</code>)</span>
-                        <input type="checkbox" id="mon-pay-on" ${mon.enablePayments ? "checked" : ""}>
+                        <span>💳 Enable Online Payments Section (<code>enablePayments</code>)</span>
+                        <input type="checkbox" id="mon-pay-on" ${payOn ? "checked" : ""}>
                     </label>
-                    <div class="field-group"><label for="mon-pay-heading">Payments Section Heading</label><input id="mon-pay-heading" class="form-control" value="${esc(mon.paymentsHeading || "")}" placeholder="Pay Your Invoice Online"></div>
-                    <div class="field-group"><label for="mon-pay-note">Payments Note / Instructions</label><textarea id="mon-pay-note" class="form-control" rows="3">${esc(mon.paymentsNote || "")}</textarea></div>
-                    <div class="field-group" style="margin-bottom:0;">
-                        <label for="mon-pay-url">Stripe Payment Link URL(s)</label>
-                        <input id="mon-pay-url" class="form-control" value="${esc(mon.paymentsStripeUrl || "")}" placeholder="https://buy.stripe.com/...">
+                    <div id="mon-pay-fields" class="${payOn ? "" : "feature-dimmed"}" ${payOn ? "" : "hidden"}>
+                        <div class="field-group"><label for="mon-pay-heading">Payments Section Heading</label><input id="mon-pay-heading" class="form-control" value="${esc(mon.paymentsHeading || "")}" placeholder="Pay Your Invoice Online"></div>
+                        <div class="field-group"><label for="mon-pay-note">Payments Note / Instructions</label><textarea id="mon-pay-note" class="form-control" rows="3">${esc(mon.paymentsNote || "")}</textarea></div>
+                        <div class="field-group" style="margin-bottom:0;">
+                            <label for="mon-pay-url">Stripe Payment Link URL(s)</label>
+                            <input id="mon-pay-url" class="form-control" value="${esc(mon.paymentsStripeUrl || "")}" placeholder="https://buy.stripe.com/...">
+                        </div>
                     </div>
-                </details>
+                </div>
             `;
+            document.getElementById("mon-gc-on").addEventListener("change", (e) => {
+                const on = e.target.checked;
+                mon.enableGiftCertificates = on;
+                feat.giftCertificates = on;
+                const box = document.getElementById("mon-gc-fields");
+                if (box) { box.hidden = !on; box.classList.toggle("feature-dimmed", !on); }
+                applyFeatureTabDimming();
+            });
+            document.getElementById("mon-pay-on").addEventListener("change", (e) => {
+                const on = e.target.checked;
+                mon.enablePayments = on;
+                feat.stripePayments = on;
+                const box = document.getElementById("mon-pay-fields");
+                if (box) { box.hidden = !on; box.classList.toggle("feature-dimmed", !on); }
+                applyFeatureTabDimming();
+            });
             bindSaveBtn(() => {
                 mon.enableGiftCertificates = document.getElementById("mon-gc-on").checked;
+                feat.giftCertificates = mon.enableGiftCertificates;
                 mon.giftCertHeading = document.getElementById("mon-gc-heading").value.trim();
                 mon.giftCertCopy = document.getElementById("mon-gc-copy").value.trim();
                 mon.giftCertStripeUrls = document.getElementById("mon-gc-urls").value.trim();
                 mon.enablePayments = document.getElementById("mon-pay-on").checked;
+                feat.stripePayments = mon.enablePayments;
                 mon.paymentsHeading = document.getElementById("mon-pay-heading").value.trim();
                 mon.paymentsNote = document.getElementById("mon-pay-note").value.trim();
                 mon.paymentsStripeUrl = document.getElementById("mon-pay-url").value.trim();
