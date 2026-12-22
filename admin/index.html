@@ -2731,7 +2731,6 @@
                 <div class="panel-header">
                     <h2>Sales Site Controls</h2>
                     <div class="panel-header-actions">
-                        <button type="button" id="btn-sync-branding-all" class="btn btn-blue btn-sm">🔁 Push Logo, Icon &amp; Colors to All Sites</button>
                         ${renderSaveBtnHtml()}
                     </div>
                 </div>
@@ -2881,50 +2880,7 @@
                 });
             });
 
-            document.getElementById("btn-sync-branding-all")?.addEventListener("click", async () => {
-                const targets = (state.sites || []).filter((s) => s.id && s.id !== DEFAULT_SITE.id);
-                if (!targets.length) {
-                    showToast("No client sites in sites/ to sync.");
-                    return;
-                }
-                if (!confirm(`Push current Logo, Square Icon, and Theme Colors to ${targets.length} site(s) in Firestore?`)) return;
-                const b = state.data.branding || {};
-                const t = state.data.theme || {};
-                const sharedBranding = {
-                    logoUrl: resolveAssetUrl(b.logoUrl || ""),
-                    faviconUrl: resolveAssetUrl(b.faviconUrl || b.logoUrl || ""),
-                    colorPrimary: b.colorPrimary || t.primaryColor || "",
-                    colorAccent: b.colorAccent || t.accentColor || "",
-                    colorBg: b.colorBg || t.bgColor || ""
-                };
-                const sharedTheme = {
-                    primaryColor: t.primaryColor || sharedBranding.colorPrimary,
-                    accentColor: t.accentColor || sharedBranding.colorAccent,
-                    accentHover: t.accentHover || "",
-                    bgColor: t.bgColor || sharedBranding.colorBg,
-                    cardColor: t.cardColor || "",
-                    textColor: t.textColor || "",
-                    mutedColor: t.mutedColor || "",
-                    buttonRadius: t.buttonRadius || "10px",
-                    buttonStyle: t.buttonStyle || "solid"
-                };
-                let okCount = 0;
-                for (const s of targets) {
-                    try {
-                        await setDoc(doc(db, "sites", s.id), {
-                            branding: sharedBranding,
-                            theme: sharedTheme,
-                            updatedAt: nowIso()
-                        }, { merge: true });
-                        okCount++;
-                    } catch (err) {
-                        console.warn("Sync failed for", s.id, err);
-                    }
-                }
-                showToast(`Synced branding & icon to ${okCount} / ${targets.length} site(s)`);
-            });
-
-            const parseLines = (raw, mapper) =>
+const parseLines = (raw, mapper) =>
                 String(raw || "")
                     .split("\n")
                     .map((line) => line.trim())
