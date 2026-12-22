@@ -8,6 +8,7 @@
     <meta property="og:title" content="Gift Certificates | Krueger Painting">
     <meta property="og:description" content="Give the gift of a freshly painted home. Official $250, $500, and $1,000 Krueger Painting gift certificates with fast online Stripe checkout.">
     <link rel="stylesheet" href="/styles.css">
+    <script>(function(){try{var t=JSON.parse(localStorage.getItem("kp_site_theme_v1")||"null");if(!t)return;var r=document.documentElement.style;if(t.primary)r.setProperty("--primary",t.primary);if(t.accentHover){r.setProperty("--accent-hover",t.accentHover);r.setProperty("--accent-blue",t.accentHover)}if(t.bg)r.setProperty("--bg",t.bg);if(t.cardBg)r.setProperty("--card-bg",t.cardBg);if(t.text)r.setProperty("--text",t.text);if(t.textMuted)r.setProperty("--text-muted",t.textMuted);if(t.borderColor)r.setProperty("--border-color",t.borderColor);if(t.btnRadius)r.setProperty("--btn-radius",t.btnRadius)}catch(e){}})();</script>
     <style>
         :root {
             --primary-hover: #ffe066;
@@ -697,8 +698,10 @@
             // 4) Built-in solid dark charcoal fallback (CSS default)
             const chosenRaw =
                 (cloudSite && String(cloudSite.giftCertHeroBg || "").trim()) ||
+                (cloudSite && cloudSite.hero && String(cloudSite.hero.giftCertHeroBg || "").trim()) ||
                 (cmsConfig && String(cmsConfig.hero_image || "").trim()) ||
                 (cloudSite && String(cloudSite.heroBg || "").trim()) ||
+                (cloudSite && cloudSite.hero && String(cloudSite.hero.heroBg || "").trim()) ||
                 "/images/hero-bg.svg";
 
             const resolvedBg = resolveAssetUrl(chosenRaw);

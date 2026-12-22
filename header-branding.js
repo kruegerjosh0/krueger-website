@@ -1,11 +1,80 @@
 (function () {
-    const CACHE_KEY = "kp_site_branding_v1";
+    const BRANDING_CACHE_KEY = "kp_site_branding_v1";
+    const THEME_CACHE_KEY = "kp_site_theme_v1";
+    const DEFAULT_FONT_STACK = 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
 
     function resolveAssetUrl(rawUrl) {
         const url = String(rawUrl || "").trim();
         if (!url) return "";
         if (/^(https?:|data:|blob:|\/)/i.test(url)) return url;
         return "/" + url.replace(/^\.?\//, "");
+    }
+
+    function pickString() {
+        for (let i = 0; i < arguments.length; i++) {
+            const v = arguments[i];
+            if (typeof v === "string" && v.trim()) return v.trim();
+        }
+        return "";
+    }
+
+    function buildFontStack(fontName) {
+        const clean = String(fontName || "").trim();
+        if (!clean || /^system-ui/i.test(clean)) return DEFAULT_FONT_STACK;
+        const safe = clean.replace(/["']/g, "");
+        return `"${safe}", ${DEFAULT_FONT_STACK}`;
+    }
+
+    function extractThemeTokens(siteData) {
+        const d = (siteData && typeof siteData === "object") ? siteData : {};
+        const t = (d.theme && typeof d.theme === "object") ? d.theme : {};
+        const b = (d.branding && typeof d.branding === "object") ? d.branding : {};
+
+        return {
+            primary: pickString(t.accentColor, b.colorPrimary, d.primaryColor),
+            accentHover: pickString(t.accentHover, b.colorAccent),
+            bg: pickString(t.bgColor, b.colorBg),
+            cardBg: pickString(t.cardColor),
+            text: pickString(t.textColor),
+            textMuted: pickString(t.mutedColor),
+            borderColor: pickString(t.borderColor, d.borderColor),
+            btnRadius: pickString(t.buttonRadius),
+            buttonStyle: pickString(t.buttonStyle),
+            headingFont: pickString(t.headingFont),
+            bodyFont: pickString(t.bodyFont)
+        };
+    }
+
+    function applyThemeTokens(tokens) {
+        if (!tokens || typeof tokens !== "object") return;
+        const root = document.documentElement;
+        if (tokens.primary) root.style.setProperty("--primary", tokens.primary);
+        if (tokens.accentHover) {
+            root.style.setProperty("--accent-hover", tokens.accentHover);
+            root.style.setProperty("--accent-blue", tokens.accentHover);
+        }
+        if (tokens.bg) root.style.setProperty("--bg", tokens.bg);
+        if (tokens.cardBg) root.style.setProperty("--card-bg", tokens.cardBg);
+        if (tokens.text) root.style.setProperty("--text", tokens.text);
+        if (tokens.textMuted) root.style.setProperty("--text-muted", tokens.textMuted);
+        if (tokens.borderColor) root.style.setProperty("--border-color", tokens.borderColor);
+        if (tokens.btnRadius) root.style.setProperty("--btn-radius", tokens.btnRadius);
+        if (tokens.bodyFont) root.style.setProperty("--font-body", buildFontStack(tokens.bodyFont));
+        if (tokens.headingFont) root.style.setProperty("--font-heading", buildFontStack(tokens.headingFont));
+        if (tokens.buttonStyle) root.dataset.buttonStyle = tokens.buttonStyle;
+    }
+
+    function applyTheme(siteData, opts) {
+        if (!siteData || typeof siteData !== "object") return;
+        const tokens = extractThemeTokens(siteData);
+        applyThemeTokens(tokens);
+        if (opts && opts.cache) {
+            try {
+                localStorage.setItem(THEME_CACHE_KEY, JSON.stringify(tokens));
+            } catch (e) {
+                // Ignore storage quota or private browsing errors
+            }
+        }
     }
 
     function applyLogo(logoUrl) {
@@ -30,15 +99,19 @@
 
     function applyBranding(siteData, opts) {
         if (!siteData || typeof siteData !== "object") return;
+        const b = (siteData.branding && typeof siteData.branding === "object") ? siteData.branding : {};
 
-        if ("logoUrl" in siteData) {
-            applyLogo(siteData.logoUrl);
+        applyTheme(siteData, opts);
+
+        const logoUrl = pickString(siteData.logoUrl, b.logoUrl);
+        if ("logoUrl" in siteData || "logoUrl" in b) {
+            applyLogo(logoUrl);
         }
 
-        if (siteData.phone) {
-            const telDigits = String(siteData.phone).replace(/\D/g, "") || siteData.phone;
+        const phone = pickString(siteData.phone, b.phone);
+        if (phone) {
             const phoneLink = document.getElementById("header-phone-link");
-            if (phoneLink) phoneLink.href = "tel:" + telDigits;
+            if (phoneLink) phoneLink.href = "tel:" + phone;
 
             const smsLink = document.getElementById("header-sms-link");
             if (smsLink) {
@@ -46,21 +119,24 @@
                 const body = isGiftPage
                     ? "Hi!%20I%20have%20a%20question%20about%20a%20Krueger%20Painting%20Gift%20Certificate."
                     : "Hi!%20I'm%20interested%20in%20getting%20a%20free%20estimate%20for%20a%20painting%20project.";
-                smsLink.href = "sms:" + telDigits + "?body=" + body;
+                smsLink.href = "sms:" + phone + "?body=" + body;
             }
 
             const footerPhone = document.getElementById("footer-phone-text");
             if (footerPhone) {
-                footerPhone.textContent = "📞 Call " + siteData.phone;
+                const telDigits = phone.replace(/[^\d+]/g, "") || phone;
+                footerPhone.textContent = "📞 Call " + phone;
                 footerPhone.href = "tel:" + telDigits;
             }
         }
 
         const banner = document.getElementById("header-announcement-banner");
         const bannerWrap = banner ? banner.closest(".header-center-banner") : null;
-        if (banner && ("bannerActive" in siteData || "bannerText" in siteData)) {
-            if (siteData.bannerActive && siteData.bannerText) {
-                banner.textContent = siteData.bannerText;
+        const bannerActive = ("bannerActive" in siteData) ? !!siteData.bannerActive : !!b.bannerActive;
+        const bannerText = pickString(siteData.bannerText, b.bannerText);
+        if (banner && ("bannerActive" in siteData || "bannerText" in siteData || "bannerActive" in b || "bannerText" in b)) {
+            if (bannerActive && bannerText) {
+                banner.textContent = bannerText;
                 banner.style.display = "block";
                 if (bannerWrap) bannerWrap.classList.add("has-banner");
             } else {
@@ -72,13 +148,13 @@
         if (opts && opts.cache) {
             try {
                 const payload = {
-                    logoUrl: siteData.logoUrl || "",
-                    bizName: siteData.bizName || "",
-                    phone: siteData.phone || "",
-                    bannerActive: !!siteData.bannerActive,
-                    bannerText: siteData.bannerText || ""
+                    logoUrl: logoUrl,
+                    bizName: pickString(siteData.bizName, b.bizName),
+                    phone: phone,
+                    bannerActive: bannerActive,
+                    bannerText: bannerText
                 };
-                localStorage.setItem(CACHE_KEY, JSON.stringify(payload));
+                localStorage.setItem(BRANDING_CACHE_KEY, JSON.stringify(payload));
             } catch (e) {
                 // Ignore storage quota or private browsing errors
             }
@@ -156,11 +232,20 @@
     }
 
     window.kpResolveAssetUrl = resolveAssetUrl;
+    window.kpApplyTheme = applyTheme;
     window.kpApplyHeaderBranding = applyBranding;
 
-    // Apply cached branding synchronously right after <header> is parsed
+    // Apply cached theme & branding synchronously right after <header> is parsed
     try {
-        const raw = localStorage.getItem(CACHE_KEY);
+        const rawTheme = localStorage.getItem(THEME_CACHE_KEY);
+        if (rawTheme) {
+            applyThemeTokens(JSON.parse(rawTheme));
+        }
+    } catch (e) {
+        // Ignore invalid cache
+    }
+    try {
+        const raw = localStorage.getItem(BRANDING_CACHE_KEY);
         if (raw) {
             const cached = JSON.parse(raw);
             applyBranding(cached, { cache: false });
