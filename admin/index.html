@@ -565,7 +565,8 @@
                     heading: "",
                     sub: ""
                 },
-                steps: []
+                steps: [],
+                showcaseSlides: []
             };
         }
 
@@ -1525,7 +1526,8 @@
                     addons: Array.isArray(cloudDoc?.pricing?.addons) ? cloudDoc.pricing.addons : []
                 },
                 process: { ...base.process, ...(cloudDoc?.process || {}) },
-                steps: Array.isArray(cloudDoc?.steps) ? cloudDoc.steps : []
+                steps: Array.isArray(cloudDoc?.steps) ? cloudDoc.steps : [],
+                showcaseSlides: Array.isArray(cloudDoc?.showcaseSlides) ? cloudDoc.showcaseSlides : []
             };
             markDirty(false);
             renderActiveTab();
@@ -2614,13 +2616,14 @@
             });
         }
 
-        // TAB: SALES SITE (hero.proof, featuredDemos, templatesSection, pricing, process, steps)
+        // TAB: SALES SITE (hero.proof, featuredDemos, templatesSection, pricing, process, steps, showcaseSlides)
         function renderSalesSiteTab() {
             const d = state.data;
             const h = d.hero || (d.hero = {});
             const ts = d.templatesSection || (d.templatesSection = { heading: "", sub: "" });
             const pr = d.pricing || (d.pricing = { heading: "", sub: "", note: "", addonsHeading: "", addonsSub: "", tiers: [], addons: [] });
             const proc = d.process || (d.process = { heading: "", sub: "" });
+            const slides = Array.isArray(d.showcaseSlides) ? d.showcaseSlides : (d.showcaseSlides = []);
 
             const proofText = (Array.isArray(h.proof) ? h.proof : [])
                 .map((x) => `${x.value || ""} | ${x.label || ""}`)
@@ -2640,11 +2643,63 @@
 
             const tiersJson = JSON.stringify(Array.isArray(pr.tiers) ? pr.tiers : [], null, 2);
 
+            const slidesHtml = slides.length
+                ? slides.map((s, idx) => `
+                    <div class="item-card" data-slide-idx="${idx}" style="background:#111317;">
+                        <div class="item-card-top">
+                            <strong style="color:var(--primary);font-size:0.86rem;">Layout #${idx + 1}: ${esc(s.label || "Untitled Layout")}</strong>
+                            <div style="display:flex;gap:6px;">
+                                <button type="button" class="btn btn-dark btn-sm" data-slide-move="up" data-idx="${idx}" ${idx === 0 ? "disabled" : ""}>▲</button>
+                                <button type="button" class="btn btn-dark btn-sm" data-slide-move="down" data-idx="${idx}" ${idx === slides.length - 1 ? "disabled" : ""}>▼</button>
+                                <button type="button" class="btn btn-danger btn-sm" data-slide-del="${idx}">Delete</button>
+                            </div>
+                        </div>
+                        <div class="grid-2">
+                            <div class="field-group" style="margin-bottom:0;">
+                                <label>Label (shown on button)</label>
+                                <input class="form-control" data-slide-field="label" data-idx="${idx}" value="${esc(s.label || "")}" placeholder="e.g., Bold Trade">
+                            </div>
+                            <div class="field-group" style="margin-bottom:0;">
+                                <label>Trade / Industry</label>
+                                <input class="form-control" data-slide-field="trade" data-idx="${idx}" value="${esc(s.trade || "")}" placeholder="e.g., Plumbing">
+                            </div>
+                        </div>
+                        <div class="field-group" style="margin-bottom:0;">
+                            <label>Screenshot URL (Cloudinary)</label>
+                            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                                ${s.screenshotUrl ? `<img src="${esc(s.screenshotUrl)}" alt="Preview" style="width:64px;height:40px;object-fit:cover;border-radius:6px;border:1px solid var(--border);">` : ""}
+                                <input class="form-control" style="flex:1;" data-slide-field="screenshotUrl" data-idx="${idx}" value="${esc(s.screenshotUrl || "")}" placeholder="https://res.cloudinary.com/...">
+                                <label class="btn btn-dark btn-sm" style="cursor:pointer;margin:0;">📸 Upload<input type="file" data-slide-upload="${idx}" accept="image/jpeg,image/png,image/webp" hidden></label>
+                            </div>
+                        </div>
+                        <div class="grid-2">
+                            <div class="field-group" style="margin-bottom:0;">
+                                <label>Live Demo URL</label>
+                                <input class="form-control" data-slide-field="demoUrl" data-idx="${idx}" value="${esc(s.demoUrl || "")}" placeholder="https://kruegerjosh0.github.io/...">
+                            </div>
+                            <div class="field-group" style="margin-bottom:0;">
+                                <label>Short Description</label>
+                                <input class="form-control" data-slide-field="description" data-idx="${idx}" value="${esc(s.description || "")}" placeholder="High-contrast dispatch layout for trades">
+                            </div>
+                        </div>
+                    </div>
+                `).join("")
+                : `<div style="padding:18px;text-align:center;color:var(--muted);border:1px dashed var(--border);border-radius:8px;font-size:0.84rem;">No showcase layouts yet. Click <strong>+ Add Layout Slide</strong> to add your first hero switcher slide.</div>`;
+
             mount.innerHTML = `
                 <div class="panel-header">
                     <h2>Sales Site Controls</h2>
                     <div class="panel-header-actions">${renderSaveBtnHtml()}</div>
                 </div>
+
+                <details class="section-card" open>
+                    <summary style="cursor:pointer;font-weight:900;font-size:1rem;color:#fff;margin-bottom:12px;">🖼️ Showcase / Live Layouts (Hero Switcher)</summary>
+                    <p style="margin:0 0 12px 0;font-size:0.82rem;color:var(--muted);">These slides power the interactive layout preview on your Krueger Web sales site. Saved to <code>sites/krueger-web</code> under <code>showcaseSlides</code>.</p>
+                    <div style="margin-bottom:12px;">
+                        <button type="button" id="btn-add-showcase-slide" class="btn btn-blue btn-sm">+ Add Layout Slide</button>
+                    </div>
+                    <div class="cards-list" id="showcase-slides-list">${slidesHtml}</div>
+                </details>
 
                 <details class="section-card" open>
                     <summary style="cursor:pointer;font-weight:900;font-size:1rem;color:#fff;margin-bottom:12px;">⚡ Hero Proof Stats</summary>
@@ -2711,6 +2766,77 @@
                 </details>
             `;
 
+            const syncSlidesFromDom = () => {
+                document.querySelectorAll("[data-slide-field]").forEach((el) => {
+                    const i = parseInt(el.getAttribute("data-idx"), 10);
+                    const field = el.getAttribute("data-slide-field");
+                    if (slides[i]) {
+                        slides[i][field] = field === "screenshotUrl" ? resolveAssetUrl(el.value) : el.value.trim();
+                    }
+                });
+            };
+
+            document.getElementById("btn-add-showcase-slide")?.addEventListener("click", () => {
+                syncSlidesFromDom();
+                slides.push({
+                    id: `slide-${Date.now()}`,
+                    label: "",
+                    trade: "",
+                    screenshotUrl: "",
+                    demoUrl: "",
+                    description: ""
+                });
+                markDirty(true);
+                renderSalesSiteTab();
+            });
+
+            document.querySelectorAll("[data-slide-del]").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    syncSlidesFromDom();
+                    const i = parseInt(btn.getAttribute("data-slide-del"), 10);
+                    if (!confirm(`Delete layout slide #${i + 1}?`)) return;
+                    slides.splice(i, 1);
+                    markDirty(true);
+                    renderSalesSiteTab();
+                });
+            });
+
+            document.querySelectorAll("[data-slide-move]").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    syncSlidesFromDom();
+                    const i = parseInt(btn.getAttribute("data-idx"), 10);
+                    const dir = btn.getAttribute("data-slide-move") === "up" ? -1 : 1;
+                    const target = i + dir;
+                    if (target < 0 || target >= slides.length) return;
+                    const [moved] = slides.splice(i, 1);
+                    slides.splice(target, 0, moved);
+                    markDirty(true);
+                    renderSalesSiteTab();
+                });
+            });
+
+            document.querySelectorAll("[data-slide-upload]").forEach((input) => {
+                input.addEventListener("change", async (e) => {
+                    const f = e.target.files?.[0];
+                    if (!f) return;
+                    const i = parseInt(input.getAttribute("data-slide-upload"), 10);
+                    showToast("Uploading layout screenshot to Cloudinary...");
+                    try {
+                        const secureUrl = await uploadImageToCloudinary(f);
+                        syncSlidesFromDom();
+                        if (slides[i]) slides[i].screenshotUrl = secureUrl;
+                        markDirty(true);
+                        renderSalesSiteTab();
+                        showToast("Screenshot uploaded — click Save & Publish All Changes");
+                    } catch (err) {
+                        console.error("Slide upload failed:", err);
+                        alert("Screenshot upload failed:\n" + (err?.message || err));
+                    } finally {
+                        input.value = "";
+                    }
+                });
+            });
+
             const parseLines = (raw, mapper) =>
                 String(raw || "")
                     .split("\n")
@@ -2719,6 +2845,9 @@
                     .map((line) => mapper(line.split("|").map((p) => p.trim())));
 
             bindSaveBtn(() => {
+                syncSlidesFromDom();
+                d.showcaseSlides = slides.filter((s) => s.label || s.screenshotUrl || s.demoUrl);
+
                 h.proof = parseLines(document.getElementById("ss-proof").value, ([value, label]) => ({
                     value: value || "",
                     label: label || ""
