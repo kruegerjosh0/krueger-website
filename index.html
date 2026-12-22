@@ -8,7 +8,8 @@
     <meta property="og:title" content="Krueger Painting | Professional Painting">
     <meta property="og:description" content="Interior and exterior painting, deck staining, drywall repair, and pressure washing serving Washington County and Southern Fond du Lac County, WI.">
     <link rel="stylesheet" href="/styles.css">
-    <script>(function(){try{var t=JSON.parse(localStorage.getItem("kp_site_theme_v1")||"null");if(!t)return;var r=document.documentElement.style;if(t.primary)r.setProperty("--primary",t.primary);if(t.accentHover){r.setProperty("--accent-hover",t.accentHover);r.setProperty("--accent-blue",t.accentHover)}if(t.bg)r.setProperty("--bg",t.bg);if(t.cardBg)r.setProperty("--card-bg",t.cardBg);if(t.text)r.setProperty("--text",t.text);if(t.textMuted)r.setProperty("--text-muted",t.textMuted);if(t.borderColor)r.setProperty("--border-color",t.borderColor);if(t.btnRadius)r.setProperty("--btn-radius",t.btnRadius)}catch(e){}})();</script>
+    <style>html{background:#111111;}body{transition:opacity 0.2s ease;}html.kp-prehydrate body{opacity:0;pointer-events:none;}</style>
+    <script>(function(){var key="siteData_mainSite";window.__kpSiteCacheKey=key;window.__kpRevealSite=function(){document.documentElement.classList.remove("kp-prehydrate")};var hasCache=false;try{var rawSite=localStorage.getItem(key);if(rawSite){var parsed=JSON.parse(rawSite);if(parsed&&typeof parsed==="object"){window.__kpCachedSiteData=parsed;hasCache=true}}}catch(e){}if(!hasCache){document.documentElement.classList.add("kp-prehydrate");setTimeout(window.__kpRevealSite,2000)}try{var t=JSON.parse(localStorage.getItem("kp_site_theme_v1")||"null");if(!t)return;var r=document.documentElement.style;if(t.primary)r.setProperty("--primary",t.primary);if(t.accentHover){r.setProperty("--accent-hover",t.accentHover);r.setProperty("--accent-blue",t.accentHover)}if(t.bg)r.setProperty("--bg",t.bg);if(t.cardBg)r.setProperty("--card-bg",t.cardBg);if(t.text)r.setProperty("--text",t.text);if(t.textMuted)r.setProperty("--text-muted",t.textMuted);if(t.borderColor)r.setProperty("--border-color",t.borderColor);if(t.btnRadius)r.setProperty("--btn-radius",t.btnRadius)}catch(e){}})();</script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -3327,57 +3328,73 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
         }
 
         async function fetchSiteData() {
-            const [manifestData, staticFaqs, staticPromoSlides] = await Promise.all([
-                loadStaticGalleryManifest(),
-                loadStaticFaqsManifest(),
-                loadStaticPromoSlidesManifest(),
-                (async () => {
-                    try {
-                        const [mainSnap, masterSnap] = await Promise.all([
-                            getDoc(doc(db, "content", "mainSite")),
-                            getDoc(doc(db, "sites", "krueger-painting", "content", "data")).catch(() => null)
-                        ]);
-                        if (mainSnap.exists()) {
-                            window.siteData = Object.assign({}, window.siteData, mainSnap.data());
+            try {
+                const [manifestData, staticFaqs, staticPromoSlides] = await Promise.all([
+                    loadStaticGalleryManifest(),
+                    loadStaticFaqsManifest(),
+                    loadStaticPromoSlidesManifest(),
+                    (async () => {
+                        try {
+                            const [mainSnap, masterSnap] = await Promise.all([
+                                getDoc(doc(db, "content", "mainSite")),
+                                getDoc(doc(db, "sites", "krueger-painting", "content", "data")).catch(() => null)
+                            ]);
+                            if (mainSnap.exists()) {
+                                window.siteData = Object.assign({}, window.siteData, mainSnap.data());
+                            }
+                            if (masterSnap && masterSnap.exists()) {
+                                const md = masterSnap.data();
+                                if (Array.isArray(md.promoSlides)) window.siteData.promoSlides = md.promoSlides;
+                                if (Array.isArray(md.faqs)) window.siteData.faqs = md.faqs;
+                                if (Array.isArray(md.services)) window.siteData.services = md.services;
+                            }
+                            try {
+                                localStorage.setItem(window.__kpSiteCacheKey || "siteData_mainSite", JSON.stringify(window.siteData));
+                            } catch (storageErr) {
+                                // Ignore storage quota or private browsing errors
+                            }
+                        } catch (e) {
+                            console.error("Cloud fetch error:", e);
                         }
-                        if (masterSnap && masterSnap.exists()) {
-                            const md = masterSnap.data();
-                            if (Array.isArray(md.promoSlides)) window.siteData.promoSlides = md.promoSlides;
-                            if (Array.isArray(md.faqs)) window.siteData.faqs = md.faqs;
-                            if (Array.isArray(md.services)) window.siteData.services = md.services;
-                        }
-                    } catch (e) {
-                        console.error("Cloud fetch error:", e);
-                    }
-                })()
-            ]);
-            window.manifestPhotos = Array.isArray(manifestData?.photos) ? manifestData.photos : [];
-            window.manifestAlbums = Array.isArray(manifestData?.albums) ? manifestData.albums : [];
-            window.manifestFeaturedPhotos = Array.isArray(manifestData?.featuredPhotos) ? manifestData.featuredPhotos : null;
-            window.manifestFaqs = Array.isArray(staticFaqs) ? staticFaqs : [];
-            window.manifestPromoSlides = Array.isArray(staticPromoSlides) ? staticPromoSlides : [];
-            if (!Array.isArray(window.siteData.faqs) || window.siteData.faqs.length === 0) {
-                window.siteData.faqs = window.manifestFaqs.map((f, idx) => ({
-                    id: String(f.id || `faq-${idx + 1}`),
-                    question: String(f.question || "").trim(),
-                    answer: String(f.answer || "").trim()
-                }));
+                    })()
+                ]);
+                window.manifestPhotos = Array.isArray(manifestData?.photos) ? manifestData.photos : [];
+                window.manifestAlbums = Array.isArray(manifestData?.albums) ? manifestData.albums : [];
+                window.manifestFeaturedPhotos = Array.isArray(manifestData?.featuredPhotos) ? manifestData.featuredPhotos : null;
+                window.manifestFaqs = Array.isArray(staticFaqs) ? staticFaqs : [];
+                window.manifestPromoSlides = Array.isArray(staticPromoSlides) ? staticPromoSlides : [];
+                if (!Array.isArray(window.siteData.faqs) || window.siteData.faqs.length === 0) {
+                    window.siteData.faqs = window.manifestFaqs.map((f, idx) => ({
+                        id: String(f.id || `faq-${idx + 1}`),
+                        question: String(f.question || "").trim(),
+                        answer: String(f.answer || "").trim()
+                    }));
+                }
+                if (!Array.isArray(window.siteData.promoSlides)) {
+                    window.siteData.promoSlides = window.manifestPromoSlides.map((s, idx) => ({
+                        id: String(s.id || `promo-${idx + 1}`),
+                        active: s.active !== false,
+                        badge: String(s.badge || "").trim(),
+                        headline: String(s.headline || "").trim(),
+                        subtext: String(s.subtext || "").trim(),
+                        ctaLabel: String(s.ctaLabel || "").trim(),
+                        ctaHref: String(s.ctaHref || "").trim(),
+                        imageUrl: String(s.imageUrl || "").trim(),
+                        overlayOpacity: Number.isFinite(Number(s.overlayOpacity)) ? Number(s.overlayOpacity) : 82
+                    }));
+                }
+                updateGithubConfigUI();
+                renderSite();
+                try {
+                    localStorage.setItem(window.__kpSiteCacheKey || "siteData_mainSite", JSON.stringify(window.siteData));
+                } catch (storageErr) {
+                    // Ignore storage quota or private browsing errors
+                }
+            } finally {
+                if (typeof window.__kpRevealSite === "function") {
+                    window.__kpRevealSite();
+                }
             }
-            if (!Array.isArray(window.siteData.promoSlides)) {
-                window.siteData.promoSlides = window.manifestPromoSlides.map((s, idx) => ({
-                    id: String(s.id || `promo-${idx + 1}`),
-                    active: s.active !== false,
-                    badge: String(s.badge || "").trim(),
-                    headline: String(s.headline || "").trim(),
-                    subtext: String(s.subtext || "").trim(),
-                    ctaLabel: String(s.ctaLabel || "").trim(),
-                    ctaHref: String(s.ctaHref || "").trim(),
-                    imageUrl: String(s.imageUrl || "").trim(),
-                    overlayOpacity: Number.isFinite(Number(s.overlayOpacity)) ? Number(s.overlayOpacity) : 82
-                }));
-            }
-            updateGithubConfigUI();
-            renderSite();
         }
 
         function sanitizeCloudImageUrl(url) {
@@ -6449,6 +6466,13 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                 cb.addEventListener('change', syncPillState);
                 syncPillState();
             });
+
+            if (window.__kpCachedSiteData && typeof window.__kpCachedSiteData === "object") {
+                window.siteData = Object.assign({}, window.siteData, window.__kpCachedSiteData);
+                if (typeof window.renderSite === "function") window.renderSite();
+                if (typeof window.renderSeasonalPromoSlider === "function") window.renderSeasonalPromoSlider(window.siteData);
+                if (typeof window.__kpRevealSite === "function") window.__kpRevealSite();
+            }
 
             fetchSiteData();
         });
