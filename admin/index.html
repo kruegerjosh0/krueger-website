@@ -399,6 +399,22 @@
                     <label for="new-site-domain">Domain</label>
                     <input type="text" id="new-site-domain" class="form-control" placeholder="e.g., acmeroofing.com" required>
                 </div>
+                <div class="field-group" id="new-site-preset-group">
+                    <label for="new-site-preset">Demo Trade Preset (Initial Placeholders)</label>
+                    <select id="new-site-preset" class="form-control">
+                        <option value="">Neutral Generic Blank</option>
+                        <option value="plumbing">Plumbing — Badger Pipe &amp; Drain Co.</option>
+                        <option value="electrical">Electrical — VoltLine Electric</option>
+                        <option value="hvac">HVAC — Four Seasons Comfort Air</option>
+                        <option value="cleaning">Cleaning — BrightSpace Commercial Cleaning</option>
+                        <option value="landscaping">Landscaping — GreenEdge Lawn &amp; Yard</option>
+                        <option value="roofing">Roofing — RidgeTop Roofing &amp; Gutters</option>
+                        <option value="handyman">Handyman — FixIt Right Home Repair</option>
+                        <option value="detailing">Auto Detailing — MirrorFinish Mobile Detail</option>
+                        <option value="salon">Salon / Beauty — Studio Glow Hair &amp; Nails</option>
+                        <option value="painting">Painting — PrimeCoat Painters</option>
+                    </select>
+                </div>
                 <div style="display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px;">
                     <button type="button" id="site-modal-cancel" class="btn btn-dark">Cancel</button>
                     <button type="submit" id="site-modal-submit" class="btn btn-primary">Create Site</button>
@@ -441,11 +457,11 @@
                     colorPrimary: "#2563EB",
                     colorAccent: "#38BDF8",
                     colorBg: "#0F172A",
-                    phone: "555-0199",
-                    email: "contact@example.com",
-                    address: "123 Main St, Anytown, USA 12345",
-                    serviceAreas: "Greater Metro Area & Surrounding Communities",
-                    facebookUrl: "",
+                    phone: "(555) 123-4567",
+                    email: "info@example.com",
+                    address: "123 Main St, Anytown, WI 53000",
+                    serviceAreas: "Greater Anytown & Surrounding Communities",
+                    facebookUrl: "https://facebook.com/example",
                     instagramUrl: "",
                     googleReviewUrl: "",
                     bannerActive: false,
@@ -526,6 +542,301 @@
                 services: [],
                 reviews: []
             };
+        }
+
+        const DEMO_TRADE_PRESETS = {
+            plumbing: {
+                label: "Plumbing",
+                bizName: "Badger Pipe & Drain Co.",
+                tagline: "Fast Leaks Fixed. Clean Work Guaranteed.",
+                primaryColor: "#0077b6",
+                accentColor: "#00b4d8",
+                bgColor: "#0d1b2a",
+                heroWhite: "Fast Leaks Fixed.",
+                heroYellow: "Clean Work Guaranteed.",
+                heroDesc: "Licensed residential and commercial plumbing, water heaters, drain cleaning, and leak detection with upfront pricing.",
+                primaryCtaLabel: "Call for Emergency Service",
+                secondaryCtaLabel: "Explore Plumbing Services",
+                services: [
+                    { title: "Leak Detection & Pipe Repair", icon: "🔧", description: "Fast diagnostics and durable copper or PEX pipe repairs." },
+                    { title: "Water Heater Installation", icon: "🔥", description: "Tank and tankless water heater replacements and tune-ups." },
+                    { title: "Drain Cleaning & Hydro-Jetting", icon: "🚿", description: "Clearing stubborn kitchen, bath, and main sewer line clogs." }
+                ]
+            },
+            electrical: {
+                label: "Electrical",
+                bizName: "VoltLine Electric",
+                tagline: "Safe Power Upgrades for Home & Shop.",
+                primaryColor: "#f59e0b",
+                accentColor: "#38bdf8",
+                bgColor: "#111827",
+                heroWhite: "Safe Power Upgrades",
+                heroYellow: "for Home & Shop.",
+                heroDesc: "Code-compliant panel upgrades, EV charger installs, recessed lighting, and troubleshooting by licensed electricians.",
+                primaryCtaLabel: "Request Electrical Quote",
+                secondaryCtaLabel: "View Electrical Services",
+                services: [
+                    { title: "200A Panel Upgrades", icon: "⚡", description: "Modern breaker panels and whole-home surge protection." },
+                    { title: "EV Charger Installation", icon: "🔌", description: "Level 2 home and garage EV charging stations." },
+                    { title: "Lighting & Rewiring", icon: "💡", description: "Recessed LEDs, ceiling fans, outlets, and safety inspections." }
+                ]
+            },
+            hvac: {
+                label: "HVAC",
+                bizName: "Four Seasons Comfort Air",
+                tagline: "Heating & Cooling Done Right Year-Round.",
+                primaryColor: "#ef4444",
+                accentColor: "#3b82f6",
+                bgColor: "#0f172a",
+                heroWhite: "Heating & Cooling",
+                heroYellow: "Done Right Year-Round.",
+                heroDesc: "High-efficiency furnace installs, AC tune-ups, heat pumps, and 24/7 seasonal comfort repair.",
+                primaryCtaLabel: "Schedule HVAC Service",
+                secondaryCtaLabel: "View Heating & Cooling",
+                services: [
+                    { title: "Furnace Repair & Install", icon: "🔥", description: "Reliable winter heating service and high-efficiency replacements." },
+                    { title: "Air Conditioning & Heat Pumps", icon: "❄️", description: "Seasonal AC tune-ups, diagnostics, and quiet new units." },
+                    { title: "Ductwork & Air Quality", icon: "🌬️", description: "Air filtration, humidifiers, and balanced airflow." }
+                ]
+            },
+            cleaning: {
+                label: "Cleaning",
+                bizName: "BrightSpace Commercial Cleaning",
+                tagline: "Spotless Offices. Reliable Night Crews.",
+                primaryColor: "#10b981",
+                accentColor: "#22d3ee",
+                bgColor: "#0b132b",
+                heroWhite: "Spotless Offices.",
+                heroYellow: "Reliable Night Crews.",
+                heroDesc: "Consistent janitorial care, medical-grade disinfecting, and floor maintenance tailored to your facility schedule.",
+                primaryCtaLabel: "Get a Cleaning Proposal",
+                secondaryCtaLabel: "See Cleaning Plans",
+                services: [
+                    { title: "Nightly Office Janitorial", icon: "🧹", description: "Restrooms, breakrooms, desks, and trash removal on schedule." },
+                    { title: "Floor Care & Carpet Cleaning", icon: "✨", description: "VCT stripping/waxing, tile scrubbing, and deep extraction." },
+                    { title: "Post-Construction Cleanup", icon: "🏢", description: "Detail dusting, window glass, and move-in ready turnover." }
+                ]
+            },
+            landscaping: {
+                label: "Landscaping",
+                bizName: "GreenEdge Lawn & Yard",
+                tagline: "Crisp Cuts. Sharp Curb Appeal.",
+                primaryColor: "#65a30d",
+                accentColor: "#facc15",
+                bgColor: "#142117",
+                heroWhite: "Crisp Cuts.",
+                heroYellow: "Sharp Curb Appeal.",
+                heroDesc: "Weekly lawn maintenance, clean mulching, seasonal yard cleanups, and hardscape borders for homes and HOAs.",
+                primaryCtaLabel: "Get a Lawn Estimate",
+                secondaryCtaLabel: "Explore Yard Services",
+                services: [
+                    { title: "Weekly Mowing & Edging", icon: "🌿", description: "Consistent turf care with crisp sidewalk and bed edges." },
+                    { title: "Mulch, Shrubs & Cleanups", icon: "🌳", description: "Spring/fall leaf cleanups, pruning, and fresh mulch installs." },
+                    { title: "Patios & Retaining Walls", icon: "🪨", description: "Walkways, paver patios, and grading improvements." }
+                ]
+            },
+            roofing: {
+                label: "Roofing",
+                bizName: "RidgeTop Roofing & Gutters",
+                tagline: "Built to Handle Midwest Storms.",
+                primaryColor: "#dc2626",
+                accentColor: "#e5e7eb",
+                bgColor: "#18181b",
+                heroWhite: "Built to Handle",
+                heroYellow: "Midwest Storms.",
+                heroDesc: "Architectural shingle replacements, storm damage inspections, seamless gutters, and honest roof repairs.",
+                primaryCtaLabel: "Book Free Roof Inspection",
+                secondaryCtaLabel: "View Roofing Services",
+                services: [
+                    { title: "Full Roof Replacement", icon: "🏠", description: "Impact-rated architectural shingles with clean jobsite magnet sweep." },
+                    { title: "Storm & Leak Repair", icon: "🌧️", description: "Flashing, valley, and wind-damage repairs done fast." },
+                    { title: "Seamless Gutters & Guards", icon: "💧", description: "Custom-fit aluminum gutters and leaf protection." }
+                ]
+            },
+            handyman: {
+                label: "Handyman",
+                bizName: "FixIt Right Home Repair",
+                tagline: "One Call for Your Whole Punch List.",
+                primaryColor: "#ea580c",
+                accentColor: "#facc15",
+                bgColor: "#1c1917",
+                heroWhite: "One Call for Your",
+                heroYellow: "Whole Punch List.",
+                heroDesc: "Carpentry, drywall patching, door alignment, fixture swaps, and reliable home maintenance without the runaround.",
+                primaryCtaLabel: "Send Your Punch List",
+                secondaryCtaLabel: "See Handyman Services",
+                services: [
+                    { title: "Drywall, Trim & Doors", icon: "🔨", description: "Patching, baseboards, door hardware, and casing repairs." },
+                    { title: "Fixtures, Fans & Mounting", icon: "🛠️", description: "TV mounting, shelving, faucets, and light fixture swaps." },
+                    { title: "Exterior & Deck Repairs", icon: "🪜", description: "Board replacements, caulking, weatherstripping, and small repairs." }
+                ]
+            },
+            detailing: {
+                label: "Auto Detailing",
+                bizName: "MirrorFinish Mobile Detail",
+                tagline: "Showroom Shine at Your Driveway.",
+                primaryColor: "#06b6d4",
+                accentColor: "#f43f5e",
+                bgColor: "#09090b",
+                heroWhite: "Showroom Shine",
+                heroYellow: "at Your Driveway.",
+                heroDesc: "Interior deep steam cleaning, paint correction, and ceramic coatings brought straight to your home or office.",
+                primaryCtaLabel: "Book Mobile Detail",
+                secondaryCtaLabel: "View Detail Packages",
+                services: [
+                    { title: "Full Interior & Exterior Detail", icon: "🚘", description: "Foam wash, clay bar, leather conditioning, and carpet extraction." },
+                    { title: "Paint Correction & Polish", icon: "✨", description: "Swirl mark removal and deep gloss restoration." },
+                    { title: "Ceramic Coating Protection", icon: "🛡️", description: "Long-lasting hydrophobic protection against road salt and UV." }
+                ]
+            },
+            salon: {
+                label: "Salon / Beauty",
+                bizName: "Studio Glow Hair & Nails",
+                tagline: "Fresh Styles. Relaxed Appointments.",
+                primaryColor: "#ec4899",
+                accentColor: "#fcd34d",
+                bgColor: "#1f1624",
+                heroWhite: "Fresh Styles.",
+                heroYellow: "Relaxed Appointments.",
+                heroDesc: "Precision cuts, dimensional color, balayage, and nail care in a calm, welcoming neighborhood studio.",
+                primaryCtaLabel: "Call the Studio",
+                secondaryCtaLabel: "Explore Salon Menu",
+                booking: { label: "Book Appointment", url: "https://example.com/book" },
+                services: [
+                    { title: "Haircuts & Styling", icon: "✂️", description: "Tailored cuts, blowouts, and special occasion styling." },
+                    { title: "Color & Balayage", icon: "💇", description: "Custom highlights, root touch-ups, and gloss treatments." },
+                    { title: "Manicures & Gel Nails", icon: "💅", description: "Clean cuticle care, builder gel, and classic polish." }
+                ]
+            },
+            painting: {
+                label: "Painting",
+                bizName: "PrimeCoat Painters",
+                tagline: "Clean Lines. Durable Finishes.",
+                primaryColor: "#ffcc00",
+                accentColor: "#00ffff",
+                bgColor: "#111111",
+                heroWhite: "Clean Lines.",
+                heroYellow: "Durable Finishes.",
+                heroDesc: "Interior repaints, exterior siding & trim, cabinet refinishing, and thorough prep work backed by clean masking.",
+                primaryCtaLabel: "Request Free Estimate",
+                secondaryCtaLabel: "View Painting Services",
+                services: [
+                    { title: "Interior Walls & Trim", icon: "🎨", description: "Crisp cut lines, smooth walls, ceilings, and woodwork." },
+                    { title: "Exterior Siding & Decks", icon: "🏡", description: "Thorough prep, priming, and weather-resistant exterior coatings." },
+                    { title: "Cabinet Refinishing", icon: "🖌️", description: "Factory-smooth sprayed kitchen and bath cabinet finishes." }
+                ]
+            }
+        };
+
+        function buildDemoSiteDataFromPreset(presetKey, overrideBizName = "") {
+            const p = DEMO_TRADE_PRESETS[presetKey] || DEMO_TRADE_PRESETS.plumbing;
+            const base = createEmptySiteData(false);
+            const bgHex = p.bgColor.replace("#", "");
+            const textHex = p.primaryColor.replace("#", "");
+            const tradeSlug = encodeURIComponent(p.label);
+            const bizName = String(overrideBizName || p.bizName).trim();
+            const now = nowIso();
+
+            base.branding = {
+                ...base.branding,
+                bizName,
+                tagline: p.tagline,
+                logoUrl: `https://placehold.co/400x150/${bgHex}/${textHex}?text=${tradeSlug}+Logo`,
+                colorPrimary: p.primaryColor,
+                colorAccent: p.accentColor,
+                colorBg: p.bgColor,
+                phone: "(555) 123-4567",
+                email: "info@example.com",
+                address: "123 Main St, Anytown, WI 53000",
+                serviceAreas: "Greater Anytown & Surrounding Communities",
+                facebookUrl: "https://facebook.com/example",
+                instagramUrl: "",
+                googleReviewUrl: "",
+                bannerActive: false,
+                bannerText: ""
+            };
+            base.theme = {
+                ...base.theme,
+                primaryColor: p.primaryColor,
+                accentColor: p.accentColor,
+                accentHover: p.accentColor,
+                bgColor: p.bgColor,
+                cardColor: "#1E293B",
+                textColor: "#F8FAFC",
+                mutedColor: "#94A3B8",
+                fontFamily: "Inter",
+                headingFont: "Inter",
+                bodyFont: "Inter",
+                buttonRadius: "10px",
+                buttonStyle: "solid"
+            };
+            base.features = {
+                rotatingPromo: false,
+                giftCertificates: false,
+                stripePayments: false,
+                photoGallery: true,
+                bookingButton: false,
+                reviewsSection: true,
+                estimateForm: true
+            };
+            base.monetization = {
+                ...base.monetization,
+                enableGiftCertificates: false,
+                enablePayments: false
+            };
+            base.booking = p.booking ? { ...p.booking } : { label: "Book Now", url: "" };
+            base.hero = {
+                ...base.hero,
+                heroWhite: p.heroWhite,
+                heroYellow: p.heroYellow,
+                heroDesc: p.heroDesc,
+                primaryCtaLabel: p.primaryCtaLabel,
+                primaryCtaHref: "tel:5551234567",
+                secondaryCtaLabel: p.secondaryCtaLabel,
+                secondaryCtaHref: "#services",
+                heroBg: `https://placehold.co/1200x600/${bgHex}/${textHex}?text=${tradeSlug}+Hero`,
+                heroOpacity: 80,
+                giftCertHeroBg: "",
+                giftCertHeroOpacity: 78,
+                sections: {
+                    ...base.hero.sections,
+                    promoSlider: false,
+                    giftCertificates: false,
+                    featuredProjects: true,
+                    services: true,
+                    reviews: true
+                }
+            };
+            base.services = (p.services || []).map((sv, idx) => ({
+                id: `svc-${idx + 1}`,
+                active: true,
+                order: idx + 1,
+                title: sv.title,
+                icon: sv.icon,
+                description: sv.description,
+                updatedAt: now
+            }));
+            base.gallery = [1, 2, 3].map((n) => ({
+                id: `gal-${n}`,
+                active: true,
+                featured: true,
+                order: n,
+                title: `${p.label} Project ${n}`,
+                category: p.label,
+                album: "Featured Work",
+                stage: "After",
+                imageUrl: `https://placehold.co/800x600/${bgHex}/${textHex}?text=${tradeSlug}+Project+${n}`,
+                updatedAt: now
+            }));
+            base.reviews = [
+                { id: "rev-1", active: true, featured: true, order: 1, author: "Alex M.", rating: 5, quote: `${bizName} arrived on time, explained everything clearly, and left the jobsite spotless.`, updatedAt: now },
+                { id: "rev-2", active: true, featured: true, order: 2, author: "Taylor R.", rating: 5, quote: `Honest pricing and great communication from start to finish. Highly recommend ${bizName}!`, updatedAt: now }
+            ];
+            base.faqs = [
+                { id: "faq-1", active: true, order: 1, question: `Do you offer free estimates for ${p.label.toLowerCase()} work?`, answer: `Yes! Call ${bizName} at (555) 123-4567 or request a quote online.`, updatedAt: now },
+                { id: "faq-2", active: true, order: 2, question: "What areas do you serve?", answer: "We serve Anytown, WI and surrounding communities.", updatedAt: now }
+            ];
+            return base;
         }
 
         const state = {
@@ -750,6 +1061,8 @@
             document.getElementById("site-modal-mode").value = mode;
             document.getElementById("site-modal-title").textContent = mode === "duplicate" ? `Duplicate "${getActiveSite().name}"` : "Add New Client Website";
             document.getElementById("site-modal-submit").textContent = mode === "duplicate" ? "Duplicate Site" : "Create Site";
+            const presetGroup = document.getElementById("new-site-preset-group");
+            if (presetGroup) presetGroup.hidden = mode === "duplicate";
             siteModal.classList.add("is-open");
         }
         document.getElementById("btn-add-site").addEventListener("click", () => openSiteModal("create"));
@@ -762,6 +1075,7 @@
             const name = document.getElementById("new-site-name").value.trim();
             const id = document.getElementById("new-site-id").value.trim().toLowerCase().replace(/[^a-z0-9-]/g, "-");
             const domain = document.getElementById("new-site-domain").value.trim();
+            const presetKey = document.getElementById("new-site-preset")?.value || "";
             if (!name || !id) return;
 
             const submitBtn = document.getElementById("site-modal-submit");
@@ -782,7 +1096,7 @@
                     return;
                 }
 
-                const baseData = createEmptySiteData();
+                const baseData = presetKey ? buildDemoSiteDataFromPreset(presetKey, name) : createEmptySiteData(false);
                 const payload = mode === "duplicate"
                     ? JSON.parse(JSON.stringify({ ...state.data, branding: { ...state.data.branding, bizName: name } }))
                     : { ...baseData, branding: { ...baseData.branding, bizName: name } };
@@ -1541,6 +1855,17 @@
                     </details>
                 </div>
                 <div class="section-card">
+                    <h3>Demo Trade Preset</h3>
+                    <p style="margin:0 0 10px 0;font-size:0.82rem;color:var(--muted);">Populate this client site with realistic, non-Krueger demo copy, matching theme colors, and labeled <code>placehold.co</code> images.</p>
+                    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+                        <select id="ov-demo-preset" class="form-control" style="flex:1;min-width:220px;" aria-label="Demo Trade Preset">
+                            ${Object.entries(DEMO_TRADE_PRESETS).map(([k, v]) => `<option value="${esc(k)}">${esc(v.label)} — ${esc(v.bizName)}</option>`).join("")}
+                        </select>
+                        <button type="button" id="btn-fill-demo-data" class="btn btn-blue" ${state.activeSiteId === DEFAULT_SITE.id ? "disabled title=\"Switch to a client site to fill with demo data\"" : ""}>✨ Fill with Generic Demo Data</button>
+                    </div>
+                    ${state.activeSiteId === DEFAULT_SITE.id ? `<div style="font-size:0.75rem;color:#fbbf24;margin-top:6px;">Disabled while live Krueger Painting (<code>content/mainSite</code>) is selected.</div>` : ""}
+                </div>
+                <div class="section-card">
                     <h3>Client Status &amp; Internal Notes (Private)</h3>
                     <div class="grid-2">
                         <div class="field-group">
@@ -1562,6 +1887,24 @@
                     </div>
                 </div>
             `;
+
+            document.getElementById("btn-fill-demo-data")?.addEventListener("click", () => {
+                if (state.activeSiteId === DEFAULT_SITE.id) {
+                    alert("Switch to a client site (sites/{siteId}) before filling with generic demo data.");
+                    return;
+                }
+                const presetKey = document.getElementById("ov-demo-preset")?.value || "plumbing";
+                const preset = DEMO_TRADE_PRESETS[presetKey] || DEMO_TRADE_PRESETS.plumbing;
+                if (!confirm(`Fill "${site.name}" with generic "${preset.label}" (${preset.bizName}) demo data?\n\nThis will overwrite current branding, theme colors, hero copy, services, gallery, reviews, and FAQs in memory. Click Save & Publish All Changes afterward to push live.`)) {
+                    return;
+                }
+                const nextData = buildDemoSiteDataFromPreset(presetKey);
+                nextData.overview = { ...d.overview };
+                state.data = nextData;
+                markDirty(true);
+                renderActiveTab();
+                showToast(`Loaded "${preset.label}" demo data — click Save & Publish All Changes`);
+            });
 
             document.querySelectorAll("[data-feature-toggle]").forEach((cb) => {
                 cb.addEventListener("change", () => {
