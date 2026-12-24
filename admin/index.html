@@ -99,12 +99,47 @@
         .alert.error { background: rgba(239, 68, 68, 0.14); border: 1px solid var(--danger); color: #fecaca; }
         .alert.success { background: rgba(34, 197, 94, 0.14); border: 1px solid var(--success); color: #bbf7d0; }
 
-        /* TOP BAR */
+        /* TOP BAR & STICKY TARGET STACK */
+        .sticky-top-stack {
+            position: sticky; top: 0; z-index: 40;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+        }
         .admin-topbar {
-            background: var(--surface); border-bottom: 2px solid var(--primary);
-            padding: 11px 16px; position: sticky; top: 0; z-index: 40;
+            background: var(--surface); border-bottom: 1px solid var(--border);
+            padding: 11px 16px;
             display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
         }
+        .target-site-banner {
+            display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+            padding: 8px 16px; font-size: 0.81rem;
+            background: rgba(56, 189, 248, 0.12);
+            border-bottom: 2px solid rgba(56, 189, 248, 0.55);
+            color: #e0f2fe;
+        }
+        .target-site-banner.is-live {
+            background: rgba(245, 158, 11, 0.18);
+            border-bottom: 2px solid #f59e0b;
+            color: #fef3c7;
+        }
+        .target-banner-main { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .target-mode-badge {
+            display: inline-flex; align-items: center; gap: 4px;
+            padding: 2px 8px; border-radius: 999px;
+            font-size: 0.69rem; font-weight: 900; letter-spacing: 0.05em; text-transform: uppercase;
+            background: rgba(56, 189, 248, 0.2); border: 1px solid rgba(56, 189, 248, 0.6); color: #7dd3fc;
+        }
+        .target-site-banner.is-live .target-mode-badge {
+            background: #dc2626; border-color: #f87171; color: #ffffff;
+        }
+        .target-site-banner code {
+            background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 5px; padding: 1px 6px; font-size: 0.78rem; color: #ffffff;
+        }
+        .target-banner-lock {
+            display: inline-flex; align-items: center; gap: 8px;
+            cursor: pointer; font-weight: 800; color: #fbbf24; font-size: 0.8rem;
+        }
+        .target-banner-lock input { width: 16px; height: 16px; accent-color: #f59e0b; cursor: pointer; }
         .topbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
         .topbar-title { font-size: 0.98rem; font-weight: 900; color: var(--primary); text-transform: uppercase; letter-spacing: 0.03em; }
         .site-switcher {
@@ -119,8 +154,10 @@
         /* TABS NAV */
         .tabs-bar {
             background: #14171c; border-bottom: 1px solid var(--border);
-            padding: 10px 16px; display: flex; gap: 7px; overflow-x: auto;
+            padding: 10px 16px; display: flex; align-items: center; justify-content: space-between;
+            gap: 10px; flex-wrap: wrap;
         }
+        .tabs-group-list { display: flex; gap: 7px; overflow-x: auto; flex-wrap: wrap; }
         .tab-btn {
             background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border); color: #d1d5db;
             border-radius: 999px; padding: 7px 14px; font-family: inherit;
@@ -128,6 +165,34 @@
         }
         .tab-btn:hover { border-color: var(--accent-blue); color: #ffffff; }
         .tab-btn.active { background: var(--primary); border-color: var(--primary); color: #111111; }
+
+        .subtabs-bar {
+            display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+            margin-bottom: 14px; padding: 8px 10px;
+            background: #14171c; border: 1px solid var(--border); border-radius: 10px;
+        }
+        .subtab-btn {
+            background: transparent; border: 1px solid transparent; color: #cbd5e1;
+            border-radius: 7px; padding: 6px 11px; font-family: inherit;
+            font-size: 0.77rem; font-weight: 800; white-space: nowrap; cursor: pointer; transition: all 0.15s ease;
+        }
+        .subtab-btn:hover { background: rgba(255, 255, 255, 0.05); color: #ffffff; }
+        .subtab-btn.active {
+            background: rgba(255, 204, 0, 0.16); border-color: rgba(255, 204, 0, 0.55); color: var(--primary);
+        }
+        .subtab-btn.is-dimmed { opacity: 0.45; filter: grayscale(0.35); transition: opacity 0.15s ease; }
+
+        .active-only-toggle {
+            display: inline-flex; align-items: center; gap: 7px;
+            background: #111317; border: 1px solid var(--border); border-radius: 999px;
+            padding: 5px 12px; font-size: 0.76rem; font-weight: 800; color: #e5e7eb;
+            cursor: pointer; white-space: nowrap; user-select: none;
+        }
+        .active-only-toggle input { width: 15px; height: 15px; accent-color: var(--success); cursor: pointer; margin: 0; }
+        .active-only-toggle:has(input:checked) {
+            background: rgba(34, 197, 94, 0.14); border-color: rgba(34, 197, 94, 0.55); color: #bbf7d0;
+        }
+        .filter-active-only [data-is-off="true"] { display: none !important; }
 
         /* WORKSPACE */
         .workspace { max-width: 1200px; margin: 0 auto; padding: 20px 14px 64px; }
@@ -249,7 +314,7 @@
 
         /* TOAST */
         .toast {
-            position: fixed; bottom: 76px; right: 20px; z-index: 150; background: #14171c;
+            position: fixed; bottom: 88px; right: 20px; z-index: 150; background: #14171c;
             border: 1.5px solid var(--primary); color: #ffffff; padding: 12px 18px;
             border-radius: 10px; font-size: 0.86rem; font-weight: 800;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6); transform: translateY(16px);
@@ -260,13 +325,26 @@
         /* STICKY GLOBAL SAVE BAR */
         .sticky-save-bar {
             position: sticky; bottom: 0; z-index: 45;
-            background: rgba(17, 19, 24, 0.94);
+            background: rgba(17, 19, 24, 0.96);
             backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
             border-top: 1px solid var(--border);
-            padding: 12px 20px;
+            padding: 8px 20px 12px;
+            display: flex; flex-direction: column; gap: 6px;
+            box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.45);
+        }
+        .prepublish-target-line {
+            font-size: 0.76rem; font-weight: 700; color: #bae6fd;
+            padding-bottom: 5px; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+        }
+        .prepublish-target-line.is-live { color: #fde68a; }
+        .prepublish-target-line code {
+            background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 4px; padding: 1px 6px; color: #ffffff;
+        }
+        .sticky-save-row {
             display: flex; align-items: center; justify-content: space-between;
             gap: 12px; flex-wrap: wrap;
-            box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.45);
         }
         .sticky-save-status {
             display: inline-flex; align-items: center; gap: 8px;
@@ -278,10 +356,11 @@
 
         @media (max-width: 720px) {
             .admin-topbar { padding: 10px 12px; }
-            .workspace { padding: 14px 10px 84px; }
+            .target-site-banner { padding: 7px 12px; }
+            .workspace { padding: 14px 10px 96px; }
             .grid-2, .grid-3 { grid-template-columns: 1fr; }
-            .sticky-save-bar { padding: 10px 12px; }
-            .sticky-save-bar .btn { width: 100%; }
+            .sticky-save-bar { padding: 8px 12px 10px; }
+            .sticky-save-row .btn { width: 100%; }
         }
     </style>
 </head>
@@ -319,54 +398,67 @@
 
     <!-- AUTHENTICATED DASHBOARD -->
     <div id="admin-app" hidden>
-        <header class="admin-topbar">
-            <div class="topbar-left">
-                <span class="topbar-title">⚡ Master Admin</span>
-                <div class="site-switcher">
-                    <label for="active-site-select">Active Website:</label>
-                    <select id="active-site-select" aria-label="Active Website"></select>
-                    <button type="button" id="btn-add-site" class="btn btn-dark btn-sm">+ Add New Site</button>
-                    <button type="button" id="btn-delete-site" class="btn btn-danger btn-sm" hidden disabled>Delete Site</button>
-                    <span id="site-action-status" role="status" aria-live="polite" style="font-size:0.78rem;color:#f87171;font-weight:700;" hidden></span>
+        <div class="sticky-top-stack">
+            <header class="admin-topbar">
+                <div class="topbar-left">
+                    <span class="topbar-title">⚡ Master Admin</span>
+                    <div class="site-switcher">
+                        <label for="active-site-select">Active Website:</label>
+                        <select id="active-site-select" aria-label="Active Website"></select>
+                        <button type="button" id="btn-add-site" class="btn btn-dark btn-sm">+ Add New Site</button>
+                        <button type="button" id="btn-delete-site" class="btn btn-danger btn-sm" hidden disabled>Delete Site</button>
+                        <span id="site-action-status" role="status" aria-live="polite" style="font-size:0.78rem;color:#f87171;font-weight:700;" hidden></span>
+                    </div>
                 </div>
-            </div>
-            <div class="topbar-actions">
-                <button type="button" id="btn-import-live" class="btn btn-dark btn-sm" style="border-color: var(--primary); color: var(--primary);">⬇ Import Existing Live Data</button>
-                <button type="button" id="btn-export-json" class="btn btn-blue btn-sm">⬇ JSON Backup Export</button>
-                <span id="admin-user-badge" style="font-size: 0.75rem; color: var(--muted);"></span>
-                <button type="button" id="btn-logout" class="btn btn-danger btn-sm">Log Out</button>
-            </div>
-        </header>
+                <div class="topbar-actions">
+                    <button type="button" id="btn-import-live" class="btn btn-dark btn-sm" style="border-color: var(--primary); color: var(--primary);">⬇ Import Existing Live Data</button>
+                    <button type="button" id="btn-export-json" class="btn btn-blue btn-sm">⬇ JSON Backup Export</button>
+                    <span id="admin-user-badge" style="font-size: 0.75rem; color: var(--muted);"></span>
+                    <button type="button" id="btn-logout" class="btn btn-danger btn-sm">Log Out</button>
+                </div>
+            </header>
 
-        <nav class="tabs-bar" aria-label="Agency Manager Tabs">
-            <button type="button" class="tab-btn active" data-tab="overview">📊 Overview</button>
-            <button type="button" class="tab-btn" data-tab="branding">🎨 Branding &amp; Colors</button>
-            <button type="button" class="tab-btn" data-tab="promo">🎯 Rotating Promo Slides</button>
-            <button type="button" class="tab-btn" data-tab="sliders">🎞️ Photo Sliders</button>
-            <button type="button" class="tab-btn" data-tab="gallery">🖼️ Project Gallery</button>
-            <button type="button" class="tab-btn" data-tab="monetization">💳 Payments &amp; Gift Cards</button>
-            <button type="button" class="tab-btn" data-tab="hero">📝 Content &amp; Contact</button>
-            <button type="button" class="tab-btn" data-tab="sales-site">🚀 Sales Site</button>
-            <button type="button" class="tab-btn" data-tab="services">🛠️ Services &amp; Reviews</button>
-            <button type="button" class="tab-btn" data-tab="faqs">❓ FAQ Manager</button>
-            <button type="button" class="tab-btn" data-tab="seo">⚙️ SEO &amp; Settings</button>
-        </nav>
-
-        <div id="mainsite-warning-banner" hidden style="display:none;background:rgba(245,158,11,0.14);border-bottom:1px solid rgba(245,158,11,0.45);padding:10px 20px;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:0.84rem;color:#fef3c7;">
-            <div>⚠️ <strong>LIVE PRODUCTION SITE (<code>content/mainSite</code>):</strong> Changes published here overwrite the live Krueger Painting website.</div>
-            <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:800;color:#fbbf24;">
-                <input type="checkbox" id="confirm-mainsite-publish" style="width:16px;height:16px;accent-color:#f59e0b;">
-                <span>Unlock publishing to content/mainSite</span>
-            </label>
+            <div id="target-site-banner" class="target-site-banner is-live" role="status" aria-live="polite">
+                <div class="target-banner-main">
+                    <span id="target-mode-badge" class="target-mode-badge">⚠ LIVE</span>
+                    <span>siteId: <code id="target-site-id">krueger-painting</code></span>
+                    <span>Firestore path: <code id="target-firestore-path">content/mainSite</code></span>
+                    <span id="target-live-warning-text" style="font-weight:700;">— Changes published here overwrite the live Krueger Painting website.</span>
+                </div>
+                <label id="mainsite-warning-banner" class="target-banner-lock">
+                    <input type="checkbox" id="confirm-mainsite-publish">
+                    <span>Unlock publishing to content/mainSite</span>
+                </label>
+            </div>
         </div>
 
+        <nav class="tabs-bar" aria-label="Agency Manager Tabs">
+            <div class="tabs-group-list">
+                <button type="button" class="tab-btn" data-group="identity">🎨 Identity &amp; Colors</button>
+                <button type="button" class="tab-btn active" data-group="sections">🧩 Sections &amp; Toggles</button>
+                <button type="button" class="tab-btn" data-group="payments">💳 Payments &amp; Forms</button>
+                <button type="button" class="tab-btn" data-group="media">🖼️ Media &amp; Backup</button>
+            </div>
+            <label class="active-only-toggle" title="Hide off switches and inactive items in UI without removing state">
+                <input type="checkbox" id="toggle-active-only">
+                <span>Active only</span>
+            </label>
+        </nav>
+
         <main class="workspace">
+            <div id="subtabs-bar" class="subtabs-bar" role="tablist" aria-label="Section Controls"></div>
             <div id="tab-content-mount"></div>
         </main>
 
         <div id="sticky-save-bar" class="sticky-save-bar">
-            <span id="unsaved-indicator" class="sticky-save-status">✓ All changes published</span>
-            <button type="button" id="btn-save-all" class="btn btn-primary">Save &amp; Publish All Changes</button>
+            <div id="prepublish-target-line" class="prepublish-target-line is-live">
+                <span id="prepublish-target-badge">⚠ LIVE TARGET:</span>
+                <span>siteId <code id="prepublish-site-id">krueger-painting</code> → Firestore path <code id="prepublish-target-path">content/mainSite</code></span>
+            </div>
+            <div class="sticky-save-row">
+                <span id="unsaved-indicator" class="sticky-save-status">✓ All changes published</span>
+                <button type="button" id="btn-save-all" class="btn btn-primary">Save &amp; Publish All Changes</button>
+            </div>
         </div>
     </div>
 
@@ -883,7 +975,9 @@
             user: null,
             sites: [DEFAULT_SITE],
             activeSiteId: DEFAULT_SITE.id,
+            activeGroup: "sections",
             activeTab: "overview",
+            activeOnly: false,
             servicesSubTab: "services",
             viewMode: window.innerWidth < 760 ? "list" : "table",
             galleryCatFilter: "All",
@@ -1045,17 +1139,49 @@
             renderSiteSwitcher();
         }
 
+        function getActiveFirestorePath() {
+            return state.activeSiteId === DEFAULT_SITE.id
+                ? "content/mainSite"
+                : `sites/${state.activeSiteId}`;
+        }
+
         function updateMainSiteSafetyLock(resetConfirm = false) {
             const isMainSite = state.activeSiteId === DEFAULT_SITE.id;
+            const firestorePath = getActiveFirestorePath();
+            const targetBanner = document.getElementById("target-site-banner");
+            const modeBadge = document.getElementById("target-mode-badge");
+            const siteIdEl = document.getElementById("target-site-id");
+            const pathEl = document.getElementById("target-firestore-path");
+            const warnTextEl = document.getElementById("target-live-warning-text");
             const banner = document.getElementById("mainsite-warning-banner");
             const confirmBox = document.getElementById("confirm-mainsite-publish");
             const saveBtn = document.getElementById("btn-save-all");
+            const preLine = document.getElementById("prepublish-target-line");
+            const preBadge = document.getElementById("prepublish-target-badge");
+            const preSiteId = document.getElementById("prepublish-site-id");
+            const prePath = document.getElementById("prepublish-target-path");
 
             if (resetConfirm && confirmBox) confirmBox.checked = false;
+
+            if (targetBanner) targetBanner.classList.toggle("is-live", isMainSite);
+            if (modeBadge) modeBadge.textContent = isMainSite ? "⚠ LIVE" : "CLIENT SITE";
+            if (siteIdEl) siteIdEl.textContent = state.activeSiteId;
+            if (pathEl) pathEl.textContent = firestorePath;
+            if (warnTextEl) {
+                warnTextEl.textContent = isMainSite
+                    ? "— Changes published here overwrite the live Krueger Painting website."
+                    : "— Isolated client document; mainSite will not be modified.";
+            }
             if (banner) {
                 banner.hidden = !isMainSite;
-                banner.style.display = isMainSite ? "flex" : "none";
+                banner.style.display = isMainSite ? "inline-flex" : "none";
             }
+
+            if (preLine) preLine.classList.toggle("is-live", isMainSite);
+            if (preBadge) preBadge.textContent = isMainSite ? "⚠ LIVE TARGET:" : "TARGET:";
+            if (preSiteId) preSiteId.textContent = state.activeSiteId;
+            if (prePath) prePath.textContent = firestorePath;
+
             const unlocked = !isMainSite || !!confirmBox?.checked;
             if (saveBtn && saveBtn.textContent !== "Saving & Publishing...") {
                 saveBtn.disabled = !unlocked;
@@ -1819,19 +1945,141 @@
         mount.addEventListener("change", () => {
             syncCurrentTabToState();
             markDirty(true);
+            applyActiveOnlyFilter();
         });
 
-        // TAB SWITCHING
-        document.querySelectorAll(".tab-btn").forEach((btn) => {
+        // 4-TAB GROUPED NAVIGATION (preserves all existing tabs, IDs, fields & Firestore schemas)
+        const TAB_GROUPS = {
+            identity: [
+                { id: "branding", label: "🎨 Branding & Colors" },
+                { id: "hero", label: "📝 Content & Contact" },
+                { id: "seo", label: "⚙️ SEO & Settings" }
+            ],
+            sections: [
+                { id: "overview", label: "📊 Overview & Toggles" },
+                { id: "services", label: "🛠️ Services & Reviews" },
+                { id: "faqs", label: "❓ FAQ Manager" },
+                { id: "sales-site", label: "🚀 Sales Site" }
+            ],
+            payments: [
+                { id: "monetization", label: "💳 Payments & Gift Cards" }
+            ],
+            media: [
+                { id: "gallery", label: "🖼️ Project Gallery" },
+                { id: "promo", label: "🎯 Rotating Promo Slides" },
+                { id: "sliders", label: "🎞️ Photo Sliders" },
+                { id: "backup", label: "💾 Backup & Data" }
+            ]
+        };
+
+        function findGroupForTab(tabId) {
+            for (const [groupKey, tabs] of Object.entries(TAB_GROUPS)) {
+                if (tabs.some((t) => t.id === tabId)) return groupKey;
+            }
+            return "sections";
+        }
+
+        function renderSubtabsBar() {
+            const subtabsBar = document.getElementById("subtabs-bar");
+            if (!subtabsBar) return;
+            const groupTabs = TAB_GROUPS[state.activeGroup] || TAB_GROUPS.sections;
+            if (!groupTabs.some((t) => t.id === state.activeTab)) {
+                state.activeTab = groupTabs[0].id;
+            }
+            subtabsBar.innerHTML = groupTabs.map((t) =>
+                `<button type="button" class="subtab-btn${t.id === state.activeTab ? " active" : ""}" data-tab="${t.id}" role="tab" aria-selected="${t.id === state.activeTab ? "true" : "false"}">${t.label}</button>`
+            ).join("");
+            subtabsBar.querySelectorAll(".subtab-btn").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    syncCurrentTabToState();
+                    state.activeTab = btn.getAttribute("data-tab");
+                    state.expandedPreviewId = null;
+                    renderActiveTab();
+                });
+            });
+        }
+
+        // ACTIVE-ONLY FILTER (hides off switches/items in UI without removing DOM inputs or mutating state)
+        function applyActiveOnlyFilter() {
+            mount.classList.toggle("filter-active-only", !!state.activeOnly);
+            mount.querySelectorAll("[data-is-off]").forEach((el) => el.removeAttribute("data-is-off"));
+            if (!state.activeOnly) return;
+
+            mount.querySelectorAll(".toggle-row").forEach((row) => {
+                const cb = row.querySelector('input[type="checkbox"]');
+                if (cb && !cb.checked) row.setAttribute("data-is-off", "true");
+            });
+            mount.querySelectorAll(".status-pill.inactive").forEach((pill) => {
+                const tr = pill.closest("tr");
+                if (tr) {
+                    tr.setAttribute("data-is-off", "true");
+                } else {
+                    pill.setAttribute("data-is-off", "true");
+                }
+            });
+            mount.querySelectorAll(".item-card.is-inactive").forEach((card) => {
+                card.setAttribute("data-is-off", "true");
+            });
+        }
+
+        document.getElementById("toggle-active-only")?.addEventListener("change", (e) => {
+            state.activeOnly = !!e.target.checked;
+            applyActiveOnlyFilter();
+        });
+
+        // TAB SWITCHING (4 TOP-LEVEL GROUPS)
+        document.querySelectorAll(".tab-btn[data-group]").forEach((btn) => {
             btn.addEventListener("click", () => {
                 syncCurrentTabToState();
-                document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+                const groupKey = btn.getAttribute("data-group");
+                if (!TAB_GROUPS[groupKey]) return;
+                document.querySelectorAll(".tab-btn[data-group]").forEach((b) => b.classList.remove("active"));
                 btn.classList.add("active");
-                state.activeTab = btn.getAttribute("data-tab");
+                state.activeGroup = groupKey;
+                const groupTabs = TAB_GROUPS[groupKey];
+                if (!groupTabs.some((t) => t.id === state.activeTab)) {
+                    state.activeTab = groupTabs[0].id;
+                }
                 state.expandedPreviewId = null;
                 renderActiveTab();
             });
         });
+
+        function renderBackupSubTab() {
+            const site = getActiveSite();
+            const isMainSite = state.activeSiteId === DEFAULT_SITE.id;
+            const firestorePath = getActiveFirestorePath();
+            mount.innerHTML = `
+                <div class="panel-header">
+                    <h2>Backup &amp; Data — ${esc(site.name)}</h2>
+                </div>
+                <div class="section-card">
+                    <h3>JSON Backup Export</h3>
+                    <p style="margin:0 0 12px 0;font-size:0.84rem;color:var(--muted);">Download a full JSON snapshot of <code>${esc(firestorePath)}</code> from the current editor state.</p>
+                    <button type="button" id="sub-export-json" class="btn btn-blue">⬇ JSON Backup Export</button>
+                </div>
+                <div class="section-card">
+                    <h3>Import / Reload Live Data</h3>
+                    <p style="margin:0 0 12px 0;font-size:0.84rem;color:var(--muted);">${isMainSite ? "Re-import live data from <code>content/mainSite</code> &amp; repo JSON files into memory." : `Available only when live Krueger Painting (<code>content/mainSite</code>) is selected.`}</p>
+                    <button type="button" id="sub-import-live" class="btn btn-dark" style="border-color: var(--primary); color: var(--primary);" ${isMainSite ? "" : "disabled"}>⬇ Import Existing Live Data</button>
+                </div>
+                <div class="section-card">
+                    <h3>Duplicate Site Configuration</h3>
+                    <p style="margin:0 0 12px 0;font-size:0.84rem;color:var(--muted);">Copy "${esc(site.name)}"'s structure and settings to a new client Site ID.</p>
+                    <button type="button" id="sub-duplicate-site" class="btn btn-blue">📋 Duplicate This Site</button>
+                </div>
+            `;
+            document.getElementById("sub-export-json")?.addEventListener("click", () => {
+                document.getElementById("btn-export-json")?.click();
+            });
+            document.getElementById("sub-import-live")?.addEventListener("click", () => {
+                document.getElementById("btn-import-live")?.click();
+            });
+            document.getElementById("sub-duplicate-site")?.addEventListener("click", () => {
+                openSiteModal("duplicate");
+            });
+            bindSaveBtn(null);
+        }
 
         function renderSaveBtnHtml() {
             return "";
@@ -1895,7 +2143,7 @@
         function applyFeatureTabDimming() {
             const f = state.data.features || {};
             const setTabDim = (tabName, enabled) => {
-                const btn = document.querySelector(`.tab-btn[data-tab="${tabName}"]`);
+                const btn = document.querySelector(`.subtab-btn[data-tab="${tabName}"], .tab-btn[data-tab="${tabName}"]`);
                 if (btn) btn.classList.toggle("is-dimmed", enabled === false);
             };
             setTabDim("promo", f.rotatingPromo !== false);
@@ -1905,17 +2153,24 @@
         }
 
         function renderActiveTab() {
+            state.activeGroup = findGroupForTab(state.activeTab);
+            document.querySelectorAll(".tab-btn[data-group]").forEach((b) => {
+                b.classList.toggle("active", b.getAttribute("data-group") === state.activeGroup);
+            });
+            renderSubtabsBar();
             applyFeatureTabDimming();
             const tab = state.activeTab;
-            if (tab === "overview") return renderOverviewTab();
-            if (tab === "branding") return renderBrandingTab();
-            if (tab === "theme") return renderThemeTab();
-            if (tab === "monetization") return renderMonetizationTab();
-            if (tab === "hero") return renderHeroTab();
-            if (tab === "sales-site") return renderSalesSiteTab();
-            if (tab === "seo") return renderSeoTab();
-            if (tab === "services") return renderCollectionTab(state.servicesSubTab, true);
-            return renderCollectionTab(tab, false);
+            if (tab === "overview") renderOverviewTab();
+            else if (tab === "branding") renderBrandingTab();
+            else if (tab === "theme") renderThemeTab();
+            else if (tab === "monetization") renderMonetizationTab();
+            else if (tab === "hero") renderHeroTab();
+            else if (tab === "sales-site") renderSalesSiteTab();
+            else if (tab === "seo") renderSeoTab();
+            else if (tab === "backup") renderBackupSubTab();
+            else if (tab === "services") renderCollectionTab(state.servicesSubTab, true);
+            else renderCollectionTab(tab, false);
+            applyActiveOnlyFilter();
         }
 
         // TAB 1: OVERVIEW & CLIENT NOTES
