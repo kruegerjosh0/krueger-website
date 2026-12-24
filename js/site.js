@@ -1,16 +1,5 @@
-// Fills the page with content managed in the admin page (/admin/).
 // The HTML already contains default text, so the page still works if a data file can't be loaded.
 (function () {
-    // Netlify Identity handles invite/password links that land on the site,
-    // then sends the logged-in admin to the CMS
-    if (window.netlifyIdentity) {
-        window.netlifyIdentity.on("init", user => {
-            if (!user) {
-                window.netlifyIdentity.on("login", () => { document.location.href = "/admin/"; });
-            }
-        });
-    }
-
     const DATA_FILES = ["settings", "hero", "services", "estimate", "gallery"];
 
     async function loadJSON(name) {

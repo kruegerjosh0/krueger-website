@@ -3615,7 +3615,6 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
             document.querySelector('.hero').style.backgroundImage = `url(${heroBg})`;
             document.documentElement.style.setProperty('--hero-overlay-alpha', (parseInt(heroOpacityRaw, 10) || 80) / 100);
 
-            // Apply /admin/ theme CSS custom properties on :root when configured
             const themeObj = (window.siteData.theme && typeof window.siteData.theme === "object") ? window.siteData.theme : {};
             const rootStyle = document.documentElement.style;
             const pColor = themeObj.primaryColor || brandingObj.colorPrimary;
@@ -3639,7 +3638,6 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.85rem; color: #888
                 document.body.style.fontFamily = `'${chosenFont}', system-ui, sans-serif`;
             }
 
-            // Apply /admin/ section visibility toggles if configured
             if (heroObj.sections && typeof heroObj.sections === "object") {
                 const sec = heroObj.sections;
                 const toggleEl = (selector, visible) => {
